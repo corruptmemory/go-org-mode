@@ -1,0 +1,9 @@
+#+title: My Title
+#+author: Me
+#+options: toc:nil
+
+Intro paragraph after the keyword block.
+
+* Section
+#+latex_header: \usepackage{x}
+Body line under the heading.

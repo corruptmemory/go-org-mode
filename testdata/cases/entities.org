@@ -1,0 +1,11 @@
+Greek letters \alpha, \beta, \gamma and \Gamma in text.
+
+Arrows and ops: \rightarrow, \Rightarrow, \times, \le, \ge here.
+
+Symbols \copy, \deg, \euro, \trade and \dagger render.
+
+Fractions \frac12 and \frac34, plus \there4 logic.
+
+Longest match: \sup2 is sup2 (not sup + 2), while \sup4 is sup then 4.
+
+A braced \alpha{} entity then ordinary words.

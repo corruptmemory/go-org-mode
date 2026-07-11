@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "See") (link :subtype regular :type custom-id :path "h:foo" :desc ((plain-text "the section"))) (plain-text "and bare") (link :subtype regular :type custom-id :path "h:foo") (plain-text "too.")) (paragraph (plain-text "Also") (link :subtype regular :type custom-id :path "simple") (plain-text "here."))))

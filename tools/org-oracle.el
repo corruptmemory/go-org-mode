@@ -1,0 +1,205 @@
+;;; org-oracle.el --- org-element -> jai-org-mode dump_tree S-expr  -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Differential oracle for jai-org-mode.  Emits the SAME canonical S-expression
+;; as the parser's `dump_tree(doc, canonical=true)', so tools/oracle-diff.sh can
+;; diff our parser against Emacs `org-element' over a `.org' file.
+;;
+;; Only the v1-supported subset (document/section/paragraph/heading/link, the six
+;; markups, plain text) is mapped faithfully.  Constructs we do not model yet are
+;; dropped (return nil) — so the oracle is meaningful only over inputs restricted
+;; to the supported subset, which grows as later phases land.
+
+;;; Code:
+
+(require 'org)
+(require 'org-element)
+(require 'subr-x)
+
+(defconst org-oracle-known-types
+  '("http" "https" "ftp" "mailto" "file" "id" "news" "doi" "elisp" "shell" "help")
+  "Link TYPEs the jai parser recognizes (mirror of LINK_TYPES in object_parser.jai).")
+
+(defun org-oracle--canon (s)
+  "Collapse whitespace runs in S to single spaces and trim ends.
+Mirrors canon_ws in dump.jai (applied to plain-text only)."
+  (string-trim (replace-regexp-in-string "[ \t\n\r]+" " " s)))
+
+(defun org-oracle--quote (s)
+  "Double-quote S, escaping backslash and double-quote (mirrors quote in dump.jai)."
+  (concat "\"" (replace-regexp-in-string "[\\\"]" "\\\\\\&" s) "\""))
+
+(defun org-oracle--subtype (link)
+  (pcase (org-element-property :format link)
+    ('bracket "regular")
+    ('plain "plain")
+    ('angle "angle")
+    (_ "regular")))
+
+(defun org-oracle--inline (nodes)
+  "Map NODES (objects) to dump strings, drop nils, join with single space.
+Mirrors the title/desc joining in dump.jai (space between, none before first)."
+  (mapconcat #'identity (delq nil (mapcar #'org-oracle--node nodes)) " "))
+
+(defun org-oracle--contents (n)
+  "Mirror dump_children: each child's dump prefixed with a single space."
+  (mapconcat (lambda (c) (let ((s (org-oracle--node c))) (if s (concat " " s) "")))
+             (org-element-contents n) ""))
+
+(defun org-oracle--headline (n)
+  (let ((level (org-element-property :level n))
+        (todo  (org-element-property :todo-keyword n))
+        (prio  (org-element-property :priority n))
+        (comm  (org-element-property :commentedp n))
+        (title (org-element-property :title n))
+        (tags  (org-element-property :tags n))
+        (out   ""))
+    (setq out (concat "(heading :level " (number-to-string level)))
+    (when todo (setq out (concat out " :todo " (org-oracle--quote todo))))
+    (when prio (setq out (concat out (if (>= prio 65)
+                                         (format " :priority %c" prio)
+                                       (format " :priority %d" prio)))))
+    (when comm (setq out (concat out " :commented")))
+    (setq out (concat out " :title (" (org-oracle--inline title) ")"))
+    (when tags (setq out (concat out " :tags (" (mapconcat #'identity tags " ") ")")))
+    (concat out (org-oracle--contents n) ")")))
+
+(defun org-oracle--link (n)
+  (let ((type     (org-element-property :type n))
+        (explicit (org-element-property :type-explicit-p n))
+        (path     (org-element-property :path n))
+        (desc     (org-element-contents n))
+        (out      ""))
+    (setq out (concat "(link :subtype " (org-oracle--subtype n)))
+    ;; The jai parser sets link_type from an explicit known-type prefix, plus
+    ;; the bracket-only "custom-id" type ([[#id]] — org has :type-explicit-p nil).
+    (when (or (and explicit (member (downcase type) org-oracle-known-types))
+              (equal type "custom-id"))
+      (setq out (concat out " :type " type)))
+    (setq out (concat out " :path " (org-oracle--quote path)))
+    (let ((so (org-element-property :search-option n)))
+      (when so (setq out (concat out " :search-option " (org-oracle--quote so)))))
+    (when desc (setq out (concat out " :desc (" (org-oracle--inline desc) ")")))
+    (concat out ")")))
+
+(defun org-oracle--item (n)
+  "Mirror dump.jai's ITEM case: bullet, [checkbox], [counter], [tag], contents."
+  (let ((bullet   (org-element-property :bullet n))
+        (checkbox (org-element-property :checkbox n))
+        (counter  (org-element-property :counter n))
+        (tag      (org-element-property :tag n))
+        (out      ""))
+    (setq out (concat "(item :bullet " (org-oracle--quote bullet)))
+    (when checkbox (setq out (concat out " :checkbox " (symbol-name checkbox))))
+    (when counter  (setq out (concat out " :counter " (number-to-string counter))))
+    (when tag      (setq out (concat out " :tag (" (org-oracle--inline tag) ")")))
+    (concat out (org-oracle--contents n) ")")))
+
+(defun org-oracle--node (n)
+  "Return the dump string for element/object N, or nil to skip."
+  (cond
+   ((stringp n)
+    (let ((c (org-oracle--canon (substring-no-properties n))))
+      (and (> (length c) 0) (format "(plain-text %s)" (org-oracle--quote c)))))
+   ((null n) nil)
+   (t
+    (pcase (org-element-type n)
+      ('org-data       (concat "(document" (org-oracle--contents n) ")"))
+      ('section        (concat "(section" (org-oracle--contents n) ")"))
+      ('paragraph      (concat "(paragraph" (org-oracle--contents n) ")"))
+      ('subscript      (concat "(subscript" (org-oracle--contents n) ")"))
+      ('superscript    (concat "(superscript" (org-oracle--contents n) ")"))
+      ('entity         (format "(entity :name %s)" (org-oracle--quote (org-element-property :name n))))
+      ('bold           (concat "(bold" (org-oracle--contents n) ")"))
+      ('italic         (concat "(italic" (org-oracle--contents n) ")"))
+      ('underline      (concat "(underline" (org-oracle--contents n) ")"))
+      ('strike-through (concat "(strike-through" (org-oracle--contents n) ")"))
+      ('keyword        (format "(keyword :key %s :value %s)"
+                               (org-oracle--quote (org-element-property :key n))
+                               (org-oracle--quote (org-oracle--canon (org-element-property :value n)))))
+      ('src-block      (let ((lang (org-element-property :language n)))
+                         (concat "(src-block"
+                                 (if (and lang (> (length lang) 0))
+                                     (concat " :language " (org-oracle--quote lang)) "")
+                                 " :value " (org-oracle--quote (or (org-element-property :value n) "")) ")")))
+      ('example-block  (concat "(example-block :value "
+                               (org-oracle--quote (or (org-element-property :value n) "")) ")"))
+      ('export-block   (let ((ty (org-element-property :type n)))
+                         (concat "(export-block"
+                                 (if (and ty (> (length ty) 0))
+                                     (concat " :type " (org-oracle--quote ty)) "")
+                                 " :value " (org-oracle--quote (or (org-element-property :value n) "")) ")")))
+      ('property-drawer (concat "(property-drawer" (org-oracle--contents n) ")"))
+      ('node-property  (format "(node-property :key %s :value %s)"
+                               (org-oracle--quote (org-element-property :key n))
+                               (org-oracle--quote (org-oracle--canon (or (org-element-property :value n) "")))))
+      ('drawer         (concat "(drawer :drawer-name "
+                               (org-oracle--quote (org-element-property :drawer-name n))
+                               (org-oracle--contents n) ")"))
+      ('quote-block    (concat "(quote-block" (org-oracle--contents n) ")"))
+      ('center-block   (concat "(center-block" (org-oracle--contents n) ")"))
+      ('verse-block    (concat "(verse-block" (org-oracle--contents n) ")"))
+      ('special-block  (concat "(special-block :type "
+                               (org-oracle--quote (org-element-property :type n))
+                               (org-oracle--contents n) ")"))
+      ('code           (format "(code %s)" (org-oracle--quote (org-element-property :value n))))
+      ('verbatim       (format "(verbatim %s)" (org-oracle--quote (org-element-property :value n))))
+      ('plain-list     (concat "(plain-list :type "
+                               (symbol-name (org-element-property :type n))
+                               (org-oracle--contents n) ")"))
+      ('item           (org-oracle--item n))
+      ('table          (concat "(table" (org-oracle--contents n) ")"))
+      ('table-row      (if (eq (org-element-property :type n) 'rule)
+                           "(table-row :type rule)"
+                         (concat "(table-row" (org-oracle--contents n) ")")))
+      ('table-cell     (concat "(table-cell" (org-oracle--contents n) ")"))
+      ('footnote-reference
+                       (let ((label (org-element-property :label n)))
+                         (concat "(footnote-reference"
+                                 (if (and label (> (length label) 0))
+                                     (concat " :label " (org-oracle--quote label)) "")
+                                 (org-oracle--contents n) ")")))
+      ('footnote-definition
+                       (concat "(footnote-definition :label "
+                               (org-oracle--quote (org-element-property :label n))
+                               (org-oracle--contents n) ")"))
+      ('target         (format "(target :value %s)"
+                               (org-oracle--quote (org-element-property :value n))))
+      ('export-snippet (format "(export-snippet :back-end %s :value %s)"
+                               (org-oracle--quote (org-element-property :back-end n))
+                               (org-oracle--quote (or (org-element-property :value n) ""))))
+      ('line-break     "(line-break)")
+      ('timestamp      (format "(timestamp :type %s :raw-value %s)"
+                               (symbol-name (org-element-property :type n))
+                               (org-oracle--quote (org-element-property :raw-value n))))
+      ('latex-fragment (format "(latex-fragment :value %s)"
+                               (org-oracle--quote (org-element-property :value n))))
+      ('latex-environment (format "(latex-environment :value %s)"
+                                  (org-oracle--quote (org-element-property :value n))))
+      ('macro          (let* ((key  (org-element-property :key n))
+                             (args (org-element-property :args n))
+                             (out  (format "(macro :key %s" (org-oracle--quote key))))
+                         (when args
+                           (setq out (concat out " :args (" (mapconcat #'org-oracle--quote args " ") ")")))
+                         (concat out ")")))
+      ('headline       (org-oracle--headline n))
+      ('link           (org-oracle--link n))
+      ;; Unmodeled construct (citation, radio-target, ...): drop it.
+      ;; Inputs for the oracle must stay within the supported subset.
+      (_ nil)))))
+
+;;;###autoload
+(defun org-oracle-princ-file (path)
+  "Parse PATH with org-element and `princ' the canonical dump S-expr.
+No trailing newline (matches `$(build_debug/jorg dump --canonical FILE)'
+after command substitution)."
+  (with-temp-buffer
+    (insert-file-contents path)
+    (let ((org-inhibit-startup t)
+          (org-element-use-cache nil))
+      (org-mode)
+      (princ (or (org-oracle--node (org-element-parse-buffer)) "")))))
+
+(provide 'org-oracle)
+;;; org-oracle.el ends here

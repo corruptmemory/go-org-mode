@@ -1,0 +1,12 @@
+A standard ref[fn:1], a named ref[fn:note], an inline[fn:inl:the *inline* def],
+and an anonymous[fn::an anonymous def] reference in a paragraph.
+
+A second paragraph with another ref[fn:1] reuse.
+
+[fn:1] The first definition, one line.
+
+[fn:note] A multi-paragraph definition with /emphasis/.
+
+This second paragraph still belongs to the note (single blank line).
+
+[fn:inl] A definition for the inline-labeled footnote.

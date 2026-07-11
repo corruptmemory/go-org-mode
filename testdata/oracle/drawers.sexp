@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Heading with properties")) (section (property-drawer (node-property :key "CUSTOM_ID" :value "my-id") (node-property :key "AUTHOR" :value "me")) (paragraph (plain-text "Body text after the property drawer.")) (drawer :drawer-name "LOGBOOK" (paragraph (plain-text "A line inside a generic drawer."))))))

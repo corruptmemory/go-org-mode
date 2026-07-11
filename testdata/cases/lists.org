@@ -1,0 +1,32 @@
+- apple
+- banana
+- cherry
+
+1. first
+2. second
+3) third
+
+- mixed bullets
++ plus bullet
+1. and a number
+
+- [ ] todo
+- [X] done
+- [-] partial
+
+- term one :: a short *bold* definition
+- term two :: another definition
+
+- top level
+  - nested a
+  - nested b
+- second top
+
+- multi para
+  continuation of the same paragraph
+
+  a second paragraph in the item
+- last item
+
+1. [@5] counter item
+2. follows the counter

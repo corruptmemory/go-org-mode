@@ -1,0 +1,16 @@
+#+NAME: para-name
+A captioned paragraph absorbs its name.
+
+#+CAPTION: A data table
+#+NAME: tbl-data
+| x | y |
+|---+---|
+| 1 | 2 |
+
+#+ATTR_LATEX: :placement [H]
+#+NAME: tbl-attr
+| a | b |
+
+#+NAME: kept-because-blank-follows
+
+This paragraph is separated, so the keyword above stays standalone.

@@ -1,0 +1,4 @@
+#+begin_example
+#+TODO: FOO | BAR
+#+end_example
+* FOO x

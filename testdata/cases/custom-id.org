@@ -1,0 +1,3 @@
+See [[#h:foo][the section]] and bare [[#h:foo]] too.
+
+Also [[#simple]] here.

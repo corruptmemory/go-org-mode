@@ -1,0 +1,11 @@
+Case [[File:p.org::1][a]] and [[HTTPS://x.com][b]] and <FILE:q.org> and HTTP://y.com/z end.
+
+App [[file+emacs:p.org::1][e]] and [[FILE+EMACS:r.org][g]] and plain file+emacs:y.org and angle <file+sys:z.org> end.
+
+Slash [[file://two.org][h]] and [[file:///three.org][i]] and [[file://///five.org][k]] and [[file+emacs:///x.org][l]] and [[//noscheme][m]] end.
+
+Esc [[file:a\]b.org][d1]] and [[file:a\[b.org][d2]] and [[file:a\\b.org][d3]] and [[plain a\]b][d4]] and [[#a\]b][c1]] and desc [[file:p.org][d\]e]] end.
+
+Not a link: [[a]b][d]] stays text.
+
+Unregistered [[file+foo:p.org][u]] and plain file+vlc:movie and run [[file:a\\\]b.org][d7]] end.

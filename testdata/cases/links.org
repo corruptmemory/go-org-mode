@@ -1,0 +1,7 @@
+See [[https://orgmode.org][Org]] now.
+
+Bare [[file:notes.org]] here.
+
+Visit https://example.org today.
+
+Angle <https://angle.org> end.

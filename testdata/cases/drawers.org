@@ -1,0 +1,10 @@
+* Heading with properties
+:PROPERTIES:
+:CUSTOM_ID: my-id
+:AUTHOR: me
+:END:
+Body text after the property drawer.
+
+:LOGBOOK:
+A line inside a generic drawer.
+:END:

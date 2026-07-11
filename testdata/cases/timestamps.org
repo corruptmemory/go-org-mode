@@ -1,0 +1,11 @@
+An active <2024-01-15 Mon> and an inactive [2024-01-15 Mon] stamp.
+
+With a time of day <2024-01-15 Mon 10:30> in the paragraph.
+
+A date range <2024-01-15 Mon>--<2024-01-20 Sat> spanning days.
+
+A same-day time range <2024-01-15 Mon 10:00-12:00> meeting.
+
+An inactive range [2024-01-15]--[2024-01-20] window.
+
+A repeating event <2024-01-15 Mon +1w> weekly.

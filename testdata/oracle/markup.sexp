@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "a") (bold (plain-text "bold")) (plain-text "and") (italic (plain-text "italic")) (plain-text "then") (underline (plain-text "under")) (plain-text "plus") (strike-through (plain-text "strike")) (plain-text "with") (verbatim "verb") (plain-text "and") (code "code") (plain-text "x"))))

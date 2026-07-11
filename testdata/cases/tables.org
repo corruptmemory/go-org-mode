@@ -1,0 +1,12 @@
+| Name  | Age | City     |
+|-------+-----+----------|
+| Alice |  30 | London   |
+| Bob   |  25 | *Paris*  |
+
+| key | value                          |
+|-----+--------------------------------|
+| doc | see [[https://orgmode.org][Org]] |
+| an  | empty || cell                  |
+
+| x | y |
+| 1 | 2 |

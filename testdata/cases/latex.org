@@ -1,0 +1,15 @@
+Inline math \(x^2\) and display \[E=mc^2\] in a sentence.
+
+Double dollar $$a+b$$ and a command \sqrt{2} plus \cmd[opt]{arg} here.
+
+A known entity \alpha stays an entity, not a fragment.
+
+#+NAME: eq-one
+\begin{equation}
+E = mc^2
+\end{equation}
+
+\begin{align}
+a &= b \\
+c &= d
+\end{align}

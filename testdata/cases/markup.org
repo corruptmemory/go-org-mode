@@ -1,0 +1,1 @@
+a *bold* and /italic/ then _under_ plus +strike+ with =verb= and ~code~ x

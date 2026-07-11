@@ -1,0 +1,11 @@
+Deep [[file:p.org::#setup][setup]] and [[file:p.org::*Results][results]] and [[file:p.org::42][line]].
+
+Rex [[file:p.org::/regexp/][re]] and text [[file:p.org::some text here][fuzzyopt]].
+
+Split [[file:a::b::c][first]] and empty [[file:p.org::][none]].
+
+Schemeless [[./rel.org::#id][rel]] and [[/abs.org::1][abs]] and [[../up.org::1][up]] and [[~/h.org::1][home]].
+
+Not split: [[bare.org::1][bare]] and [[.hidden::1][hidden]] and [[https://x.com/a::b][web]] and [[id:abc::#x][idl]] and [[#h:foo::x][cid]].
+
+Angle <file:p.org::1> and plain file:p.org::22 end.

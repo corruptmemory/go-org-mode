@@ -1,0 +1,7 @@
+Water is H_2O and energy is E=mc^2 in physics.
+
+Braced forms a_{i+1} and b^{n-1} keep groups together.
+
+Signed p_+1 and q^-3, dotted r_a.b, and trailing m^2, end.
+
+A real _underline_ still works (space before the underscore).
