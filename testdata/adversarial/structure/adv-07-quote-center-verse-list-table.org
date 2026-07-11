@@ -1,0 +1,20 @@
+* Blocks containing lists and tables
+#+begin_quote
+- [ ] quote list item
+  - tag :: nested descriptive item
+| quote | table |
+|-------+-------|
+| q     |       |
+#+end_quote
+
+#+begin_center
+Centered *bold* paragraph.
+1. [@2] centered ordered item
+2. centered ordered item two
+#+end_center
+
+#+begin_verse
+Verse first line with /italic/
+  Verse second line with [[file:note.org][file link]]
+#+end_verse
+

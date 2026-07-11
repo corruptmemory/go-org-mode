@@ -1,0 +1,13 @@
+* Case variants
+:properties:
+:custom_id: lower-case-property-drawer
+:Owner: Mixed
+:END:
+
+#+BEGIN_SRC python :session test
+print("case")
+#+END_SRC
+
+:Mixed-Drawer:
+inside mixed drawer
+:END:

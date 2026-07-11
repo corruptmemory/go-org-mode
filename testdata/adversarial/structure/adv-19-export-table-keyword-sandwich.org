@@ -1,0 +1,15 @@
+#+LANGUAGE: en
+| before | export |
+|--------+--------|
+| a      | b      |
+
+#+begin_export ascii
+plain export payload
+| not | table |
+#+end_export
+
+#+KEYWORD: after export
+| after | export |
+|-------+--------|
+| c     | d      |
+

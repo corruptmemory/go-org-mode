@@ -1,0 +1,1 @@
+Literal markers: =*bold?* /italic?/= and ~_under_ +strike+ =verb?=~ outside *real*.

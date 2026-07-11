@@ -1,0 +1,11 @@
+* Center contents
+#+begin_center
+Centered paragraph before structures.
+
+| name | value |
+|------+-------|
+| c    | 3     |
+
+- centered list item
+- second centered item
+#+end_center

@@ -1,0 +1,1 @@
+Same marker stress: *outer *inner* outer* and /outer /inner/ outer/.

@@ -1,0 +1,12 @@
+* Indented blocks in list
+- Item with src block
+  #+begin_src sh
+  echo "under item"
+  #+end_src
+  Text after src.
+- Item with quote
+  #+begin_quote
+  quoted under item
+  - quoted list
+  #+end_quote
+  Done.

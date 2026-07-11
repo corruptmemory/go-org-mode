@@ -1,0 +1,20 @@
+#+SEQ_TODO: TODO ACTIVE HOLD | DONE
+* ACTIVE Root
+Root section paragraph.
+** HOLD Branch
+:PROPERTIES:
+:Branch: yes
+:END:
+#+begin_quote
+Branch quote.
+Stars in quote should stay paragraph text.
+#+end_quote
+*** TODO Leaf
+CLOSED: [2026-07-11 Sat]
+- leaf item
+  :LEAFDRAWER:
+  drawer text
+  :END:
+#+begin_src text
+leaf source
+#+end_src

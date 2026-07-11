@@ -1,0 +1,1 @@
+Subscript braced: x_{*bold* /italic/ _under_} and y^{+strike+ =verb= ~code~}.

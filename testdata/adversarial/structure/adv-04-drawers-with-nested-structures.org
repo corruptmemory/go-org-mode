@@ -1,0 +1,16 @@
+* DONE Drawer stress
+:PROPERTIES:
+:ID: abc-123
+:COOKIE_DATA: [1/3]
+:END:
+:LOGBOOK:
+- [X] drawer item
+  | when | note |
+  |------+------|
+  | now  | ok   |
+#+begin_example
+:not-a-drawer:
+#+end_example
+:END:
+After drawer paragraph.
+

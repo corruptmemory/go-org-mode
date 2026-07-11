@@ -1,0 +1,16 @@
+#+TITLE: Section keyword interactions
+#+OPTIONS: toc:nil
+
+- zeroth item
+  - child before heading
+
+* Table section
+#+NAME: named-table
+| a | b |
+|---+---|
+| 1 | 2 |
+
+#+NAME: unattached-name
+
+#+KEY: still a keyword
+Paragraph after unattached keyword.

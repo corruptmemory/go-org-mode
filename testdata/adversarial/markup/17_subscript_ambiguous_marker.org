@@ -1,0 +1,1 @@
+Ambiguous after word: x_*bold* and y^/italic/ and z_+strike+.

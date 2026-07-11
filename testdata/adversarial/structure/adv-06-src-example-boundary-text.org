@@ -1,0 +1,14 @@
+* Source and example boundaries
+#+begin_src sh :results output :exports both
+echo "#+end_example is literal here"
+echo "| not | a | table |"
+#+end_src
+
+#+begin_example
+#+begin_src text
+inside example block
+#+end_src
+#+end_example
+
+Paragraph after literal-looking end markers.
+

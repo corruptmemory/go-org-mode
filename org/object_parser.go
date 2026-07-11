@@ -15,7 +15,28 @@ const (
 
 var linkTypes = []string{"http", "https", "ftp", "mailto", "file", "id", "news", "doi", "elisp", "shell", "help"}
 
+type objectParseOptions struct {
+	allowTargets    bool
+	allowTimestamps bool
+}
+
+var defaultObjectParseOptions = objectParseOptions{
+	allowTargets:    true,
+	allowTimestamps: true,
+}
+
 func parseObjects(text string) []InlineObject {
+	return parseObjectsWithOptions(text, defaultObjectParseOptions)
+}
+
+func parseLinkDescriptionObjects(text string) []InlineObject {
+	opts := defaultObjectParseOptions
+	opts.allowTargets = false
+	opts.allowTimestamps = false
+	return parseObjectsWithOptions(text, opts)
+}
+
+func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObject {
 	var out []InlineObject
 	if text == "" {
 		return out
@@ -23,7 +44,7 @@ func parseObjects(text string) []InlineObject {
 
 	runStart := 0
 	for i := 0; i < len(text); {
-		consumed, obj := tryObject(text, i)
+		consumed, obj := tryObject(text, i, opts)
 		if consumed > 0 {
 			if i > runStart {
 				out = append(out, &PlainText{Text: collapsePlainWhitespace(text[runStart:i])})
@@ -59,21 +80,27 @@ func parseObjects(text string) []InlineObject {
 	return out
 }
 
-func tryObject(text string, i int) (int, InlineObject) {
+func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) {
 	switch text[i] {
 	case '[':
-		if consumed, obj := tryFootnoteRef(text, i); consumed > 0 {
+		if consumed, obj := tryFootnoteRef(text, i, opts); consumed > 0 {
 			return consumed, obj
 		}
-		if consumed, obj := tryTimestamp(text, i); consumed > 0 {
-			return consumed, obj
+		if opts.allowTimestamps {
+			if consumed, obj := tryTimestamp(text, i); consumed > 0 {
+				return consumed, obj
+			}
 		}
 	case '<':
-		if consumed, obj := tryTarget(text, i); consumed > 0 {
-			return consumed, obj
+		if opts.allowTargets {
+			if consumed, obj := tryTarget(text, i); consumed > 0 {
+				return consumed, obj
+			}
 		}
-		if consumed, obj := tryTimestamp(text, i); consumed > 0 {
-			return consumed, obj
+		if opts.allowTimestamps {
+			if consumed, obj := tryTimestamp(text, i); consumed > 0 {
+				return consumed, obj
+			}
 		}
 	case '@':
 		if consumed, obj := tryExportSnippet(text, i); consumed > 0 {
@@ -101,31 +128,39 @@ func tryObject(text string, i int) (int, InlineObject) {
 	if consumed, obj := tryLink(text, i); consumed > 0 {
 		return consumed, obj
 	}
+	if text[i] == '_' {
+		if consumed, obj := tryMarkup(text, i, markupUnderline, opts); consumed > 0 {
+			return consumed, obj
+		}
+	}
 	if text[i] == '_' || text[i] == '^' {
-		if consumed, obj := trySubsuperscript(text, i); consumed > 0 {
+		if consumed, obj := trySubsuperscript(text, i, opts); consumed > 0 {
 			return consumed, obj
 		}
 	}
 	if kind, ok := kindForMarker(text[i]); ok {
-		return tryMarkup(text, i, kind)
+		return tryMarkup(text, i, kind, opts)
 	}
 	return 0, nil
 }
 
-func trySubsuperscript(text string, i int) (int, InlineObject) {
-	if i == 0 || !isWordChar(text[i-1]) || i+1 >= len(text) {
+func trySubsuperscript(text string, i int, opts objectParseOptions) (int, InlineObject) {
+	if i == 0 || isOrgWhitespace(text[i-1]) || i+1 >= len(text) {
 		return 0, nil
 	}
 	make := func(content string) InlineObject {
 		if text[i] == '_' {
-			return &Subscript{Children: parseObjects(content)}
+			return &Subscript{Children: parseObjectsWithOptions(content, opts)}
 		}
-		return &Superscript{Children: parseObjects(content)}
+		return &Superscript{Children: parseObjectsWithOptions(content, opts)}
 	}
 	p := i + 1
 	if text[p] == '{' {
 		q := p + 1
 		for q < len(text) && text[q] != '}' && text[q] != '\n' {
+			if text[q] == '{' {
+				return 0, nil
+			}
 			q++
 		}
 		if q >= len(text) || text[q] != '}' {
@@ -142,6 +177,9 @@ func trySubsuperscript(text string, i int) (int, InlineObject) {
 			return 0, nil
 		}
 		return q + 1 - i, make(text[p : q+1])
+	}
+	if text[p] == '*' {
+		return p + 1 - i, make(text[p : p+1])
 	}
 	q := p
 	if text[q] == '+' || text[q] == '-' {
@@ -160,7 +198,7 @@ func trySubsuperscript(text string, i int) (int, InlineObject) {
 	return q - i, make(text[i+1 : q])
 }
 
-func tryFootnoteRef(text string, i int) (int, InlineObject) {
+func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObject) {
 	if i+3 >= len(text) || text[i:i+4] != "[fn:" {
 		return 0, nil
 	}
@@ -194,7 +232,7 @@ func tryFootnoteRef(text string, i int) (int, InlineObject) {
 		if q >= len(text) {
 			return 0, nil
 		}
-		return q + 1 - i, &FootnoteReference{Label: label, Children: parseObjects(text[defStart:q])}
+		return q + 1 - i, &FootnoteReference{Label: label, Children: parseObjectsWithOptions(text[defStart:q], opts)}
 	}
 	return 0, nil
 }
@@ -435,7 +473,7 @@ func tryEntity(text string, i int) (int, InlineObject) {
 	}
 	name := ""
 	nameEnd := 0
-	if q > p && isKnownEntity(text[nameStart:q]) {
+	if q > p && isKnownEntity(text[nameStart:q]) && (q >= len(text) || !isASCIILetter(text[q])) {
 		name = text[nameStart:q]
 		nameEnd = q
 	} else if isKnownEntity(text[nameStart:p]) {
@@ -641,7 +679,7 @@ func tryRegularLink(text string, i int) (int, InlineObject) {
 		return 0, nil
 	}
 	link := makeLink(LinkRegular, whole, text[i:q+2])
-	link.Description = parseObjects(text[descStart:q])
+	link.Description = parseLinkDescriptionObjects(text[descStart:q])
 	return q + 2 - i, link
 }
 
@@ -823,7 +861,7 @@ func matchLinkScheme(s string) (ok bool, isFile bool) {
 	return false, false
 }
 
-func tryMarkup(text string, i int, kind markupKind) (int, InlineObject) {
+func tryMarkup(text string, i int, kind markupKind, opts objectParseOptions) (int, InlineObject) {
 	if i > 0 && !isPreChar(text[i-1]) {
 		return 0, nil
 	}
@@ -840,21 +878,21 @@ func tryMarkup(text string, i int, kind markupKind) (int, InlineObject) {
 			continue
 		}
 		contents := text[i+1 : j]
-		return j + 1 - i, makeMarkupObject(kind, contents)
+		return j + 1 - i, makeMarkupObject(kind, contents, opts)
 	}
 	return 0, nil
 }
 
-func makeMarkupObject(kind markupKind, contents string) InlineObject {
+func makeMarkupObject(kind markupKind, contents string, opts objectParseOptions) InlineObject {
 	switch kind {
 	case markupBold:
-		return &Bold{Children: parseObjects(contents)}
+		return &Bold{Children: parseObjectsWithOptions(contents, opts)}
 	case markupItalic:
-		return &Italic{Children: parseObjects(contents)}
+		return &Italic{Children: parseObjectsWithOptions(contents, opts)}
 	case markupUnderline:
-		return &Underline{Children: parseObjects(contents)}
+		return &Underline{Children: parseObjectsWithOptions(contents, opts)}
 	case markupStrikeThrough:
-		return &StrikeThrough{Children: parseObjects(contents)}
+		return &StrikeThrough{Children: parseObjectsWithOptions(contents, opts)}
 	case markupVerbatim:
 		return &Verbatim{Text: contents}
 	case markupCode:

@@ -1,0 +1,6 @@
+Use [fn:deep] before definition.
+
+[fn:deep] Definition with [[file:notes.org::#anchor][file]] and $x$.
+Second line same paragraph with <<def-target>> and @@latex:\gamma@@.
+
+Outside paragraph \alpha.

@@ -1,0 +1,9 @@
+#+SEQ_TODO: TODO BLOCKED | DONE
+* TODO [#A] COMMENT Commented title with *markup* :tag1:@ops:
+Planning-like text not at first line.
+SCHEDULED: <2026-07-20 Mon>
+#+begin_center
+Centered under commented heading.
+#+end_center
+** BLOCKED [#C] Letter priority :deep:
+Paragraph under letter priority heading.

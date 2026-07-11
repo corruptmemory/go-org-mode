@@ -1,0 +1,11 @@
+#+CAPTION: A ragged table follows
+# A leading comment should not become paragraph text.
+| Name | Count | Note |
+|--+---|
+| one | 1 |
+| two | 2 | has | extra |
+| three || empty middle |
+| four | 4 | trailing
+
+#+KEY: value after table
+Text after a keyword.

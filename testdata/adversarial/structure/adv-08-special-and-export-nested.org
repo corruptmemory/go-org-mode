@@ -1,0 +1,17 @@
+* Special block with ordinary contents
+#+begin_note
+Note paragraph before drawer.
+:INNER:
+- item inside special drawer
+:END:
+| a | b |
+|---+---|
+| 1 | 2 |
+#+end_note
+
+#+begin_export latex
+\begin{tabular}{ll}
+a & b
+\end{tabular}
+#+end_export
+

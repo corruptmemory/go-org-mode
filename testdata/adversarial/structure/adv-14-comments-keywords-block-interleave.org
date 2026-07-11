@@ -1,0 +1,14 @@
+#+AUTHOR: Differential Bot
+# top comment one
+# top comment two
+
+Paragraph before keyword.
+#+DATE: 2026-07-11
+Paragraph after keyword with =verbatim= and ~code~.
+
+# comment before block
+#+begin_example
+# example comment is literal
+#+end_example
+#+OPTIONS: toc:nil
+

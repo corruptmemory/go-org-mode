@@ -1,0 +1,17 @@
+#+TITLE: Ragged Tables Around Blocks
+# comment before table is canonical invisible
+| left | middle | right |
+|------+--------+-------|
+| only | two |
+|      |        |       |
+| tail | has | extra | cells |
+
+#+begin_quote
+Inside quote before table.
+| q1 | q2 |
+|----+----|
+|    | z  |
+#+end_quote
+
+#+KEY: value after quote
+

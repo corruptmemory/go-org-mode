@@ -1,0 +1,9 @@
+* Verse object parsing
+#+begin_verse
+first line with *bold*
+second line with <2026-07-11 Sat>
+third line with \\alpha entity
+#+end_verse
+
+Paragraph after verse.
+

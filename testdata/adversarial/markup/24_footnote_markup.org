@@ -1,0 +1,3 @@
+Footnote ref [fn:m:*bold* /italic/] inline.
+
+[fn:m] Definition with _under_ and ~code~.

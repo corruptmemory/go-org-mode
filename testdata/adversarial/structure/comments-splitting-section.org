@@ -1,0 +1,14 @@
+#+TITLE: Comment pressure
+
+Paragraph before comments.
+# first comment line
+# second comment line
+Paragraph after comments.
+
+* Heading after comment
+# comment before list
+- item one
+# comment between list and table
+| a | b |
+|---+---|
+| 1 | 2 |

@@ -1,0 +1,8 @@
+* Table pipe variants
+  | left | right
+  |--+--
+  | a | b
+  |  | empty-left
+  | c ||
+
+Paragraph after indented table.

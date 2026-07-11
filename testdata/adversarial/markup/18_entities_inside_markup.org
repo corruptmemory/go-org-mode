@@ -1,0 +1,1 @@
+Entities: *alpha \alpha beta* and /arrow \rightarrow inside/ plus _copyright \copy_.

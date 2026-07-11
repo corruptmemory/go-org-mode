@@ -1,0 +1,23 @@
+#+SEQ_TODO: TODO NEXT WAITING | DONE CANCELED
+* NEXT [#B] Build block matrix :alpha:beta:
+DEADLINE: <2026-07-15 Wed> SCHEDULED: <2026-07-14 Tue> CLOSED: [2026-07-11 Sat]
+:PROPERTIES:
+:Owner: qa-team
+:Empty:
+:With_Colon: left:right:tail
+:END:
+# section comment before list
+- [ ] outer unchecked
+  1. [@3] [X] ordered child
+     | name | value |
+     |------+-------|
+     | a    |       |
+     | b    | two   |
+  2. [-] ordered child two
+     - term one :: descriptive child with *bold* tag body
+     - term two :: body with [[https://example.com][link]]
+- [X] sibling checked
+  :NOTE:
+  drawer paragraph inside list.
+  :END:
+

@@ -1,0 +1,17 @@
+* Parent
+- first item
+  :ITEMDRAWER:
+  item drawer paragraph
+  :END:
+- second item
+  1. nested ordered
+  2. nested ordered two
+
+:AFTERLIST:
+| d | t |
+|---+---|
+| 1 | 2 |
+:END:
+** Child after drawer
+Child paragraph.
+

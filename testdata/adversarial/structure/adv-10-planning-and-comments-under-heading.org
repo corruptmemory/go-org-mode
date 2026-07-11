@@ -1,0 +1,11 @@
+* WAITING Planning with comments :work:
+SCHEDULED: <2026-07-12 Sun> DEADLINE: <2026-07-13 Mon>
+# comment line immediately after planning
+#+KEY: value in planned section
+- [ ] action one
+  # indented comment in list item
+  | state | owner |
+  |-------+-------|
+  | open  | me    |
+- [X] action two
+

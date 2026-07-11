@@ -1,0 +1,1 @@
+Superscript paren: power^(/italic/ *bold*) and base_(+strike+ _u_).

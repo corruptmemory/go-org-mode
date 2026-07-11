@@ -1,0 +1,12 @@
+#+BEGIN_EXPORT latex
+\begin{tabular}{ll}
+a & b
+\end{tabular}
+#+END_EXPORT
+
+# comment between raw export and heading
+* COMMENT Hidden heading :skip:
+:DRAWER:
+Still parsed under commented heading.
+:END:
+Visible text in commented heading body.

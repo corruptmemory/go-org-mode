@@ -1,0 +1,1 @@
+Escapes [[file:dir/a\]b.org::#id][right \beta]] and [[file:dir/a\[b.org::line 7][left]] and [[file:dir/a\\\]b.org::text][slash]].

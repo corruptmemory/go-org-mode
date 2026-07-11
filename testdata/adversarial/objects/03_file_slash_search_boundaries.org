@@ -1,0 +1,1 @@
+[[file://two.org::#top][two]][[file:///three.org::*Head][three]][[file://///five.org::/needle/][five]] <file:///var/log/org.log::12> file+sys:///tmp/x.org::44

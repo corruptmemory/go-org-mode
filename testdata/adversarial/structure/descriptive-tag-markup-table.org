@@ -1,0 +1,11 @@
+* Descriptions with embedded tables
+- *alpha* tag :: first definition paragraph with /italic/ word.
+
+  | key | value |
+  |-----+-------|
+  | a   | one   |
+  | b   |       |
+
+- [[https://example.com][link tag]] :: second definition
+  - [ ] nested action
+  - [X] nested done

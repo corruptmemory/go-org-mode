@@ -1,0 +1,14 @@
+* Recursive blocks
+#+begin_quote
+Quoted intro paragraph.
+
+- [ ] quoted task
+  1. [@2] quoted ordered child
+  2. quoted ordered sibling
+
+#+begin_center
+Centered *inside* quote.
+#+end_center
+#+end_quote
+
+After quote.

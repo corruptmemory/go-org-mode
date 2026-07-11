@@ -1,0 +1,10 @@
+* Ordered to descriptive transitions
+1. [@10] ordered root
+   - label one :: descriptive child paragraph
+     1. [@2] ordered grandchild
+     2. ordered grandchild two
+   - label two :: descriptive child with table
+     | x | y |
+     |---+---|
+     | 1 | 2 |
+2. ordered sibling

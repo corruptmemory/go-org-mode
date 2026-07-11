@@ -1,0 +1,1 @@
+Text[fn:mix:see [[https://e.example][E]] at <2024-04-05 Fri> <<fn-tgt>> \alpha {{{m(a\,b)}}} \(x\)] after.

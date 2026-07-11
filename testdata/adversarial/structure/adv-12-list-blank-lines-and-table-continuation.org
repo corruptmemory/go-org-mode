@@ -1,0 +1,11 @@
+* List blank line edges
+- [ ] first item paragraph one
+
+  paragraph two after one blank should stay in item
+  | kept | table |
+  |------+-------|
+  | yes  |       |
+- [X] second item
+
+Paragraph after list separated by one blank at base.
+

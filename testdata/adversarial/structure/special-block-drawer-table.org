@@ -1,0 +1,12 @@
+* Special block content
+#+begin_note
+Note paragraph before drawer.
+
+:INNER:
+Drawer line in special block.
+:END:
+
+| item | state |
+|------+-------|
+| one  | open  |
+#+end_note
