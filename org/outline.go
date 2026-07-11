@@ -1,5 +1,12 @@
 package org
 
+import (
+	"strconv"
+	"strings"
+)
+
+var defaultTodoKeywords = []string{"TODO", "DONE"}
+
 // Parse parses Org source into a document tree.
 func Parse(source string) *Document {
 	return ParseDocument(source)
@@ -7,49 +14,40 @@ func Parse(source string) *Document {
 
 // ParseDocument parses Org source into a document tree.
 func ParseDocument(source string) *Document {
-	return ParseOutline(source)
-}
-
-// ParseOutline parses Org headings with standard outline nesting plus section
-// bodies under the document or their owning heading.
-func ParseOutline(source string) *Document {
 	doc := &Document{}
+	todoKeywords := collectTodoKeywords(source)
 	var stack []*Heading
 	sectionStart := -1
 	sectionEnd := 0
 
 	flushSection := func() {
-		if sectionStart < 0 {
-			return
-		}
-		if !hasNonBlank(source[sectionStart:sectionEnd]) {
+		if sectionStart < 0 || !hasNonBlank(source[sectionStart:sectionEnd]) {
 			sectionStart = -1
 			return
 		}
-		section := parseSectionBody(source[sectionStart:sectionEnd])
+		section := &Section{}
+		body := source[sectionStart:sectionEnd]
+		trailingNewline := sectionEnd < len(source) && source[sectionEnd] == '\n'
+		parseSectionBody(&section.Children, body, source, len(stack) > 0, trailingNewline)
 		if len(stack) == 0 {
-			doc.Section = section
+			doc.Children = append(doc.Children, section)
 		} else {
-			stack[len(stack)-1].Section = section
+			stack[len(stack)-1].Children = append(stack[len(stack)-1].Children, section)
 		}
 		sectionStart = -1
 	}
 
 	for pos := 0; pos < len(source); {
 		line, next := nextLine(source, pos)
-		level, title, ok := parseHeadingLine(line)
+		level, after, ok := parseHeadingStart(line)
 		if ok {
 			flushSection()
-			heading := &Heading{Level: level}
-			if title != "" {
-				heading.Title = parseObjects(title)
-			}
-
 			for len(stack) > 0 && stack[len(stack)-1].Level >= level {
 				stack = stack[:len(stack)-1]
 			}
+			heading := parseHeadline(line, level, after, todoKeywords)
 			if len(stack) == 0 {
-				doc.Headings = append(doc.Headings, heading)
+				doc.Children = append(doc.Children, heading)
 			} else {
 				parent := stack[len(stack)-1]
 				parent.Children = append(parent.Children, heading)
@@ -64,8 +62,919 @@ func ParseOutline(source string) *Document {
 		pos = next
 	}
 	flushSection()
-
 	return doc
+}
+
+func parseHeadingStart(line string) (level int, after int, ok bool) {
+	for level < len(line) && line[level] == '*' {
+		level++
+	}
+	if level == 0 || level >= len(line) || line[level] != ' ' {
+		return 0, 0, false
+	}
+	return level, level + 1, true
+}
+
+func collectTodoKeywords(source string) []string {
+	var out []string
+	inBlock := false
+	blockType := ""
+	for pos := 0; pos < len(source); {
+		line, next := nextLine(source, pos)
+		if inBlock {
+			if isBlockEnd(line, blockType) {
+				inBlock = false
+			}
+			pos = next
+			continue
+		}
+		if ok, typ, _ := parseBlockBegin(line); ok {
+			inBlock = true
+			blockType = typ
+			pos = next
+			continue
+		}
+		if ok, key, value := parseKeywordLine(line); ok && (equalCI(key, "TODO") || equalCI(key, "SEQ_TODO") || equalCI(key, "TYP_TODO")) {
+			addTodoWords(&out, value)
+		}
+		pos = next
+	}
+	if len(out) == 0 {
+		out = append(out, defaultTodoKeywords...)
+	}
+	return out
+}
+
+func addTodoWords(out *[]string, value string) {
+	for _, word := range strings.Fields(value) {
+		if word == "|" {
+			continue
+		}
+		if idx := strings.IndexByte(word, '('); idx >= 0 {
+			word = word[:idx]
+		}
+		if word != "" {
+			*out = append(*out, word)
+		}
+	}
+}
+
+func parseHeadline(line string, level int, after int, todoKeywords []string) *Heading {
+	h := &Heading{Level: level}
+	rest := trimOrgRight(line[after:])
+	rest = takeTrailingTags(rest, &h.Tags)
+	word, wordEnd := firstWord(rest)
+	for _, todo := range todoKeywords {
+		if word == todo {
+			h.Todo = todo
+			rest = trimOrgLeft(rest[wordEnd:])
+			break
+		}
+	}
+	if pr, prEnd, ok := parsePriority(rest); ok {
+		h.Priority = pr
+		rest = trimOrgLeft(rest[prEnd:])
+	}
+	commentWord, commentEnd := firstWord(rest)
+	if commentWord == "COMMENT" {
+		h.Commented = true
+		rest = trimOrgLeft(rest[commentEnd:])
+	}
+	h.Title = parseObjects(trimOrgRight(rest))
+	return h
+}
+
+func firstWord(s string) (string, int) {
+	i := 0
+	for i < len(s) && s[i] != ' ' && s[i] != '\t' {
+		i++
+	}
+	return s[:i], i
+}
+
+func parsePriority(s string) (string, int, bool) {
+	if len(s) < 4 || s[0] != '[' || s[1] != '#' {
+		return "", 0, false
+	}
+	i := 2
+	if i+1 < len(s) && s[i] >= 'A' && s[i] <= 'Z' && s[i+1] == ']' {
+		return string(s[i]), i + 2, true
+	}
+	n := 0
+	digits := 0
+	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
+		n = n*10 + int(s[i]-'0')
+		i++
+		digits++
+	}
+	if digits > 0 && i < len(s) && s[i] == ']' && n <= 64 {
+		return strconv.Itoa(n), i + 1, true
+	}
+	return "", 0, false
+}
+
+func takeTrailingTags(s string, tags *[]string) string {
+	end := len(s)
+	for end > 0 && (s[end-1] == ' ' || s[end-1] == '\t') {
+		end--
+	}
+	if end == 0 || s[end-1] != ':' {
+		return s
+	}
+	start := end - 1
+	j := start - 1
+	valid := false
+	for j >= 0 {
+		c := s[j]
+		if c == ':' {
+			valid = true
+			j--
+			continue
+		}
+		if isTagChar(c) {
+			j--
+			continue
+		}
+		break
+	}
+	if !valid {
+		return s
+	}
+	tagRegion := s[j+1 : end]
+	var parsed []string
+	seg := 1
+	for k := 1; k < len(tagRegion); k++ {
+		if tagRegion[k] == ':' {
+			if k > seg {
+				parsed = append(parsed, tagRegion[seg:k])
+			}
+			seg = k + 1
+		}
+	}
+	*tags = parsed
+	return trimOrgRight(s[:j+1])
+}
+
+func isTagChar(c byte) bool {
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+		(c >= '0' && c <= '9') || c == '_' || c == '@' || c == '#' || c == '%'
+}
+
+func parseSectionBody(children *[]Node, body string, source string, planningAllowed bool, bodyTrailingNewline bool) {
+	pos := 0
+	paraStart := -1
+	paraEnd := 0
+	pendingAffiliated := false
+
+	clearPending := func() {
+		pendingAffiliated = false
+	}
+	flushPara := func() {
+		if paraStart < 0 {
+			return
+		}
+		paragraph := &Paragraph{Objects: parseObjects(trimOrgSpace(body[paraStart:paraEnd]))}
+		*children = append(*children, paragraph)
+		paraStart = -1
+		clearPending()
+	}
+
+	if planningAllowed && len(body) > 0 {
+		line0, next0 := nextLine(body, 0)
+		if isPlanningLine(line0) {
+			*children = append(*children, parsePlanningLine(line0))
+			pos = next0
+		}
+	}
+
+	for pos < len(body) {
+		line, next := nextLine(body, pos)
+		if parseItemHeader(line).ok {
+			flushPara()
+			pos = parsePlainList(children, body, source, pos)
+			clearPending()
+			continue
+		}
+		if isTableLine(line) {
+			flushPara()
+			pos = parseTable(children, body, source, pos)
+			clearPending()
+			continue
+		}
+		if ok, label, contentOff := parseFootnoteDefStart(line); ok {
+			flushPara()
+			pos = buildFootnoteDef(children, body, source, label, pos, pos+contentOff)
+			clearPending()
+			continue
+		}
+		if ok, btype, bparams := parseBlockBegin(line); ok {
+			flushPara()
+			contentStart := next
+			contentEnd := len(body)
+			afterEnd := len(body)
+			for p := next; p < len(body); {
+				l2, n2 := nextLine(body, p)
+				if isBlockEnd(l2, btype) {
+					contentEnd = p
+					afterEnd = n2
+					break
+				}
+				p = n2
+			}
+			*children = append(*children, buildBlock(body, source, btype, bparams, contentStart, contentEnd))
+			pos = afterEnd
+			clearPending()
+			continue
+		}
+		if ok, dname := parseDrawerStart(line); ok {
+			contentStart := next
+			contentEnd := -1
+			afterEnd := -1
+			for p := next; p < len(body); {
+				l2, n2 := nextLine(body, p)
+				if isDrawerEnd(l2) {
+					contentEnd = p
+					afterEnd = n2
+					break
+				}
+				p = n2
+			}
+			if contentEnd >= 0 {
+				flushPara()
+				*children = append(*children, buildDrawer(body, source, dname, contentStart, contentEnd))
+				pos = afterEnd
+				clearPending()
+				continue
+			}
+		}
+		if name := latexEnvBeginName(line); name != "" {
+			afterEnd := -1
+			for p := next; p < len(body); {
+				l2, n2 := nextLine(body, p)
+				if latexEnvEndMatches(l2, name) {
+					afterEnd = n2
+					break
+				}
+				p = n2
+			}
+			if afterEnd >= 0 {
+				flushPara()
+				value := body[pos:afterEnd]
+				if afterEnd == len(body) && bodyTrailingNewline {
+					value += "\n"
+				}
+				*children = append(*children, &LatexEnvironment{Value: value})
+				pos = afterEnd
+				clearPending()
+				continue
+			}
+		}
+		if ok, _ := isCommentLine(line); ok {
+			flushPara()
+			var parts []string
+			for p := pos; p < len(body); {
+				l2, n2 := nextLine(body, p)
+				ok2, off := isCommentLine(l2)
+				if !ok2 {
+					break
+				}
+				parts = append(parts, l2[off:])
+				p = n2
+				pos = p
+			}
+			*children = append(*children, &Comment{Value: strings.Join(parts, "\n")})
+			continue
+		}
+		if isBlankLine(line) {
+			flushPara()
+			pos = next
+			continue
+		}
+		if ok, key, value := parseKeywordLine(line); ok {
+			if isAffiliatedKeyword(key) {
+				flushPara()
+				p := pos
+				absorbed := false
+				for p < len(body) {
+					l2, n2 := nextLine(body, p)
+					ok2, k2, _ := parseKeywordLine(l2)
+					if !(ok2 && isAffiliatedKeyword(k2)) {
+						break
+					}
+					p = n2
+				}
+				if p < len(body) {
+					la, _ := nextLine(body, p)
+					absorbed = !isBlankLine(la)
+				}
+				if absorbed {
+					pendingAffiliated = true
+				} else {
+					for q := pos; q < p; {
+						l2, n2 := nextLine(body, q)
+						_, k2, v2 := parseKeywordLine(l2)
+						*children = append(*children, &Keyword{Key: strings.ToUpper(k2), Value: v2})
+						q = n2
+					}
+					clearPending()
+				}
+				pos = p
+				continue
+			}
+			flushPara()
+			*children = append(*children, &Keyword{Key: strings.ToUpper(key), Value: value})
+			clearPending()
+			pos = next
+			continue
+		}
+		if pendingAffiliated {
+			// The metadata is canonical-invisible; the next real element consumes it.
+		}
+		if paraStart < 0 {
+			paraStart = pos
+		}
+		paraEnd = pos + len(line)
+		pos = next
+	}
+	flushPara()
+}
+
+func buildBlock(body string, source string, btype string, params string, contentStart int, contentEnd int) *Block {
+	block := &Block{Type: strings.ToLower(btype)}
+	content := body[contentStart:contentEnd]
+	switch block.Type {
+	case "src":
+		block.Parameter = firstToken(params)
+		block.Value = content
+	case "example":
+		block.Value = content
+	case "export":
+		block.Parameter = strings.ToUpper(firstToken(params))
+		block.Value = content
+	case "verse":
+		for _, obj := range parseObjects(content) {
+			block.Children = append(block.Children, obj)
+		}
+	case "quote", "center":
+		parseSectionBody(&block.Children, content, source, false, false)
+	default:
+		parseSectionBody(&block.Children, content, source, false, false)
+	}
+	return block
+}
+
+func buildDrawer(body string, source string, name string, contentStart int, contentEnd int) Node {
+	if equalCI(name, "PROPERTIES") {
+		pd := &PropertyDrawer{}
+		for p := contentStart; p < contentEnd; {
+			line, next := nextLine(body, p)
+			if ok, key, value := parseNodeProperty(line); ok {
+				pd.Properties = append(pd.Properties, &NodeProperty{Key: strings.ToUpper(key), Value: value})
+			}
+			p = next
+		}
+		return pd
+	}
+	dr := &Drawer{Name: name}
+	parseSectionBody(&dr.Children, body[contentStart:contentEnd], source, false, false)
+	return dr
+}
+
+type itemHeader struct {
+	ok         bool
+	indent     int
+	bullet     string
+	ordered    bool
+	counter    int
+	checkbox   CheckboxKind
+	hasTag     bool
+	tagText    string
+	contentOff int
+}
+
+func parseItemHeader(line string) itemHeader {
+	h := itemHeader{counter: -1}
+	i := 0
+	for i < len(line) && line[i] == ' ' {
+		i++
+	}
+	h.indent = i
+	if i >= len(line) {
+		return h
+	}
+	bulletStart := i
+	c := line[i]
+	if c == '-' || c == '+' || c == '*' {
+		if c == '*' && h.indent == 0 {
+			return h
+		}
+		if i+1 < len(line) && line[i+1] != ' ' {
+			return h
+		}
+		i++
+	} else if c >= '0' && c <= '9' {
+		for i < len(line) && line[i] >= '0' && line[i] <= '9' {
+			i++
+		}
+		if i >= len(line) || (line[i] != '.' && line[i] != ')') {
+			return h
+		}
+		i++
+		if i < len(line) && line[i] != ' ' {
+			return h
+		}
+		h.ordered = true
+	} else {
+		return h
+	}
+	if i < len(line) && line[i] == ' ' {
+		i++
+	}
+	h.bullet = line[bulletStart:i]
+	h.ok = true
+
+	k := i
+	for k < len(line) && line[k] == ' ' {
+		k++
+	}
+	if k+2 < len(line) && line[k] == '[' && line[k+1] == '@' {
+		m := k + 2
+		n := 0
+		digits := 0
+		for m < len(line) && line[m] >= '0' && line[m] <= '9' {
+			n = n*10 + int(line[m]-'0')
+			m++
+			digits++
+		}
+		if digits > 0 && m < len(line) && line[m] == ']' {
+			h.counter = n
+			i = m + 1
+			if i < len(line) && line[i] == ' ' {
+				i++
+			}
+		}
+	}
+
+	k = i
+	for k < len(line) && line[k] == ' ' {
+		k++
+	}
+	if k+2 < len(line) && line[k] == '[' && line[k+2] == ']' {
+		switch line[k+1] {
+		case ' ':
+			h.checkbox = CheckboxOff
+			i = k + 3
+		case 'X', 'x':
+			h.checkbox = CheckboxOn
+			i = k + 3
+		case '-':
+			h.checkbox = CheckboxTrans
+			i = k + 3
+		}
+		if i == k+3 && i < len(line) && line[i] == ' ' {
+			i++
+		}
+	}
+
+	if found, tagEnd, contentOff := findTagSep(line[i:]); found {
+		h.hasTag = true
+		h.tagText = line[i : i+tagEnd]
+		i += contentOff
+	}
+	h.contentOff = i
+	return h
+}
+
+func findTagSep(s string) (bool, int, int) {
+	for i := 1; i+1 < len(s); i++ {
+		if s[i] == ':' && s[i+1] == ':' && s[i-1] == ' ' {
+			if i+2 >= len(s) {
+				return true, i - 1, len(s)
+			}
+			if s[i+2] == ' ' {
+				return true, i - 1, i + 3
+			}
+		}
+	}
+	return false, 0, 0
+}
+
+func leadingSpaces(line string) int {
+	i := 0
+	for i < len(line) && line[i] == ' ' {
+		i++
+	}
+	return i
+}
+
+func findListRegionEnd(body string, start int, baseIndent int) int {
+	pos := start
+	lastEnd := start
+	for pos < len(body) {
+		line, next := nextLine(body, pos)
+		if isBlankLine(line) {
+			blanks := 1
+			p := next
+			for p < len(body) {
+				l2, n2 := nextLine(body, p)
+				if !isBlankLine(l2) {
+					break
+				}
+				blanks++
+				p = n2
+			}
+			if blanks >= 2 || p >= len(body) {
+				return lastEnd
+			}
+			after, _ := nextLine(body, p)
+			ah := parseItemHeader(after)
+			if !(leadingSpaces(after) > baseIndent || (ah.ok && ah.indent == baseIndent)) {
+				return lastEnd
+			}
+			pos = next
+			continue
+		}
+		indent := leadingSpaces(line)
+		if indent < baseIndent {
+			return lastEnd
+		}
+		if indent == baseIndent && !parseItemHeader(line).ok {
+			return lastEnd
+		}
+		lastEnd = next
+		pos = next
+	}
+	return lastEnd
+}
+
+func trimTrailingBlankLines(body string, start int, end int) int {
+	last := start
+	for p := start; p < end; {
+		line, next := nextLine(body, p)
+		if !isBlankLine(line) {
+			last = next
+		}
+		p = next
+	}
+	return last
+}
+
+func parsePlainList(children *[]Node, body string, source string, start int) int {
+	firstLine, _ := nextLine(body, start)
+	baseIndent := parseItemHeader(firstLine).indent
+	regionEnd := findListRegionEnd(body, start, baseIndent)
+	pl := &PlainList{}
+	pos := start
+	for pos < regionEnd {
+		line, next := nextLine(body, pos)
+		h := parseItemHeader(line)
+		itemEnd := next
+		for p := next; p < regionEnd; {
+			l2, n2 := nextLine(body, p)
+			h2 := parseItemHeader(l2)
+			if h2.ok && h2.indent == baseIndent {
+				break
+			}
+			itemEnd = n2
+			p = n2
+		}
+		contentEnd := trimTrailingBlankLines(body, pos, itemEnd)
+		item := &Item{Bullet: h.bullet, Counter: h.counter, Checkbox: h.checkbox}
+		if h.hasTag {
+			item.Tag = parseObjects(trimOrgSpace(h.tagText))
+		}
+		contentStart := pos + h.contentOff
+		if contentStart < contentEnd {
+			parseSectionBody(&item.Children, body[contentStart:contentEnd], source, false, false)
+		}
+		pl.Items = append(pl.Items, item)
+		pos = itemEnd
+	}
+	if len(pl.Items) > 0 {
+		first := pl.Items[0]
+		if len(first.Tag) > 0 {
+			pl.Type = ListTypeDescriptive
+		} else if len(first.Bullet) > 0 && first.Bullet[0] >= '0' && first.Bullet[0] <= '9' {
+			pl.Type = ListTypeOrdered
+		} else {
+			pl.Type = ListTypeUnordered
+		}
+	}
+	*children = append(*children, pl)
+	return regionEnd
+}
+
+func isTableLine(line string) bool {
+	i := leadingSpaces(line)
+	return i < len(line) && line[i] == '|'
+}
+
+func isTableRuleLine(line string) bool {
+	i := leadingSpaces(line)
+	return i+1 < len(line) && line[i] == '|' && line[i+1] == '-'
+}
+
+func parseTable(children *[]Node, body string, source string, start int) int {
+	regionEnd := start
+	for p := start; p < len(body); {
+		line, next := nextLine(body, p)
+		if !isTableLine(line) {
+			break
+		}
+		regionEnd = next
+		p = next
+	}
+	table := &Table{}
+	for pos := start; pos < regionEnd; {
+		line, next := nextLine(body, pos)
+		row := &TableRow{IsRule: isTableRuleLine(line)}
+		if !row.IsRule {
+			parseTableCells(row, line)
+		}
+		table.Rows = append(table.Rows, row)
+		pos = next
+	}
+	*children = append(*children, table)
+	return regionEnd
+}
+
+func parseTableCells(row *TableRow, line string) {
+	i := leadingSpaces(line)
+	if i >= len(line) || line[i] != '|' {
+		return
+	}
+	segStart := i + 1
+	e := len(line)
+	for e > segStart && (line[e-1] == ' ' || line[e-1] == '\t') {
+		e--
+	}
+	end := len(line)
+	if e > segStart && line[e-1] == '|' {
+		end = e - 1
+	}
+	cs := segStart
+	for k := segStart; k <= end; k++ {
+		if k == end || line[k] == '|' {
+			cell := &TableCell{Objects: parseObjects(trimOrgSpace(line[cs:k]))}
+			row.Cells = append(row.Cells, cell)
+			cs = k + 1
+		}
+	}
+}
+
+func parseFootnoteDefStart(line string) (bool, string, int) {
+	if len(line) < 5 || !strings.HasPrefix(line, "[fn:") {
+		return false, "", 0
+	}
+	p := 4
+	labelStart := p
+	for p < len(line) && (isWordChar(line[p]) || line[p] == '-' || line[p] == '_') {
+		p++
+	}
+	if p == labelStart || p >= len(line) || line[p] != ']' {
+		return false, "", 0
+	}
+	return true, line[labelStart:p], p + 1
+}
+
+func buildFootnoteDef(children *[]Node, body string, source string, label string, beginPos int, contentStart int) int {
+	regionEnd := findFootnoteDefRegionEnd(body, beginPos)
+	fd := &FootnoteDefinition{Label: label}
+	if contentStart < regionEnd {
+		parseSectionBody(&fd.Children, body[contentStart:regionEnd], source, false, false)
+	}
+	*children = append(*children, fd)
+	return regionEnd
+}
+
+func findFootnoteDefRegionEnd(body string, start int) int {
+	_, afterFirst := nextLine(body, start)
+	pos := afterFirst
+	lastEnd := afterFirst
+	for pos < len(body) {
+		line, next := nextLine(body, pos)
+		if isBlankLine(line) {
+			blanks := 1
+			p := next
+			for p < len(body) {
+				l2, n2 := nextLine(body, p)
+				if !isBlankLine(l2) {
+					break
+				}
+				blanks++
+				p = n2
+			}
+			if blanks >= 2 || p >= len(body) {
+				return lastEnd
+			}
+			after, _ := nextLine(body, p)
+			if ok, _, _ := parseFootnoteDefStart(after); ok {
+				return lastEnd
+			}
+			pos = next
+			continue
+		}
+		if ok, _, _ := parseFootnoteDefStart(line); ok {
+			return lastEnd
+		}
+		lastEnd = next
+		pos = next
+	}
+	return lastEnd
+}
+
+func parseDrawerStart(line string) (bool, string) {
+	s := trimOrgSpace(line)
+	if len(s) < 2 || s[0] != ':' || s[len(s)-1] != ':' {
+		return false, ""
+	}
+	name := s[1 : len(s)-1]
+	if name == "" || equalCI(name, "END") {
+		return false, ""
+	}
+	for i := 0; i < len(name); i++ {
+		if !isDrawerNameChar(name[i]) {
+			return false, ""
+		}
+	}
+	return true, name
+}
+
+func isDrawerNameChar(c byte) bool {
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+		(c >= '0' && c <= '9') || c == '_' || c == '-'
+}
+
+func isDrawerEnd(line string) bool {
+	return equalCI(trimOrgSpace(line), ":END:")
+}
+
+func parseNodeProperty(line string) (bool, string, string) {
+	s := trimOrgLeft(line)
+	if len(s) < 2 || s[0] != ':' {
+		return false, "", ""
+	}
+	i := 1
+	for i < len(s) && s[i] != ':' {
+		i++
+	}
+	if i >= len(s) || i == 1 {
+		return false, "", ""
+	}
+	return true, s[1:i], trimOrgSpace(s[i+1:])
+}
+
+func parseBlockBegin(line string) (bool, string, string) {
+	s := trimOrgLeft(line)
+	if !startsWithCI(s, "#+begin_") {
+		return false, "", ""
+	}
+	rest := s[8:]
+	i := 0
+	for i < len(rest) && !isOrgWhitespace(rest[i]) {
+		i++
+	}
+	if i == 0 {
+		return false, "", ""
+	}
+	return true, rest[:i], trimOrgSpace(rest[i:])
+}
+
+func isBlockEnd(line string, typ string) bool {
+	s := trimOrgSpace(line)
+	return startsWithCI(s, "#+end_") && equalCI(s[6:], typ)
+}
+
+func firstToken(s string) string {
+	i := 0
+	for i < len(s) && !isOrgWhitespace(s[i]) {
+		i++
+	}
+	return s[:i]
+}
+
+func parseKeywordLine(line string) (bool, string, string) {
+	s := trimOrgLeft(line)
+	if len(s) < 3 || s[0] != '#' || s[1] != '+' {
+		return false, "", ""
+	}
+	i := 2
+	for i < len(s) && s[i] != ':' && !isOrgWhitespace(s[i]) {
+		i++
+	}
+	if i >= len(s) || s[i] != ':' || i == 2 {
+		return false, "", ""
+	}
+	return true, s[2:i], trimOrgSpace(s[i+1:])
+}
+
+func isAffiliatedKeyword(key string) bool {
+	k := key
+	if idx := strings.IndexByte(k, '['); idx >= 0 {
+		k = k[:idx]
+	}
+	if startsWithCI(k, "ATTR_") {
+		return true
+	}
+	for _, aff := range []string{"CAPTION", "DATA", "HEADER", "HEADERS", "LABEL", "NAME", "PLOT", "RESNAME", "RESULT", "RESULTS", "SOURCE", "SRCNAME", "TBLNAME"} {
+		if equalCI(k, aff) {
+			return true
+		}
+	}
+	return false
+}
+
+func latexEnvBeginName(line string) string {
+	s := trimOrgLeft(line)
+	if !strings.HasPrefix(s, `\begin{`) {
+		return ""
+	}
+	start := len(`\begin{`)
+	p := start
+	for p < len(s) && s[p] != '}' {
+		c := s[p]
+		if !(isASCIILetter(c) || isDigit(c) || c == '*') {
+			return ""
+		}
+		p++
+	}
+	if p >= len(s) || p == start {
+		return ""
+	}
+	return s[start:p]
+}
+
+func latexEnvEndMatches(line string, name string) bool {
+	s := trimOrgLeft(line)
+	if !strings.HasPrefix(s, `\end{`) {
+		return false
+	}
+	p := len(`\end{`)
+	return p+len(name) < len(s) && s[p:p+len(name)] == name && s[p+len(name)] == '}'
+}
+
+func isCommentLine(line string) (bool, int) {
+	i := 0
+	for i < len(line) && (line[i] == ' ' || line[i] == '\t') {
+		i++
+	}
+	if i >= len(line) || line[i] != '#' {
+		return false, 0
+	}
+	j := i + 1
+	if j >= len(line) {
+		return true, j
+	}
+	if line[j] == ' ' || line[j] == '\t' {
+		return true, j + 1
+	}
+	return false, 0
+}
+
+func isPlanningLine(line string) bool {
+	s := trimOrgLeft(line)
+	return strings.HasPrefix(s, "DEADLINE:") || strings.HasPrefix(s, "SCHEDULED:") || strings.HasPrefix(s, "CLOSED:")
+}
+
+func parsePlanningLine(line string) *Planning {
+	pl := &Planning{}
+	for i := 0; i < len(line); {
+		for i < len(line) && (line[i] == ' ' || line[i] == '\t') {
+			i++
+		}
+		which := ""
+		switch {
+		case strings.HasPrefix(line[i:], "DEADLINE:"):
+			which = "deadline"
+			i += len("DEADLINE:")
+		case strings.HasPrefix(line[i:], "SCHEDULED:"):
+			which = "scheduled"
+			i += len("SCHEDULED:")
+		case strings.HasPrefix(line[i:], "CLOSED:"):
+			which = "closed"
+			i += len("CLOSED:")
+		default:
+			i++
+			continue
+		}
+		for i < len(line) && (line[i] == ' ' || line[i] == '\t') {
+			i++
+		}
+		if i < len(line) {
+			if consumed, ts := tryTimestamp(line, i); consumed > 0 {
+				switch which {
+				case "deadline":
+					pl.Deadline = ts
+				case "scheduled":
+					pl.Scheduled = ts
+				case "closed":
+					pl.Closed = ts
+				}
+				i += consumed
+			}
+		}
+	}
+	return pl
 }
 
 func nextLine(source string, pos int) (line string, next int) {
@@ -79,52 +988,9 @@ func nextLine(source string, pos int) (line string, next int) {
 	return source[pos:end], end
 }
 
-func parseHeadingLine(line string) (level int, title string, ok bool) {
-	for level < len(line) && line[level] == '*' {
-		level++
-	}
-	if level == 0 || level >= len(line) || line[level] != ' ' {
-		return 0, "", false
-	}
-	return level, trimOrgRight(line[level+1:]), true
-}
-
-func parseSectionBody(body string) *Section {
-	section := &Section{}
-	paragraphStart := -1
-	paragraphEnd := 0
-
-	flushParagraph := func() {
-		if paragraphStart < 0 {
-			return
-		}
-		text := trimOrgSpace(body[paragraphStart:paragraphEnd])
-		section.Paragraphs = append(section.Paragraphs, &Paragraph{
-			Objects: parseObjects(text),
-		})
-		paragraphStart = -1
-	}
-
-	for pos := 0; pos < len(body); {
-		line, next := nextLine(body, pos)
-		if isBlankLine(line) {
-			flushParagraph()
-		} else {
-			if paragraphStart < 0 {
-				paragraphStart = pos
-			}
-			paragraphEnd = pos + len(line)
-		}
-		pos = next
-	}
-	flushParagraph()
-
-	return section
-}
-
 func isBlankLine(line string) bool {
 	for i := 0; i < len(line); i++ {
-		if !isOrgWhitespace(line[i]) {
+		if line[i] != ' ' && line[i] != '\t' && line[i] != '\r' {
 			return false
 		}
 	}
@@ -138,4 +1004,35 @@ func hasNonBlank(s string) bool {
 		}
 	}
 	return false
+}
+
+func startsWithCI(s string, prefix string) bool {
+	if len(s) < len(prefix) {
+		return false
+	}
+	for i := 0; i < len(prefix); i++ {
+		if toLowerByte(s[i]) != toLowerByte(prefix[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+func equalCI(a string, b string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if toLowerByte(a[i]) != toLowerByte(b[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+func toLowerByte(c byte) byte {
+	if c >= 'A' && c <= 'Z' {
+		return c + 32
+	}
+	return c
 }

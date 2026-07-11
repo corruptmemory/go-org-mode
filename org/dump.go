@@ -5,65 +5,271 @@ import (
 	"strings"
 )
 
-// DumpCanonical emits the canonical heading-outline S-expression.
+// DumpCanonical emits the oracle-compatible canonical S-expression.
 func DumpCanonical(doc *Document) string {
 	var b strings.Builder
-	writeDocument(&b, doc)
+	writeNode(&b, doc)
 	return b.String()
 }
 
-func writeDocument(b *strings.Builder, doc *Document) {
-	b.WriteString("(document")
-	if doc != nil {
-		if doc.Section != nil {
-			b.WriteByte(' ')
-			writeSection(b, doc.Section)
+func writeNode(b *strings.Builder, node Node) {
+	switch v := node.(type) {
+	case *Document:
+		b.WriteString("(document")
+		for _, child := range v.Children {
+			writeChild(b, child)
 		}
-		for _, heading := range doc.Headings {
-			b.WriteByte(' ')
-			writeHeading(b, heading)
+		b.WriteByte(')')
+	case *Section:
+		b.WriteString("(section")
+		for _, child := range v.Children {
+			writeChild(b, child)
 		}
+		b.WriteByte(')')
+	case *Paragraph:
+		b.WriteString("(paragraph")
+		writeInlineChildren(b, v.Objects)
+		b.WriteByte(')')
+	case *Heading:
+		b.WriteString("(heading :level ")
+		b.WriteString(strconv.Itoa(v.Level))
+		if v.Todo != "" {
+			b.WriteString(" :todo ")
+			writeQuoted(b, v.Todo)
+		}
+		if v.Priority != "" {
+			b.WriteString(" :priority ")
+			b.WriteString(v.Priority)
+		}
+		if v.Commented {
+			b.WriteString(" :commented")
+		}
+		b.WriteString(" :title (")
+		writeInlineObjects(b, v.Title)
+		b.WriteByte(')')
+		if len(v.Tags) > 0 {
+			b.WriteString(" :tags (")
+			for i, tag := range v.Tags {
+				if i > 0 {
+					b.WriteByte(' ')
+				}
+				b.WriteString(tag)
+			}
+			b.WriteByte(')')
+		}
+		for _, child := range v.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	case *PlainText:
+		writePlainText(b, v.Text)
+	case *Keyword:
+		b.WriteString("(keyword :key ")
+		writeQuoted(b, v.Key)
+		b.WriteString(" :value ")
+		writeQuoted(b, canonWhitespace(v.Value))
+		b.WriteByte(')')
+	case *Block:
+		writeBlock(b, v)
+	case *PropertyDrawer:
+		b.WriteString("(property-drawer")
+		for _, prop := range v.Properties {
+			b.WriteByte(' ')
+			writeNode(b, prop)
+		}
+		b.WriteByte(')')
+	case *NodeProperty:
+		b.WriteString("(node-property :key ")
+		writeQuoted(b, v.Key)
+		b.WriteString(" :value ")
+		writeQuoted(b, canonWhitespace(v.Value))
+		b.WriteByte(')')
+	case *Drawer:
+		b.WriteString("(drawer :drawer-name ")
+		writeQuoted(b, v.Name)
+		for _, child := range v.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	case *PlainList:
+		b.WriteString("(plain-list :type ")
+		switch v.Type {
+		case ListTypeOrdered:
+			b.WriteString("ordered")
+		case ListTypeDescriptive:
+			b.WriteString("descriptive")
+		default:
+			b.WriteString("unordered")
+		}
+		for _, item := range v.Items {
+			b.WriteByte(' ')
+			writeNode(b, item)
+		}
+		b.WriteByte(')')
+	case *Item:
+		b.WriteString("(item :bullet ")
+		writeQuoted(b, v.Bullet)
+		if v.Checkbox != CheckboxNone {
+			b.WriteString(" :checkbox ")
+			switch v.Checkbox {
+			case CheckboxOn:
+				b.WriteString("on")
+			case CheckboxOff:
+				b.WriteString("off")
+			case CheckboxTrans:
+				b.WriteString("trans")
+			}
+		}
+		if v.Counter >= 0 {
+			b.WriteString(" :counter ")
+			b.WriteString(strconv.Itoa(v.Counter))
+		}
+		if len(v.Tag) > 0 {
+			b.WriteString(" :tag (")
+			writeInlineObjects(b, v.Tag)
+			b.WriteByte(')')
+		}
+		for _, child := range v.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	case *Table:
+		b.WriteString("(table")
+		for _, row := range v.Rows {
+			b.WriteByte(' ')
+			writeNode(b, row)
+		}
+		b.WriteByte(')')
+	case *TableRow:
+		if v.IsRule {
+			b.WriteString("(table-row :type rule)")
+		} else {
+			b.WriteString("(table-row")
+			for _, cell := range v.Cells {
+				b.WriteByte(' ')
+				writeNode(b, cell)
+			}
+			b.WriteByte(')')
+		}
+	case *TableCell:
+		b.WriteString("(table-cell")
+		writeInlineChildren(b, v.Objects)
+		b.WriteByte(')')
+	case *FootnoteDefinition:
+		b.WriteString("(footnote-definition :label ")
+		writeQuoted(b, v.Label)
+		for _, child := range v.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	case *FootnoteReference:
+		b.WriteString("(footnote-reference")
+		if v.Label != "" {
+			b.WriteString(" :label ")
+			writeQuoted(b, v.Label)
+		}
+		writeInlineChildren(b, v.Children)
+		b.WriteByte(')')
+	case *Target:
+		b.WriteString("(target :value ")
+		writeQuoted(b, v.Value)
+		b.WriteByte(')')
+	case *ExportSnippet:
+		b.WriteString("(export-snippet :back-end ")
+		writeQuoted(b, v.Backend)
+		b.WriteString(" :value ")
+		writeQuoted(b, v.Value)
+		b.WriteByte(')')
+	case *LineBreak:
+		b.WriteString("(line-break)")
+	case *Timestamp:
+		b.WriteString("(timestamp :type ")
+		switch v.Type {
+		case TimestampInactive:
+			b.WriteString("inactive")
+		case TimestampActiveRange:
+			b.WriteString("active-range")
+		case TimestampInactiveRange:
+			b.WriteString("inactive-range")
+		case TimestampDiary:
+			b.WriteString("diary")
+		default:
+			b.WriteString("active")
+		}
+		b.WriteString(" :raw-value ")
+		writeQuoted(b, v.Raw)
+		b.WriteByte(')')
+	case *Entity:
+		b.WriteString("(entity :name ")
+		writeQuoted(b, v.Name)
+		b.WriteByte(')')
+	case *LatexFragment:
+		b.WriteString("(latex-fragment :value ")
+		writeQuoted(b, v.Value)
+		b.WriteByte(')')
+	case *LatexEnvironment:
+		b.WriteString("(latex-environment :value ")
+		writeQuoted(b, v.Value)
+		b.WriteByte(')')
+	case *Macro:
+		b.WriteString("(macro :key ")
+		writeQuoted(b, v.Key)
+		if len(v.Args) > 0 {
+			b.WriteString(" :args (")
+			for i, arg := range v.Args {
+				if i > 0 {
+					b.WriteByte(' ')
+				}
+				writeQuoted(b, arg)
+			}
+			b.WriteByte(')')
+		}
+		b.WriteByte(')')
+	case *Link:
+		writeLink(b, v)
+	case *Bold:
+		writeContainerMarkup(b, "bold", v.Children)
+	case *Italic:
+		writeContainerMarkup(b, "italic", v.Children)
+	case *Underline:
+		writeContainerMarkup(b, "underline", v.Children)
+	case *StrikeThrough:
+		writeContainerMarkup(b, "strike-through", v.Children)
+	case *Subscript:
+		writeContainerMarkup(b, "subscript", v.Children)
+	case *Superscript:
+		writeContainerMarkup(b, "superscript", v.Children)
+	case *Verbatim:
+		writeLiteralMarkup(b, "verbatim", v.Text)
+	case *Code:
+		writeLiteralMarkup(b, "code", v.Text)
+	case *Comment, *Planning:
+		// Canonical dumps omit comments and planning.
 	}
-	b.WriteByte(')')
 }
 
-func writeHeading(b *strings.Builder, heading *Heading) {
-	b.WriteString("(heading :level ")
-	b.WriteString(strconv.Itoa(heading.Level))
-	b.WriteString(" :title (")
-	writeInlineObjects(b, heading.Title)
-	b.WriteByte(')')
-	if heading.Section != nil {
-		b.WriteByte(' ')
-		writeSection(b, heading.Section)
+func writeChild(b *strings.Builder, child Node) {
+	if isCanonicalOmitted(child) {
+		return
 	}
-	for _, child := range heading.Children {
-		b.WriteByte(' ')
-		writeHeading(b, child)
-	}
-	b.WriteByte(')')
+	b.WriteByte(' ')
+	writeNode(b, child)
 }
 
-func writeSection(b *strings.Builder, section *Section) {
-	b.WriteString("(section")
-	if section != nil {
-		for _, paragraph := range section.Paragraphs {
-			b.WriteByte(' ')
-			writeParagraph(b, paragraph)
+func writeInlineChildren(b *strings.Builder, objects []InlineObject) {
+	wrote := false
+	for _, obj := range objects {
+		if isCanonicalEmpty(obj) {
+			continue
 		}
-	}
-	b.WriteByte(')')
-}
-
-func writeParagraph(b *strings.Builder, paragraph *Paragraph) {
-	b.WriteString("(paragraph")
-	if paragraph != nil {
-		if len(paragraph.Objects) > 0 {
+		if !wrote {
 			b.WriteByte(' ')
-			writeInlineObjects(b, paragraph.Objects)
+		} else {
+			b.WriteByte(' ')
 		}
+		writeNode(b, obj)
+		wrote = true
 	}
-	b.WriteByte(')')
 }
 
 func writeInlineObjects(b *strings.Builder, objects []InlineObject) {
@@ -75,58 +281,89 @@ func writeInlineObjects(b *strings.Builder, objects []InlineObject) {
 		if wrote {
 			b.WriteByte(' ')
 		}
-		if writeInlineObject(b, obj) {
-			wrote = true
-		}
+		writeNode(b, obj)
+		wrote = true
 	}
 }
 
-func writeInlineObject(b *strings.Builder, obj InlineObject) bool {
-	switch v := obj.(type) {
-	case *PlainText:
-		writePlainText(b, v.Text)
-		return true
-	case PlainText:
-		writePlainText(b, v.Text)
-		return true
-	case *Bold:
-		writeContainerMarkup(b, "bold", v.Children)
-		return true
-	case Bold:
-		writeContainerMarkup(b, "bold", v.Children)
-		return true
-	case *Italic:
-		writeContainerMarkup(b, "italic", v.Children)
-		return true
-	case Italic:
-		writeContainerMarkup(b, "italic", v.Children)
-		return true
-	case *Underline:
-		writeContainerMarkup(b, "underline", v.Children)
-		return true
-	case Underline:
-		writeContainerMarkup(b, "underline", v.Children)
-		return true
-	case *StrikeThrough:
-		writeContainerMarkup(b, "strike-through", v.Children)
-		return true
-	case StrikeThrough:
-		writeContainerMarkup(b, "strike-through", v.Children)
-		return true
-	case *Verbatim:
-		writeLiteralMarkup(b, "verbatim", v.Text)
-		return true
-	case Verbatim:
-		writeLiteralMarkup(b, "verbatim", v.Text)
-		return true
-	case *Code:
-		writeLiteralMarkup(b, "code", v.Text)
-		return true
-	case Code:
-		writeLiteralMarkup(b, "code", v.Text)
-		return true
+func writeBlock(b *strings.Builder, block *Block) {
+	switch block.Type {
+	case "src":
+		b.WriteString("(src-block")
+		if block.Parameter != "" {
+			b.WriteString(" :language ")
+			writeQuoted(b, block.Parameter)
+		}
+		b.WriteString(" :value ")
+		writeQuoted(b, block.Value)
+		b.WriteByte(')')
+	case "example":
+		b.WriteString("(example-block :value ")
+		writeQuoted(b, block.Value)
+		b.WriteByte(')')
+	case "export":
+		b.WriteString("(export-block")
+		if block.Parameter != "" {
+			b.WriteString(" :type ")
+			writeQuoted(b, block.Parameter)
+		}
+		b.WriteString(" :value ")
+		writeQuoted(b, block.Value)
+		b.WriteByte(')')
+	case "quote":
+		b.WriteString("(quote-block")
+		for _, child := range block.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	case "center":
+		b.WriteString("(center-block")
+		for _, child := range block.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	case "verse":
+		b.WriteString("(verse-block")
+		for _, child := range block.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
+	default:
+		b.WriteString("(special-block :type ")
+		writeQuoted(b, block.Type)
+		for _, child := range block.Children {
+			writeChild(b, child)
+		}
+		b.WriteByte(')')
 	}
-	return false
+}
+
+func writeLink(b *strings.Builder, link *Link) {
+	b.WriteString("(link :subtype ")
+	switch link.Subtype {
+	case LinkPlain:
+		b.WriteString("plain")
+	case LinkAngle:
+		b.WriteString("angle")
+	default:
+		b.WriteString("regular")
+	}
+	if link.Type != "" {
+		b.WriteString(" :type ")
+		b.WriteString(link.Type)
+	}
+	b.WriteString(" :path ")
+	writeQuoted(b, link.Path)
+	if link.HasSearchOption {
+		b.WriteString(" :search-option ")
+		writeQuoted(b, link.SearchOption)
+	}
+	if len(link.Description) > 0 {
+		b.WriteString(" :desc (")
+		writeInlineObjects(b, link.Description)
+		b.WriteByte(')')
+	}
+	b.WriteByte(')')
 }
 
 func writePlainText(b *strings.Builder, text string) {
@@ -143,7 +380,7 @@ func writeContainerMarkup(b *strings.Builder, name string, children []InlineObje
 			continue
 		}
 		b.WriteByte(' ')
-		writeInlineObject(b, child)
+		writeNode(b, child)
 	}
 	b.WriteByte(')')
 }
@@ -156,15 +393,18 @@ func writeLiteralMarkup(b *strings.Builder, name string, text string) {
 	b.WriteByte(')')
 }
 
-func isCanonicalEmpty(obj InlineObject) bool {
-	switch v := obj.(type) {
-	case *PlainText:
-		return canonWhitespace(v.Text) == ""
-	case PlainText:
-		return canonWhitespace(v.Text) == ""
+func isCanonicalOmitted(node Node) bool {
+	switch node.(type) {
+	case *Comment, *Planning:
+		return true
 	default:
 		return false
 	}
+}
+
+func isCanonicalEmpty(obj InlineObject) bool {
+	pt, ok := obj.(*PlainText)
+	return ok && canonWhitespace(pt.Text) == ""
 }
 
 func writeQuoted(b *strings.Builder, text string) {

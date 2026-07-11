@@ -13,6 +13,8 @@ const (
 	markupCode
 )
 
+var linkTypes = []string{"http", "https", "ftp", "mailto", "file", "id", "news", "doi", "elisp", "shell", "help"}
+
 func parseObjects(text string) []InlineObject {
 	var out []InlineObject
 	if text == "" {
@@ -58,11 +60,767 @@ func parseObjects(text string) []InlineObject {
 }
 
 func tryObject(text string, i int) (int, InlineObject) {
-	kind, ok := kindForMarker(text[i])
-	if !ok {
+	switch text[i] {
+	case '[':
+		if consumed, obj := tryFootnoteRef(text, i); consumed > 0 {
+			return consumed, obj
+		}
+		if consumed, obj := tryTimestamp(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	case '<':
+		if consumed, obj := tryTarget(text, i); consumed > 0 {
+			return consumed, obj
+		}
+		if consumed, obj := tryTimestamp(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	case '@':
+		if consumed, obj := tryExportSnippet(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	case '\\':
+		if consumed, obj := tryLineBreak(text, i); consumed > 0 {
+			return consumed, obj
+		}
+		if consumed, obj := tryEntity(text, i); consumed > 0 {
+			return consumed, obj
+		}
+		if consumed, obj := tryLatexFragment(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	case '$':
+		if consumed, obj := tryLatexFragment(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	case '{':
+		if consumed, obj := tryMacro(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	}
+	if consumed, obj := tryLink(text, i); consumed > 0 {
+		return consumed, obj
+	}
+	if text[i] == '_' || text[i] == '^' {
+		if consumed, obj := trySubsuperscript(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	}
+	if kind, ok := kindForMarker(text[i]); ok {
+		return tryMarkup(text, i, kind)
+	}
+	return 0, nil
+}
+
+func trySubsuperscript(text string, i int) (int, InlineObject) {
+	if i == 0 || !isWordChar(text[i-1]) || i+1 >= len(text) {
 		return 0, nil
 	}
-	return tryMarkup(text, i, kind)
+	make := func(content string) InlineObject {
+		if text[i] == '_' {
+			return &Subscript{Children: parseObjects(content)}
+		}
+		return &Superscript{Children: parseObjects(content)}
+	}
+	p := i + 1
+	if text[p] == '{' {
+		q := p + 1
+		for q < len(text) && text[q] != '}' && text[q] != '\n' {
+			q++
+		}
+		if q >= len(text) || text[q] != '}' {
+			return 0, nil
+		}
+		return q + 1 - i, make(text[p+1 : q])
+	}
+	if text[p] == '(' {
+		q := p + 1
+		for q < len(text) && text[q] != ')' && text[q] != '\n' {
+			q++
+		}
+		if q >= len(text) || text[q] != ')' {
+			return 0, nil
+		}
+		return q + 1 - i, make(text[p : q+1])
+	}
+	q := p
+	if text[q] == '+' || text[q] == '-' {
+		q++
+	}
+	runStart := q
+	for q < len(text) && (isWordChar(text[q]) || text[q] == '.' || text[q] == ',' || text[q] == '\\') {
+		q++
+	}
+	for q > runStart && !isWordChar(text[q-1]) {
+		q--
+	}
+	if q <= runStart {
+		return 0, nil
+	}
+	return q - i, make(text[i+1 : q])
+}
+
+func tryFootnoteRef(text string, i int) (int, InlineObject) {
+	if i+3 >= len(text) || text[i:i+4] != "[fn:" {
+		return 0, nil
+	}
+	p := i + 4
+	labelStart := p
+	for p < len(text) && (isWordChar(text[p]) || text[p] == '-' || text[p] == '_') {
+		p++
+	}
+	if p >= len(text) {
+		return 0, nil
+	}
+	label := text[labelStart:p]
+	if text[p] == ']' {
+		return p + 1 - i, &FootnoteReference{Label: label}
+	}
+	if text[p] == ':' {
+		defStart := p + 1
+		depth := 1
+		q := defStart
+		for q < len(text) {
+			if text[q] == '[' {
+				depth++
+			} else if text[q] == ']' {
+				depth--
+				if depth == 0 {
+					break
+				}
+			}
+			q++
+		}
+		if q >= len(text) {
+			return 0, nil
+		}
+		return q + 1 - i, &FootnoteReference{Label: label, Children: parseObjects(text[defStart:q])}
+	}
+	return 0, nil
+}
+
+func tryTarget(text string, i int) (int, InlineObject) {
+	if i+1 >= len(text) || text[i] != '<' || text[i+1] != '<' {
+		return 0, nil
+	}
+	if i+2 < len(text) && text[i+2] == '<' {
+		return 0, nil
+	}
+	if i > 0 && text[i-1] == '<' {
+		return 0, nil
+	}
+	p := i + 2
+	start := p
+	for p < len(text) && text[p] != '>' && text[p] != '<' && text[p] != '\n' {
+		p++
+	}
+	if p+1 >= len(text) || text[p] != '>' || text[p+1] != '>' {
+		return 0, nil
+	}
+	content := text[start:p]
+	if content == "" || isOrgWhitespace(content[0]) || isOrgWhitespace(content[len(content)-1]) {
+		return 0, nil
+	}
+	return p + 2 - i, &Target{Value: content}
+}
+
+func tryExportSnippet(text string, i int) (int, InlineObject) {
+	if i+1 >= len(text) || text[i] != '@' || text[i+1] != '@' {
+		return 0, nil
+	}
+	p := i + 2
+	backendStart := p
+	for p < len(text) && (isWordChar(text[p]) || text[p] == '-') {
+		p++
+	}
+	if p == backendStart || p >= len(text) || text[p] != ':' {
+		return 0, nil
+	}
+	valueStart := p + 1
+	q := valueStart
+	for q+1 < len(text) && !(text[q] == '@' && text[q+1] == '@') {
+		q++
+	}
+	if q+1 >= len(text) {
+		return 0, nil
+	}
+	return q + 2 - i, &ExportSnippet{Backend: text[backendStart:p], Value: text[valueStart:q]}
+}
+
+func tryMacro(text string, i int) (int, InlineObject) {
+	if i+2 >= len(text) || text[i] != '{' || text[i+1] != '{' || text[i+2] != '{' {
+		return 0, nil
+	}
+	p := i + 3
+	if p >= len(text) || !isASCIILetter(text[p]) {
+		return 0, nil
+	}
+	nameStart := p
+	for p < len(text) && (isWordChar(text[p]) || text[p] == '-' || text[p] == '_') {
+		p++
+	}
+	name := text[nameStart:p]
+	if p >= len(text) {
+		return 0, nil
+	}
+	var args []string
+	end := -1
+	if text[p] == '(' {
+		q := p + 1
+		for q <= len(text)-4 && !(text[q] == ')' && text[q+1] == '}' && text[q+2] == '}' && text[q+3] == '}') {
+			q++
+		}
+		if q > len(text)-4 {
+			return 0, nil
+		}
+		args = splitMacroArgs(text[p+1 : q])
+		end = q + 4
+	} else if text[p] == '}' && p+2 < len(text) && text[p+1] == '}' && text[p+2] == '}' {
+		end = p + 3
+	} else {
+		return 0, nil
+	}
+	return end - i, &Macro{Key: strings.ToLower(name), Args: args, Value: text[i:end]}
+}
+
+func splitMacroArgs(s string) []string {
+	var out []string
+	var b strings.Builder
+	seg := 0
+	for j := 0; j < len(s); {
+		if s[j] == '\\' {
+			r := j
+			for r < len(s) && s[r] == '\\' {
+				r++
+			}
+			if r < len(s) && s[r] == ',' {
+				n := r - j
+				b.WriteString(s[seg:j])
+				for k := 0; k < n/2; k++ {
+					b.WriteByte('\\')
+				}
+				if n%2 == 1 {
+					b.WriteByte(',')
+				} else {
+					out = append(out, b.String())
+					b.Reset()
+				}
+				j = r + 1
+				seg = j
+				continue
+			}
+			j = r
+			continue
+		}
+		if s[j] == ',' {
+			b.WriteString(s[seg:j])
+			out = append(out, b.String())
+			b.Reset()
+			j++
+			seg = j
+			continue
+		}
+		j++
+	}
+	b.WriteString(s[seg:])
+	out = append(out, b.String())
+	return out
+}
+
+func tryTimestamp(text string, i int) (int, *Timestamp) {
+	open := text[i]
+	if open != '<' && open != '[' {
+		return 0, nil
+	}
+	close := byte('>')
+	if open == '[' {
+		close = ']'
+	}
+	if !isDateAt(text, i+1) {
+		return 0, nil
+	}
+	j := i + 1
+	for j < len(text) && text[j] != close && text[j] != '\n' {
+		j++
+	}
+	if j >= len(text) || text[j] != close {
+		return 0, nil
+	}
+	firstEnd := j + 1
+	isRange := hasInnerTimeRange(text[i+1 : j])
+	end := firstEnd
+	if firstEnd+2 < len(text) && text[firstEnd] == '-' && text[firstEnd+1] == '-' && text[firstEnd+2] == open {
+		m := firstEnd + 3
+		for m < len(text) && text[m] != close && text[m] != '\n' {
+			m++
+		}
+		if m < len(text) && text[m] == close {
+			end = m + 1
+			isRange = true
+		}
+	}
+	ts := &Timestamp{Raw: text[i:end]}
+	if open == '<' {
+		if isRange {
+			ts.Type = TimestampActiveRange
+		} else {
+			ts.Type = TimestampActive
+		}
+	} else {
+		if isRange {
+			ts.Type = TimestampInactiveRange
+		} else {
+			ts.Type = TimestampInactive
+		}
+	}
+	return end - i, ts
+}
+
+func isDateAt(text string, p int) bool {
+	if p+9 >= len(text) {
+		return false
+	}
+	for k := 0; k < 4; k++ {
+		if !isDigit(text[p+k]) {
+			return false
+		}
+	}
+	return text[p+4] == '-' && isDigit(text[p+5]) && isDigit(text[p+6]) &&
+		text[p+7] == '-' && isDigit(text[p+8]) && isDigit(text[p+9])
+}
+
+func hasInnerTimeRange(content string) bool {
+	for k := 0; k < len(content); k++ {
+		if content[k] == '-' && k >= 3 && k+1 < len(content) &&
+			isDigit(content[k+1]) && isDigit(content[k-1]) &&
+			isDigit(content[k-2]) && content[k-3] == ':' {
+			return true
+		}
+	}
+	return false
+}
+
+func tryLineBreak(text string, i int) (int, InlineObject) {
+	if i+1 >= len(text) || text[i] != '\\' || text[i+1] != '\\' {
+		return 0, nil
+	}
+	j := i + 2
+	for j < len(text) && (text[j] == ' ' || text[j] == '\t') {
+		j++
+	}
+	if j < len(text) && text[j] != '\n' {
+		return 0, nil
+	}
+	if j < len(text) {
+		j++
+	}
+	return j - i, &LineBreak{}
+}
+
+func tryEntity(text string, i int) (int, InlineObject) {
+	if text[i] != '\\' {
+		return 0, nil
+	}
+	p := i + 1
+	nameStart := p
+	for p < len(text) && isASCIILetter(text[p]) {
+		p++
+	}
+	if p == nameStart {
+		return 0, nil
+	}
+	q := p
+	for q < len(text) && isDigit(text[q]) {
+		q++
+	}
+	name := ""
+	nameEnd := 0
+	if q > p && isKnownEntity(text[nameStart:q]) {
+		name = text[nameStart:q]
+		nameEnd = q
+	} else if isKnownEntity(text[nameStart:p]) {
+		name = text[nameStart:p]
+		nameEnd = p
+	} else {
+		return 0, nil
+	}
+	end := nameEnd
+	if end+1 < len(text) && text[end] == '{' && text[end+1] == '}' {
+		end += 2
+	}
+	return end - i, &Entity{Name: name}
+}
+
+func tryLatexFragment(text string, i int) (int, InlineObject) {
+	end := -1
+	if text[i] == '\\' {
+		if i+1 >= len(text) {
+			return 0, nil
+		}
+		switch text[i+1] {
+		case '(':
+			end = latexFindClose(text, i+2, `\)`)
+		case '[':
+			end = latexFindClose(text, i+2, `\]`)
+		default:
+			if isASCIILetter(text[i+1]) {
+				end = latexScanCommand(text, i)
+			} else {
+				return 0, nil
+			}
+		}
+	} else if text[i] == '$' {
+		if i+1 < len(text) && text[i+1] == '$' {
+			end = latexFindClose(text, i+2, "$$")
+		} else {
+			end = singleDollarClose(text, i)
+		}
+	} else {
+		return 0, nil
+	}
+	if end < 0 {
+		return 0, nil
+	}
+	return end - i, &LatexFragment{Value: text[i:end]}
+}
+
+func latexFindClose(text string, from int, delim string) int {
+	for p := from; p+len(delim) <= len(text); p++ {
+		if text[p:p+len(delim)] == delim {
+			return p + len(delim)
+		}
+	}
+	return -1
+}
+
+func latexScanCommand(text string, i int) int {
+	p := i + 1
+	for p < len(text) && isASCIILetter(text[p]) {
+		p++
+	}
+	if p < len(text) && text[p] == '*' {
+		p++
+	}
+	for p < len(text) && (text[p] == '{' || text[p] == '[') {
+		open := text[p]
+		q := p + 1
+		closed := false
+		for q < len(text) {
+			ch := text[q]
+			if ch == '\n' {
+				break
+			}
+			if open == '{' {
+				if ch == '}' {
+					closed = true
+					q++
+					break
+				}
+				if ch == '{' {
+					break
+				}
+			} else {
+				if ch == ']' {
+					closed = true
+					q++
+					break
+				}
+				if ch == '[' || ch == '{' || ch == '}' {
+					break
+				}
+			}
+			q++
+		}
+		if !closed {
+			break
+		}
+		p = q
+	}
+	return p
+}
+
+func singleDollarClose(text string, i int) int {
+	if i > 0 && text[i-1] == '$' {
+		return -1
+	}
+	if i+1 >= len(text) || dollarBoundarySpace(text[i+1]) || text[i+1] == '$' {
+		return -1
+	}
+	for j := i + 1; j < len(text); j++ {
+		if text[j] == '\n' {
+			return -1
+		}
+		if text[j] == '$' {
+			if dollarBoundarySpace(text[j-1]) || text[j-1] == '$' {
+				return -1
+			}
+			if j+1 >= len(text) {
+				return j + 1
+			}
+			if text[j+1] == '$' {
+				return -1
+			}
+			if dollarPostOK(text[j+1]) {
+				return j + 1
+			}
+			return -1
+		}
+	}
+	return -1
+}
+
+func dollarBoundarySpace(c byte) bool {
+	return c == ' ' || c == '\t' || c == '\n' || c == '\r'
+}
+
+func dollarPostOK(c byte) bool {
+	if dollarBoundarySpace(c) {
+		return true
+	}
+	switch c {
+	case '.', ',', ';', ':', '!', '?', '\'', '"', ')', ']', '}':
+		return true
+	default:
+		return false
+	}
+}
+
+func tryLink(text string, i int) (int, InlineObject) {
+	if text[i] == '[' && i+1 < len(text) && text[i+1] == '[' {
+		if consumed, obj := tryRegularLink(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	}
+	if text[i] == '<' {
+		if consumed, obj := tryAngleLink(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	}
+	if isWordChar(text[i]) && (i == 0 || !isWordChar(text[i-1])) {
+		if consumed, obj := tryPlainLink(text, i); consumed > 0 {
+			return consumed, obj
+		}
+	}
+	return 0, nil
+}
+
+func tryRegularLink(text string, i int) (int, InlineObject) {
+	p := i + 2
+	pathEnd := -1
+	for j := p; j < len(text); {
+		c := text[j]
+		if c == '\\' && j+1 < len(text) && (text[j+1] == '\\' || text[j+1] == ']' || text[j+1] == '[') {
+			j += 2
+			continue
+		}
+		if c == ']' {
+			if j+1 >= len(text) {
+				return 0, nil
+			}
+			if text[j+1] == '[' || text[j+1] == ']' {
+				pathEnd = j
+				break
+			}
+			return 0, nil
+		}
+		j++
+	}
+	if pathEnd < 0 {
+		return 0, nil
+	}
+	whole, _ := unescapeBrackets(text[p:pathEnd])
+	if text[pathEnd+1] == ']' {
+		return pathEnd + 2 - i, makeLink(LinkRegular, whole, text[i:pathEnd+2])
+	}
+	descStart := pathEnd + 2
+	q := descStart
+	for q+1 < len(text) && !(text[q] == ']' && text[q+1] == ']') {
+		q++
+	}
+	if q+1 >= len(text) {
+		return 0, nil
+	}
+	link := makeLink(LinkRegular, whole, text[i:q+2])
+	link.Description = parseObjects(text[descStart:q])
+	return q + 2 - i, link
+}
+
+func unescapeBrackets(s string) (string, bool) {
+	needs := false
+	for i := 0; i < len(s); {
+		if s[i] == '\\' {
+			r := i
+			for r < len(s) && s[r] == '\\' {
+				r++
+			}
+			if r < len(s) && (s[r] == ']' || s[r] == '[') {
+				needs = true
+				break
+			}
+			i = r
+			continue
+		}
+		i++
+	}
+	if !needs {
+		return s, false
+	}
+	var b strings.Builder
+	seg := 0
+	for j := 0; j < len(s); {
+		if s[j] == '\\' {
+			r := j
+			for r < len(s) && s[r] == '\\' {
+				r++
+			}
+			if r < len(s) && (s[r] == ']' || s[r] == '[') {
+				n := r - j
+				b.WriteString(s[seg:j])
+				for k := 0; k < n/2; k++ {
+					b.WriteByte('\\')
+				}
+				seg = r
+				j = r + 1
+				continue
+			}
+			j = r
+			continue
+		}
+		j++
+	}
+	b.WriteString(s[seg:])
+	return b.String(), true
+}
+
+func tryAngleLink(text string, i int) (int, InlineObject) {
+	j := i + 1
+	colon := -1
+	for j < len(text) && text[j] != '>' {
+		if text[j] == ':' && colon < 0 {
+			colon = j
+		}
+		j++
+	}
+	if j >= len(text) || colon < 0 {
+		return 0, nil
+	}
+	if ok, _ := matchLinkScheme(text[i+1 : colon]); !ok {
+		return 0, nil
+	}
+	return j + 1 - i, makeLink(LinkAngle, text[i+1:j], text[i:j+1])
+}
+
+func tryPlainLink(text string, i int) (int, InlineObject) {
+	j := i
+	for j < len(text) && (isWordChar(text[j]) || text[j] == '+') {
+		j++
+	}
+	if j >= len(text) || text[j] != ':' {
+		return 0, nil
+	}
+	if ok, _ := matchLinkScheme(text[i:j]); !ok {
+		return 0, nil
+	}
+	k := j + 1
+	for k < len(text) && !isOrgWhitespace(text[k]) && !isBracket(text[k]) {
+		k++
+	}
+	for k > j+1 && isTrailingPunct(text[k-1]) {
+		k--
+	}
+	if k <= j+1 {
+		return 0, nil
+	}
+	return k - i, makeLink(LinkPlain, text[i:k], text[i:k])
+}
+
+func makeLink(subtype LinkSubtype, whole string, raw string) *Link {
+	link := &Link{Subtype: subtype, Raw: raw}
+	if subtype == LinkRegular && len(whole) > 0 && whole[0] == '#' {
+		link.Type = "custom-id"
+		link.Path = whole[1:]
+		return link
+	}
+	if colon := strings.IndexByte(whole, ':'); colon >= 0 {
+		typ := whole[:colon]
+		if ok, isFile := matchLinkScheme(typ); ok {
+			link.Path = whole[colon+1:]
+			if isFile {
+				link.Type = "file"
+				collapseLeadingSlashes(link)
+				splitSearchOption(link)
+			} else {
+				link.Type = typ
+			}
+			return link
+		}
+	}
+	link.Path = whole
+	if subtype == LinkRegular && isFileishPath(whole) {
+		splitSearchOption(link)
+	}
+	return link
+}
+
+func collapseLeadingSlashes(link *Link) {
+	p := link.Path
+	if len(p) < 3 || p[0] != '/' || p[1] != '/' || p[2] != '/' {
+		return
+	}
+	k := 3
+	for k < len(p) && p[k] == '/' {
+		k++
+	}
+	link.Path = p[k-1:]
+}
+
+func splitSearchOption(link *Link) {
+	for i := 0; i+1 < len(link.Path); i++ {
+		if link.Path[i] == ':' && link.Path[i+1] == ':' {
+			link.SearchOption = link.Path[i+2:]
+			link.HasSearchOption = true
+			link.Path = link.Path[:i]
+			return
+		}
+	}
+}
+
+func isFileishPath(path string) bool {
+	if path == "" {
+		return false
+	}
+	if path[0] == '/' {
+		return true
+	}
+	if path[0] == '~' {
+		return len(path) > 1 && path[1] == '/'
+	}
+	if path[0] == '.' {
+		if len(path) > 1 && path[1] == '/' {
+			return true
+		}
+		return len(path) > 2 && path[1] == '.' && path[2] == '/'
+	}
+	return false
+}
+
+func matchLinkScheme(s string) (ok bool, isFile bool) {
+	if equalCI(s, "file") {
+		return true, true
+	}
+	if startsWithCI(s, "file+") {
+		app := s[5:]
+		if equalCI(app, "emacs") || equalCI(app, "sys") {
+			return true, true
+		}
+		return false, false
+	}
+	for _, typ := range linkTypes {
+		if equalCI(s, typ) {
+			return true, false
+		}
+	}
+	return false, false
 }
 
 func tryMarkup(text string, i int, kind markupKind) (int, InlineObject) {
@@ -73,7 +831,6 @@ func tryMarkup(text string, i int, kind markupKind) (int, InlineObject) {
 	if i+1 >= len(text) || isOrgWhitespace(text[i+1]) {
 		return 0, nil
 	}
-
 	for j := i + 1; j < len(text); j++ {
 		if text[j] != marker {
 			continue
@@ -85,7 +842,6 @@ func tryMarkup(text string, i int, kind markupKind) (int, InlineObject) {
 		contents := text[i+1 : j]
 		return j + 1 - i, makeMarkupObject(kind, contents)
 	}
-
 	return 0, nil
 }
 
@@ -131,7 +887,6 @@ func collapsePlainWhitespace(s string) string {
 	var b strings.Builder
 	pendingSpace := false
 	wrote := false
-
 	if len(s) > 0 && isOrgWhitespace(s[0]) {
 		b.WriteByte(' ')
 	}
@@ -152,7 +907,6 @@ func collapsePlainWhitespace(s string) string {
 	if pendingSpace {
 		b.WriteByte(' ')
 	}
-
 	return b.String()
 }
 
@@ -160,7 +914,6 @@ func canonWhitespace(s string) string {
 	var b strings.Builder
 	pendingSpace := false
 	wrote := false
-
 	for i := 0; i < len(s); i++ {
 		if isOrgWhitespace(s[i]) {
 			if wrote {
@@ -175,7 +928,6 @@ func canonWhitespace(s string) string {
 		b.WriteByte(s[i])
 		wrote = true
 	}
-
 	return b.String()
 }
 
@@ -213,6 +965,36 @@ func isPostChar(c byte) bool {
 	}
 	switch c {
 	case '-', '.', ',', ';', ':', '!', '?', '\'', ')', '}', '[', '"', '\\':
+		return true
+	default:
+		return false
+	}
+}
+
+func isWordChar(c byte) bool {
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+}
+
+func isASCIILetter(c byte) bool {
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+}
+
+func isDigit(c byte) bool {
+	return c >= '0' && c <= '9'
+}
+
+func isBracket(c byte) bool {
+	switch c {
+	case '(', ')', '[', ']', '<', '>':
+		return true
+	default:
+		return false
+	}
+}
+
+func isTrailingPunct(c byte) bool {
+	switch c {
+	case '.', ',', ';', ':', '!', '?':
 		return true
 	default:
 		return false
