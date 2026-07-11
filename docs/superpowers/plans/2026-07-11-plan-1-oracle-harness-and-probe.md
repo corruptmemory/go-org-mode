@@ -189,3 +189,13 @@ The smallest end-to-end slice: port the AST + outline parse + canonical dump for
 - **No placeholders:** every command + the canonical contract + the check are concrete.
 - **Probe is genuinely minimal + verifiable:** headings-only, one committed golden, an executed byte-diff check that prints the divergence.
 - **Ringer skill honored:** Ringside first, self-contained on-camera spec, check verifies substance + prints why, one artifact (`jai-org-to-go`), review ritual.
+
+---
+
+## STATUS — COMPLETE (2026-07-11)
+
+Executed. Harness (Tasks 1–3) + probe (Task 4) done. **Probe PASSED on the first codex attempt, byte-exact** — codex (gpt-5.5, xhigh reasoning) loaded the `jai-language` skill, read the Jai reference, and wrote clean idiomatic Go (`org/ast.go`, `org/outline.go`, `org/dump.go`, `cmd/jorg/main.go`); the oracle-diff check was green (commit `9dec7d5`). Controller independently re-verified: `./build.sh` green, `jorg dump --canonical outline.org` byte-matches `testdata/oracle/outline.sexp`, and git status showed only the four owned files (nothing staged). **The ringer → codex → oracle-diff loop is proven.**
+
+**MANIFEST-MODE LESSON (Task 4 — the first live run caught this):** editing an EXISTING repo is ringer's **repo-feature** pattern, not isolated-taskdir. The first attempt set `workdir` = the repo, so the taskdir became an empty `<repo>/<key>` subdir with the codex sandbox scoped to it — no write access to the repo proper; the check would have failed. The correct shape (now in `scratch/probe.json`): `workdir` = a **scratch dir OUTSIDE the repo** (for `notes.md`); the worker edits the real repo via **absolute paths**; `engine_args` widens `sandbox_workspace_write.writable_roots=["<repo>"]`; the check `cd`s into the repo. See [[ringer-repo-editing-manifest]].
+
+**Next:** Plan 2 = the feature-slice port (markup → links → paragraphs → … mapped onto the oracle-cases). Minor to tidy in Plan 2: the probe's redundant `Parse`/`ParseDocument` wrappers (extra API not requested).
