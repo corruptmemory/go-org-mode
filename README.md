@@ -1,6 +1,6 @@
 # go-org-mode
 
-A Go port of [`jai-org-mode`](https://github.com/corruptmemory/jai-org-mode) — a
+A Go port of [`jai-org-mode`](https://gitlab.com/corruptmemory/jai-org-mode) — a
 from-scratch parser for Emacs [Org Mode](https://orgmode.org/) documents. It reads
 `.org` files into a typed AST and emits a **canonical S-expression**, verified
 byte-exact against both the Jai `jorg` implementation and Emacs `org-element`.
