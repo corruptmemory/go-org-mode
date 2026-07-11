@@ -1,0 +1,1 @@
+Superscript punctuation: a/^b^ and c)^d^ plus e,^f^.

@@ -1,0 +1,16 @@
+* Indented blocks in items
+- item before source
+  #+begin_src python :results output
+  print("indented source")
+  #+end_src
+  paragraph after source
+- item before export
+  #+begin_export html
+  <span>inside list</span>
+  #+end_export
+- item before quote
+  #+begin_quote
+  quoted in item
+  - nested list in quote in item
+  #+end_quote
+

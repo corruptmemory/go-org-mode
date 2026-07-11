@@ -1,0 +1,13 @@
+* TODO Property values
+:PROPERTIES:
+:Blank:
+:Spaced:   value with outer spaces   
+:ColonTrail: a:b:c:
+:Lower-Key: lower
+:END:
+Body after properties.
+:GENERIC:
+:Looks_Property: but generic drawer content
+plain drawer text
+:END:
+

@@ -1,0 +1,1 @@
+Link desc script: [[https://example.com][desc/_u_+s+ and x^*bold*]] outside.

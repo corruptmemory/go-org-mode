@@ -1,0 +1,23 @@
+#+TODO: TODO(t) WAIT(w) | DONE(d) CANCELED(c)
+#+TITLE: Planning with drawers and lists
+
+* WAIT [#A] Ship parser delta :parser:block:
+DEADLINE: <2026-07-13 Mon> SCHEDULED: <2026-07-12 Sun> CLOSED: [2026-07-11 Sat]
+:PROPERTIES:
+:CUSTOM_ID: parser-delta
+:Effort: 2h
+:Empty:
+:END:
+# A comment between metadata and body.
+Intro paragraph before the task list.
+
+- [ ] Build cases
+  1. [@3] Pick block shapes
+  2. [X] Compare dumps
+     - why :: Go and Emacs should agree
+     - risk :: odd indentation
+- [-] Review result
+
+:LOGBOOK:
+Checked after the first run.
+:END:

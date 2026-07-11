@@ -1,0 +1,11 @@
+* Tables inside list items
+1. [@4] First counted item
+   | A | B |
+   |---+---|
+   | 1 | 2 |
+   | 3 |   |
+
+   Continuation after the table.
+2. Second counted item
+   - child :: with descriptive tag
+   - [ ] child task

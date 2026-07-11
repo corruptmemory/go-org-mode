@@ -1,0 +1,2 @@
+- item with *bold* and /italic/
+- term :: _under_ plus +strike,+ and =verb=

@@ -1,0 +1,1 @@
+Dash-pre: a -*bold*- b -/italic/- c -_under_- d -+strike+-.

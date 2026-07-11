@@ -1,0 +1,17 @@
+* TODO Parent :top:
+:PROPERTIES:
+:CUSTOM_ID: parent
+:END:
+Parent body.
+
+** WAIT Child with drawer
+:LOG:
+Child drawer text.
+:END:
+#+begin_quote
+- child quoted item
+- [X] child quoted done
+#+end_quote
+
+*** DONE Grandchild
+Grandchild paragraph.

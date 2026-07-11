@@ -1,0 +1,2 @@
+<<a>>@@html:<span>A</span>@@\\
+<<b>>@@latex:\textbf{B}@@ end.

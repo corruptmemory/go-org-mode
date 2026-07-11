@@ -1,0 +1,11 @@
+* Center block followed by sibling heading
+#+begin_center
+| centered | table |
+|----------+-------|
+| x        | y     |
+- centered list item
+#+end_center
+** Sibling heading
+- [ ] sibling item
+  - tag :: nested descriptive
+

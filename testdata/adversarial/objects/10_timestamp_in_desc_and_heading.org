@@ -1,0 +1,2 @@
+* TODO [[#deadline][due <2024-02-29 Thu 23:59>]] <<head-target>> \Omega
+Body starts with [2024-03-01 Fri] and ends with <2024-03-02 Sat 08:00>.

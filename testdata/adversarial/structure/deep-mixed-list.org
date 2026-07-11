@@ -1,0 +1,12 @@
+* Deep mixed list
+- root unordered
+  1. [@7] ordered child
+     - [X] checked leaf
+       + [ ] plus leaf
+         3) [@9] numbered paren child
+            - term :: descriptive leaf with *bold* value
+            - second :: value with [[https://orgmode.org][Org]]
+  2. next ordered child
+- sibling unordered
+  - nested sibling
+    1. final ordered line

@@ -1,0 +1,13 @@
+* Verse and literal boundaries
+#+begin_verse
+First /verse/ line
+  indented *verse* line
+
+Final verse line
+#+end_verse
+
+#+begin_example
+#+begin_src sh
+echo example
+#+end_src
+#+end_example

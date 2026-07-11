@@ -1,0 +1,19 @@
+#+AUTHOR: tester
+
+* Blocks with raw and parsed neighbors
+#+begin_src go :results output :exports both
+fmt.Println("hello")
+#+end_src
+
+| language | status |
+|----------+--------|
+| go       | ok     |
+
+#+begin_example
+- not a list
+| not | a table |
+#+end_example
+
+#+begin_export html
+<div class="raw">raw export</div>
+#+end_export

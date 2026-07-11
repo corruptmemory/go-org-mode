@@ -1,0 +1,1 @@
+Math link [[https://math.example][\(x^2\) and {{{kbd(C-c C-x)}}}]] followed by \[E=mc^2\].

@@ -1,0 +1,12 @@
+* Property value forms
+:PROPERTIES:
+:EMPTY:
+:WITH_COLON: alpha:beta:gamma
+:SPACED:   value with spaces
+:END:
+Body after properties.
+
+:AUDIT:
+:NOT_A_PROPERTY: generic drawer line
+plain line
+:END:

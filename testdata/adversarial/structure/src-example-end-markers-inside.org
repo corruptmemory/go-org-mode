@@ -1,0 +1,12 @@
+* Literal end marker pressure
+#+begin_src sh
+echo "#+end_example is just text here"
+echo "| a | b |"
+#+end_src
+
+#+begin_example
+#+end_src
+,* not a heading in example
+#+end_example
+
+After literal blocks.

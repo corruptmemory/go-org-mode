@@ -1,0 +1,3 @@
+Across one newline: *bold starts
+and closes* then /italic starts
+and closes/.

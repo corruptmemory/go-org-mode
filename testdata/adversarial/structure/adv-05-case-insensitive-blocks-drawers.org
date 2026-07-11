@@ -1,0 +1,19 @@
+* TODO Case forms
+#+BEGIN_SRC go :results output
+fmt.Println("begin marker text")
+#+END_SRC
+
+#+Begin_Export html
+<p>exported</p>
+#+eNd_Export
+
+:Properties:
+:Mixed: yes
+:END:
+
+:Mixed_Drawer:
+#+begin_center
+Centered in mixed drawer.
+#+end_center
+:end:
+

@@ -1,0 +1,8 @@
+* Descriptive tags and inline objects
+- *bold tag* :: value with /italic/ and _underline_
+- [[https://example.org][link tag]] :: value with +strike+
+- code tag :: value with ~code~ and =verbatim=
+  | item | note |
+  |------+------|
+  | a    | *b*  |
+

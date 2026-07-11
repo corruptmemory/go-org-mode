@@ -1,0 +1,14 @@
+* Drawers in item bodies
+- Item before drawer
+  :NOTES:
+  Drawer paragraph one.
+
+  - nested list inside drawer
+  :END:
+  Paragraph after drawer.
+- Second item
+  :DATA:
+  | k | v |
+  |---+---|
+  | x | y |
+  :END:

@@ -1,0 +1,11 @@
+* Drawer with heading-like content
+:ARCHIVE:
+* Not a real heading inside drawer
+#+TITLE: keyword inside drawer
+- [ ] item inside drawer
+  | a | b |
+  |---+---|
+  | 1 | 2 |
+:END:
+Real paragraph after drawer.
+

@@ -1,0 +1,9 @@
+* TODO Multiple planning lines
+DEADLINE: <2026-07-14 Tue>
+SCHEDULED: <2026-07-13 Mon>
+CLOSED: [2026-07-11 Sat]
+Body after stacked planning lines.
+
+** DONE Child
+SCHEDULED: <2026-07-15 Wed> CLOSED: [2026-07-16 Thu]
+Child body.

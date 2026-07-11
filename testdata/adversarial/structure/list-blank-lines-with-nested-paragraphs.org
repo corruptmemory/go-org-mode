@@ -1,0 +1,13 @@
+* List blank line binding
+- first item first paragraph
+
+  first item second paragraph
+  - nested after paragraph
+    + plus child
+
+- second item after blank
+  continuation line
+
+  | k | v |
+  |---+---|
+  | a | b |

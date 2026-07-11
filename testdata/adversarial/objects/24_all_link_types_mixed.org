@@ -1,0 +1,1 @@
+[[http://h.example][http]] [[https://s.example][https]] [[file:doc.org::42][file]] [[id:item-1][id]] [[mailto:a@b.test][mail]] [[elisp:org-version][elisp]] [[shell:pwd][shell]] [[help:describe-function][help]] [[#local-id][custom]].

@@ -1,0 +1,16 @@
+* Affiliated metadata before supported elements
+#+NAME: tbl:edge
+#+CAPTION: Table caption should attach invisibly
+| col1 | col2 |
+|------+------|
+| v1   | v2   |
+
+#+ATTR_HTML: :class demo
+#+begin_quote
+Quote with metadata before it.
+#+end_quote
+
+#+RESULTS:
+| result | value |
+|--------+-------|
+| scalar | ok    |

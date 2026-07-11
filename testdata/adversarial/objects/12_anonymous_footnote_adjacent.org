@@ -1,0 +1,3 @@
+[fn::inline anonymous with @@html:<i>x</i>@@ and $x$][fn:named] tail.
+
+[fn:named] Definition with \beta and [[id:node][node]].

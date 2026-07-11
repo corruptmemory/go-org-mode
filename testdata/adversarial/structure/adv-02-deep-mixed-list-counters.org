@@ -1,0 +1,15 @@
+* TODO Deep mixed list
+1. [@9] first ordered
+   - [ ] unordered branch
+     1) [@4] nested ordered paren
+        - tag alpha :: descriptive leaf one
+          + [X] plus grandchild
+            Paragraph under plus grandchild.
+        - tag beta :: descriptive leaf two
+     2) [-] second nested ordered item
+        | a | b | c |
+        |---+---+---|
+        | 1 |   | 3 |
+2. second ordered
+   Continuation paragraph for second item.
+

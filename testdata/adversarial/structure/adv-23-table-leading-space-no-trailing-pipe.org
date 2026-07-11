@@ -1,0 +1,8 @@
+* Tables with leading space and missing trailing pipe
+  | a | b
+  |---+---
+  | 1 |
+  |   | 2 | 3
+
+Paragraph after ragged table.
+

@@ -1,0 +1,16 @@
+#+TODO: IDEA TODO REVIEW | DONE DROPPED
+#+TYP_TODO: BUG FIXING VERIFY | FIXED WONTFIX
+* IDEA Capture custom item
+Intro paragraph.
+** BUG Broken parser path
+DEADLINE: <2026-08-01 Sat>
+:PROPERTIES:
+:Severity: high
+:END:
+- [ ] reproduce
+- [ ] reduce
+** VERIFY Candidate fix
+| check | result |
+|-------+--------|
+| build | pass   |
+

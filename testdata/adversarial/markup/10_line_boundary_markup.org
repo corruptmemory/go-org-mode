@@ -1,0 +1,2 @@
+*start-bold* at beginning of paragraph.
+End of paragraph has /end-italic/
