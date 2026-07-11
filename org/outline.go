@@ -225,6 +225,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 	paraStart := -1
 	paraEnd := 0
 	pendingAffiliated := false
+	propertyDrawerAllowed := planningAllowed
 
 	clearPending := func() {
 		pendingAffiliated = false
@@ -250,24 +251,28 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 	for pos < len(body) {
 		line, next := nextLine(body, pos)
 		if parseItemHeader(line).ok {
+			propertyDrawerAllowed = false
 			flushPara()
 			pos = parsePlainList(children, body, source, pos)
 			clearPending()
 			continue
 		}
 		if isTableLine(line) {
+			propertyDrawerAllowed = false
 			flushPara()
 			pos = parseTable(children, body, source, pos)
 			clearPending()
 			continue
 		}
 		if ok, label, contentOff := parseFootnoteDefStart(line); ok {
+			propertyDrawerAllowed = false
 			flushPara()
 			pos = buildFootnoteDef(children, body, source, label, pos, pos+contentOff)
 			clearPending()
 			continue
 		}
 		if ok, btype, bparams := parseBlockBegin(line); ok {
+			propertyDrawerAllowed = false
 			flushPara()
 			contentStart := next
 			contentEnd := len(body)
@@ -300,14 +305,17 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				p = n2
 			}
 			if contentEnd >= 0 {
+				isPropertyDrawer := propertyDrawerAllowed && equalCI(dname, "PROPERTIES")
+				propertyDrawerAllowed = false
 				flushPara()
-				*children = append(*children, buildDrawer(body, source, dname, contentStart, contentEnd))
+				*children = append(*children, buildDrawer(body, source, dname, contentStart, contentEnd, isPropertyDrawer))
 				pos = afterEnd
 				clearPending()
 				continue
 			}
 		}
 		if name := latexEnvBeginName(line); name != "" {
+			propertyDrawerAllowed = false
 			afterEnd := -1
 			for p := next; p < len(body); {
 				l2, n2 := nextLine(body, p)
@@ -330,6 +338,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			}
 		}
 		if ok, _ := isCommentLine(line); ok {
+			propertyDrawerAllowed = false
 			flushPara()
 			var parts []string
 			for p := pos; p < len(body); {
@@ -346,11 +355,13 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			continue
 		}
 		if isBlankLine(line) {
+			propertyDrawerAllowed = false
 			flushPara()
 			pos = next
 			continue
 		}
 		if ok, key, value := parseKeywordLine(line); ok {
+			propertyDrawerAllowed = false
 			if isAffiliatedKeyword(key) {
 				flushPara()
 				p := pos
@@ -365,7 +376,8 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				}
 				if p < len(body) {
 					la, _ := nextLine(body, p)
-					absorbed = !isBlankLine(la)
+					isComment, _ := isCommentLine(la)
+					absorbed = !isBlankLine(la) && !isComment
 				}
 				if absorbed {
 					pendingAffiliated = true
@@ -390,6 +402,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if pendingAffiliated {
 			// The metadata is canonical-invisible; the next real element consumes it.
 		}
+		propertyDrawerAllowed = false
 		if paraStart < 0 {
 			paraStart = pos
 		}
@@ -405,9 +418,9 @@ func buildBlock(body string, source string, btype string, params string, content
 	switch block.Type {
 	case "src":
 		block.Parameter = firstToken(params)
-		block.Value = content
+		block.Value = unescapeLiteralBlockContent(content)
 	case "example":
-		block.Value = content
+		block.Value = unescapeLiteralBlockContent(content)
 	case "export":
 		block.Parameter = strings.ToUpper(firstToken(params))
 		block.Value = content
@@ -423,13 +436,13 @@ func buildBlock(body string, source string, btype string, params string, content
 	return block
 }
 
-func buildDrawer(body string, source string, name string, contentStart int, contentEnd int) Node {
-	if equalCI(name, "PROPERTIES") {
+func buildDrawer(body string, source string, name string, contentStart int, contentEnd int, propertyDrawer bool) Node {
+	if propertyDrawer {
 		pd := &PropertyDrawer{}
 		for p := contentStart; p < contentEnd; {
 			line, next := nextLine(body, p)
 			if ok, key, value := parseNodeProperty(line); ok {
-				pd.Properties = append(pd.Properties, &NodeProperty{Key: strings.ToUpper(key), Value: value})
+				pd.Properties = append(pd.Properties, &NodeProperty{Key: key, Value: value})
 			}
 			p = next
 		}
@@ -438,6 +451,34 @@ func buildDrawer(body string, source string, name string, contentStart int, cont
 	dr := &Drawer{Name: name}
 	parseSectionBody(&dr.Children, body[contentStart:contentEnd], source, false, false)
 	return dr
+}
+
+func unescapeLiteralBlockContent(content string) string {
+	var b strings.Builder
+	for pos := 0; pos < len(content); {
+		line, next := nextLine(content, pos)
+		hadNewline := next > pos+len(line)
+		if isCommaEscapedBlockLine(line) {
+			line = line[1:]
+		}
+		b.WriteString(line)
+		if hadNewline {
+			b.WriteByte('\n')
+		}
+		pos = next
+	}
+	return b.String()
+}
+
+func isCommaEscapedBlockLine(line string) bool {
+	if len(line) == 0 || line[0] != ',' {
+		return false
+	}
+	i := 1
+	for i < len(line) && line[i] == ',' {
+		i++
+	}
+	return i < len(line) && (line[i] == '*' || (line[i] == '#' && i+1 < len(line) && line[i+1] == '+'))
 }
 
 type itemHeader struct {
