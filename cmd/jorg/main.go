@@ -19,7 +19,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	doc := org.ParseOutline(string(data))
+	doc := org.ParseDocument(string(data))
 	fmt.Println(org.DumpCanonical(doc))
 }
 
