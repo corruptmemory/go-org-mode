@@ -1,0 +1,12 @@
+:SETUP:
+- setup list
+:END:
+| top | table |
+|-----+-------|
+| a   | b     |
+:AFTER:
+| drawer | table |
+|--------+-------|
+| x      | y     |
+:END:
+

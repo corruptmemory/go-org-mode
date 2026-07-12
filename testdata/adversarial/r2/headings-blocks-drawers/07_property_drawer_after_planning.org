@@ -1,0 +1,7 @@
+* Scheduled props
+SCHEDULED: <2026-07-11 Sat> DEADLINE: <2026-07-12 Sun>
+:PROPERTIES:
+:Owner: Ada
+:EMPTY:
+:END:
+Body after planned properties.

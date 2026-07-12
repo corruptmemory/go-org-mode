@@ -1,0 +1,7 @@
+#+begin_export html
+<div>raw *not markup*</div>
+#+END_EXPORT
+
+#+BEGIN_EXPORT latex
+\textbf{raw}
+#+end_export

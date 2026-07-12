@@ -1,0 +1,7 @@
+* Affiliated split by comment
+#+CAPTION: Lost caption?
+# comment splits affiliation
+#+BEGIN_EXAMPLE
+literal
+#+END_EXAMPLE
+After example.

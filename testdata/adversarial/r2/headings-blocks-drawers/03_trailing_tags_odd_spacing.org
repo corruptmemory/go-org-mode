@@ -1,0 +1,6 @@
+* Title with many spaces before tags       :one:two:
+First body.
+* Title with colon in middle :notatag: but final tags     :final:
+Second body.
+* Title with compact trailing tags :a:b:c:
+Third body.

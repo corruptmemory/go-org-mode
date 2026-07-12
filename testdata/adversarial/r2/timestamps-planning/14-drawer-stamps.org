@@ -1,0 +1,6 @@
+* Drawer boundary
+:NOTES:
+Drawer text <2026-07-11 Sat> and [2026-07-12 Sun 10:00].
+CLOCK: [2026-07-12 Sun 10:00]--[2026-07-12 Sun 10:30] =>  0:30
+:END:
+After drawer <2026-07-13 Mon>.

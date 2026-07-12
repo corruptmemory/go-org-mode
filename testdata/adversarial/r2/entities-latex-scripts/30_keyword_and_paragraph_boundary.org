@@ -1,0 +1,2 @@
+#+CAPTION: \alpha{}x and $m$^2 stay keyword text
+Paragraph \beta{}x and \(n\)_i after keyword.

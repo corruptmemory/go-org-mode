@@ -1,0 +1,14 @@
+* TODO [#B] COMMENT Complex [0/2] :x:y:
+CLOSED: [2026-07-10 Fri]
+:PROPERTIES:
+:ID: complex
+:END:
+#+ATTR_HTML: :class tight
+#+BEGIN_QUOTE
+:LOGBOOK:
+Inside quote generic drawer.
+:END:
+#+END_QUOTE
+:LOGBOOK:
+Clock note.
+:END:

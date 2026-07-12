@@ -1,0 +1,9 @@
+#+CAPTION: Caption with *markup*
+#+ATTR_HTML: :class wide
+| captioned | table |
+|-----------+-------|
+| a         | b     |
+
+- caption term :: desc after affiliated table
+  Continuation paragraph.
+

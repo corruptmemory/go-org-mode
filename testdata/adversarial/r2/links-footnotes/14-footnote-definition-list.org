@@ -1,0 +1,3 @@
+[fn:multi] First paragraph with [[file:note.org::42][line]].
+- item carries [[id:item-id]] and [fn:multi]
+  continuation under the same note

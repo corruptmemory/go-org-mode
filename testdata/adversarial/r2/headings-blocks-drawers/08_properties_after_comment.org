@@ -1,0 +1,6 @@
+* Comment before properties
+# comment line between heading and drawer
+:PROPERTIES:
+:ID: after-comment
+:END:
+Paragraph after comment-separated drawer.

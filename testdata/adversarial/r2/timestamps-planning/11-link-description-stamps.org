@@ -1,0 +1,2 @@
+Outside <2026-07-11 Sat> and inside [[https://example.com][<2026-07-12 Sun>]].
+Mixed [[file:target.org][before <2026-07-13 Mon 10:00-11:00> after]] then [2026-07-14 Tue].

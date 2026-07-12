@@ -1,0 +1,7 @@
+#+TODO: TODO(t) NEXT(n) WAIT(w@/!) | DONE(d) CANCELED(c)
+* NEXT [#A] COMMENT Review [2/3] [66%] :alpha:beta_2:@ctx:
+Body has *bold*, /italic/, _under_, +strike+, ~code~, and =verb=.
+** CANCELED [#B] Finished child :ARCHIVE:
+Child paragraph with [[https://example.com][link desc]] and \alpha.
+* WAIT Title has :notTags: in the middle     :final:a_b:
+Trailing paragraph.

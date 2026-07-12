@@ -1,0 +1,4 @@
+* TODO Stats [1/2] [50%] with \alpha and $x+1$ :math:
+Paragraph after statistical cookies.
+** DONE More stats [0%] with {{{macro(a,b)}}} and <<target>>
+Second paragraph.

@@ -1,0 +1,3 @@
+[[./rel.org::plain target]]
+[[../up/notes.org::42][relative line]]
+[[/tmp/abs.org::/needle.*hay/][absolute regex]]

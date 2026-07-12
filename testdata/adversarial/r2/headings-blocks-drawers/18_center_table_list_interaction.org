@@ -1,0 +1,7 @@
+#+BEGIN_CENTER
+| c1 | c2 |
+|----+----|
+| *a* | /b/ |
+- centered list item
+#+END_CENTER
+Paragraph after center.

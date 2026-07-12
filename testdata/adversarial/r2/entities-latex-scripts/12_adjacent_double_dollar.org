@@ -1,0 +1,1 @@
+Displays touch: $$x$$$$y$$ and punct $$a+b$$,$$c+d$$ end.

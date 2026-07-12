@@ -1,0 +1,10 @@
+#+begin_center
+| center | table |
+|--------+-------|
+| <c>    | mid   |
+
+- centered list
+  + child
+#+end_center
+After center.
+

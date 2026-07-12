@@ -1,0 +1,2 @@
+Leap day <2024-02-29 Thu>--<2024-03-01 Fri> and inactive [2024-02-29 Thu 23:00-23:59].
+Year boundary <2026-12-31 Thu 23:30>--<2027-01-01 Fri 00:30> with warning <2027-01-01 Fri +1y -2w>.

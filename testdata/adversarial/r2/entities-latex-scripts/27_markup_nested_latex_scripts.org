@@ -1,0 +1,1 @@
+Nested markup: *bold \(x\)_i* and /italic $y$^2/ then _under \alpha{}_{n}_.

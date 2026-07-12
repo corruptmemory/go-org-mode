@@ -1,0 +1,4 @@
+1. [@3] ordered item with counter	
+2. second item
+Term :: description item begins immediately after ordered list?
+Next paragraph.

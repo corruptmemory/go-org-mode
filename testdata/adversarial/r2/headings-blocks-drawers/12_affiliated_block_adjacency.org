@@ -1,0 +1,7 @@
+* Affiliated block adjacency
+#+CAPTION: Caption one
+#+NAME: src-name
+#+BEGIN_SRC emacs-lisp :results output
+(message "hi")
+#+END_SRC
+After block.

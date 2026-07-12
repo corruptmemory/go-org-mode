@@ -1,0 +1,5 @@
+* Clock outside drawer
+CLOCK: [2026-07-12 Sun 23:30]--[2026-07-13 Mon 00:15] =>  0:45
+Text after clock [2026-07-13 Mon 00:20].
+* Next heading <2026-07-13 Mon>
+Body.

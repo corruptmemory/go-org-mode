@@ -1,0 +1,6 @@
+| x | y
+|---+---
+| 1 | 2
+#+TBLFM: $2=$1
+Text after missing trailing pipe table.
+

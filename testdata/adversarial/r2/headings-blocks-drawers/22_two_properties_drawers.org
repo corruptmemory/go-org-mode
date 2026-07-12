@@ -1,0 +1,8 @@
+* Two drawers
+:PROPERTIES:
+:A: 1
+:END:
+:PROPERTIES:
+:B: 2
+:END:
+Text after second properties drawer.

@@ -1,0 +1,10 @@
+#+NAME: tricky-table
+| lhs | rhs |
+|-----+-----|
+| $1  | $2  |
+#+TBLFM: $2=$1+1
+#+COMMENT: after formula keyword
+| next | table |
+|------+-------|
+| a    | b     |
+

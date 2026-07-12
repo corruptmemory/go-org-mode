@@ -1,0 +1,6 @@
+#+BEGIN_QUOTE
+Text before nested-looking marker.
+#+END_CENTER
+Still in quote after wrong end marker.
+#+END_QUOTE
+After quote.

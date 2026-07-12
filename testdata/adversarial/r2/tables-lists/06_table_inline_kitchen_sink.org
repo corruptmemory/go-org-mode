@@ -1,0 +1,9 @@
+| Mark | Value |
+|------+-------|
+| *bold* /italic/ _under_ +strike+ | ~verb~ =code= |
+| H_2O x^2 | \alpha $x+1$ |
+| [[#local][local]] | {{{macro(arg, two)}}} |
+| [fn:cell] | target <<<inside>>> |
+
+[fn:cell] Footnote definition after table.
+

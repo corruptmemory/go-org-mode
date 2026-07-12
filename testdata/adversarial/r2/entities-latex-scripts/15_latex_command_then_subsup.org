@@ -1,0 +1,1 @@
+Commands with scripts: \sqrt{a}_b \cmd{a}{b}^c \cmd[one]{two}_{three} end.

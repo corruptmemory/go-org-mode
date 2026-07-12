@@ -1,0 +1,19 @@
+* TODO [#A] Top :tag:
+SCHEDULED: <2026-07-11 Sat> DEADLINE: <2026-07-12 Sun>
+:PROPERTIES:
+:CUSTOM_ID: top-table-list
+:Owner: qa
+:END:
+:LOGBOOK:
+- [ ] drawer task
+  - nested drawer task
+| d | t |
+|---+---|
+| 1 | 2 |
+:END:
+** COMMENT Child
+Paragraph under child before table.
+| c1 | c2 |
+|----+----|
+| x  | y  |
+

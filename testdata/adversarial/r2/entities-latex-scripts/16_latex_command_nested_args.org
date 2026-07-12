@@ -1,0 +1,1 @@
+Command args: \cmd{a{b}c} and \cmd[opt]{a{b}} plus \frac{1}{2}x.

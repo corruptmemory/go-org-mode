@@ -1,0 +1,11 @@
+# comment before
+| a | b |
+|---+---|
+| 1 | 2 |
+# comment between table and list
+- item after comment
+  # indented comment
+  | item | table |
+  |------+-------|
+  | c    | d     |
+

@@ -1,0 +1,8 @@
+* Drawers around body
+:LOGBOOK:
+- State "TODO" from "" [2026-07-11 Sat]
+:END:
+:mixedCase:
+Inside generic drawer with *markup* and [[id:abc][id link]].
+:END:
+After drawer.

@@ -1,0 +1,3 @@
+- [[https://tag.example][tag desc]] :: body with file:foo.org::/needle/ and [fn:list].
+
+[fn:list] List footnote.

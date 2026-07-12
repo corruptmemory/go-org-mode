@@ -1,0 +1,2 @@
+* TODO [#A] COMMENT [[#hid][Head desc]] and <<head-target>> :work:links:
+Body under commented heading with [[*TODO [#A] COMMENT [[#hid][Head desc]] and <<head-target>>]].

@@ -1,0 +1,1 @@
+[fn::see [[https://example.org][site]] and <id:inline-id> inside anonymous footnote]

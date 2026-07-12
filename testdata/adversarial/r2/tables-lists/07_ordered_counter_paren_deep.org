@@ -1,0 +1,7 @@
+1. [@5] first
+   1) [@7] paren child
+      1. dot grandchild
+         1) deepest item
+            Continuation paragraph at deepest level.
+2. sibling after explicit counter
+

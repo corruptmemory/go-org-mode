@@ -1,0 +1,5 @@
+#+begin_quote
+Quoted [[https://quote.test][link]] and [fn:q].
+#+end_quote
+
+[fn:q] Quote footnote.

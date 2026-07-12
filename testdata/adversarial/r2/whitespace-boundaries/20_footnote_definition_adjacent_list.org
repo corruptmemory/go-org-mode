@@ -1,0 +1,3 @@
+[fn:list] - bullet-looking content at definition start
+  - nested item inside footnote?
+Next paragraph immediately after footnote definition.

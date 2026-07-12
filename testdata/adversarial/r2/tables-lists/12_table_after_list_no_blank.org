@@ -1,0 +1,6 @@
+- item ending immediately
+| not | list |
+|-----+------|
+| a   | b    |
+- next list marker
+

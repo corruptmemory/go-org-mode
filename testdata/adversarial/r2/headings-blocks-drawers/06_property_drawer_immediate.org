@@ -1,0 +1,8 @@
+* Node with properties
+:PROPERTIES:
+:ID: abc-123
+:CUSTOM_ID: custom-1
+:Effort: 0:30
+:weird-key+: plus value
+:END:
+Paragraph after the property drawer.

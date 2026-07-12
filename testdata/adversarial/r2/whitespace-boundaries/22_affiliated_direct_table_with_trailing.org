@@ -1,0 +1,6 @@
+#+NAME: tbl-direct   
+#+CAPTION: Directly attached	
+| h | i |
+|---+---|
+| 7 | 8 |
+Paragraph after table.

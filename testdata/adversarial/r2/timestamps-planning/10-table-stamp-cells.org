@@ -1,0 +1,6 @@
+| Kind | Stamp | Notes |
+|------+-------+-------|
+| date | <2026-07-11 Sat> | before |
+| range | <2026-07-11 Sat 08:00-09:00> | same day |
+| inactive | [2026-07-12 Sun]--[2026-07-13 Mon] | two days |
+| linkdesc | [[https://example.com][<2026-07-14 Tue>]] | hidden |

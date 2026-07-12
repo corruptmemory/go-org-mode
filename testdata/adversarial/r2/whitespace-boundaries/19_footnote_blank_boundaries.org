@@ -1,0 +1,6 @@
+[fn:edge] First footnote paragraph.
+
+  Indented second paragraph after blank.
+
+Regular paragraph after footnote.
+Reference [fn:edge] here.
