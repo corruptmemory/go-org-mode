@@ -1,0 +1,4 @@
+#+begin_quote
+:DRAWER:
+:END:
+#+end_quote

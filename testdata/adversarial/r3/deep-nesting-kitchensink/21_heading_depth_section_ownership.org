@@ -1,0 +1,24 @@
+* L1 before children
+Intro at L1 with [fn:own].
+** L2 first
+:PROPERTIES:
+:CUSTOM_ID: l2
+:END:
+L2 paragraph before child.
+*** L3 with table
+| h | v |
+|---+---|
+| 1 | [[#l2][l2]] |
+**** L4 with drawer
+:D:
+- drawer list item
+  | d | v |
+  |---+---|
+  | x | \rho{} |
+:END:
+***** L5 leaf
+Leaf paragraph with *bold* and <2026-07-13 Mon>.
+** L2 sibling after deep leaf
+Sibling paragraph with [[#l2][again]].
+
+[fn:own] Ownership footnote.

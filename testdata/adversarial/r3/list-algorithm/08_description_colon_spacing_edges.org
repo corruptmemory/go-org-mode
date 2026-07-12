@@ -1,0 +1,4 @@
+- tag:: no spaces around marker
+- spaced tag :: body with spaced marker
+- left space ::body without right space
+- bare :: marker starts text

@@ -1,0 +1,6 @@
+# comment line before block
+#+BEGIN_COMMENT
+Payload *not parsed* as visible.
+#+END_COMMENT
+# comment line after block
+#+OPTIONS: toc:nil

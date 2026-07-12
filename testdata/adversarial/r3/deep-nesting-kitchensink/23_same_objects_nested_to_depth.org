@@ -1,0 +1,8 @@
+Paragraph with *level1 /level2 _level3 +level4 [[https://example.org][level5 \sigma{} x_{y^{z}}]]+_/* after.
+
+| deep | object |
+|------+--------|
+| one | *a /b _c +d ~literal~+_/ * |
+| two | [[https://example.net][*desc /with _nested_/ and {{{m(one)}}}*]] |
+
+- item with [fn:: inline footnote carrying *bold /italic \tau{}/* and [[#missing][custom]]].

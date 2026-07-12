@@ -1,0 +1,7 @@
+- before block
+
+
+  #+begin_example
+  not item content after two blanks
+  #+end_example
+- after

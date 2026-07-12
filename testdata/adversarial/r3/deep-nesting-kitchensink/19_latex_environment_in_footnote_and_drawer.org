@@ -1,0 +1,15 @@
+* Latex environment nesting
+[fn:eq] Equation follows.
+\begin{align}
+a &= b + c
+\end{align}
+- item after equation with \omicron{}
+
+:MATH:
+\begin{equation}
+x^2+y^2=z^2
+\end{equation}
+| after | env |
+|-------+-----|
+| cell  | $x$ |
+:END:

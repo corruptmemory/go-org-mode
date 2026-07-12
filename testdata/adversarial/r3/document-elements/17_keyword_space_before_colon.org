@@ -1,0 +1,4 @@
+#+TITLE : space before colon
+#+AUTHOR : space before colon
+#+OPTIONS : toc:nil
+Paragraph after malformed keywords.

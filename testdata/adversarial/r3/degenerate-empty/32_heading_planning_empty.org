@@ -1,0 +1,3 @@
+* Empty planning
+SCHEDULED:
+Body after empty planning.

@@ -1,0 +1,14 @@
+* Host for literal and parsed blocks
+:AUDIT:
+#+begin_src org
+* literal heading
+| literal | table |
+- literal list
+#+end_src
+#+begin_quote
+- parsed item after src with *bold*
+  | parsed | cell |
+  |--------+------|
+  | yes    | [[https://example.org][org]] |
+#+end_quote
+:END:

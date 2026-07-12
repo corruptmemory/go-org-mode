@@ -1,0 +1,9 @@
+#+begin_verse
+- verse dash line with *bold* and [[https://example.com][desc]]
+  | table-looking | row |
+Line with forced break \\
+Second line has x_{sub} y^{sup} \eta{} and [2026-07-16 Thu]
+#+end_verse
+
+After verse paragraph with [fn:v].
+[fn:v] Verse footnote with /italic/.

@@ -1,0 +1,18 @@
+:BEFORE:
+Before drawer paragraph with /italic/.
+:END:
+| h1 | h2 |
+|----+----|
+| [[https://example.com][e]] | [fn:between] |
+#+begin_quote
+Quote immediately after table.
+- item with table
+  | q | v |
+  |---+---|
+  | 1 | _u_ |
+#+end_quote
+:AFTER:
+After drawer with <<after-target>> and [[#after-target][self]].
+:END:
+
+[fn:between] Between footnote.

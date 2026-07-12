@@ -1,0 +1,4 @@
+1. [@5] *bold tag*
+   /italic tail/ :: body after multiline marked-up tag
+   body has [1/3] and [50%] cookies
+2. plain tag :: body after reset start

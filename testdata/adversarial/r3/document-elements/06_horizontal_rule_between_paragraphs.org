@@ -1,0 +1,3 @@
+Before rule.
+-----
+After rule.

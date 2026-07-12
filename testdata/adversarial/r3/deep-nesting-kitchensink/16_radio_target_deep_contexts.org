@@ -1,0 +1,12 @@
+<<<Deep Term>>>
+* Heading activates Deep Term in title
+:LOGBOOK:
+- drawer item with Deep   Term spaced activation
+  | where | term |
+  |-------+------|
+  | cell  | deep term |
+:END:
+#+begin_quote
+Deep Term in quote and *Deep Term in bold*.
+#+end_quote
+[fn:radio] Deep Term in footnote definition.

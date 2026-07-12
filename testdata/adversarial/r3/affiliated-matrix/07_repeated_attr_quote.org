@@ -1,0 +1,6 @@
+#+ATTR_HTML: :class first
+#+ATTR_HTML: :class second
+#+ATTR_LATEX: :center nil
+#+begin_quote
+Quote body with *markup*.
+#+end_quote

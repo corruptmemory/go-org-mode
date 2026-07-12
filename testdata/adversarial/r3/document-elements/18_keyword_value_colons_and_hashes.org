@@ -1,0 +1,5 @@
+#+TITLE: value: with: colons
+#+KEYWORD: # hash at value start is still value
+#+STARTUP: showall latexpreview
+# comment after keyword block
+Text.

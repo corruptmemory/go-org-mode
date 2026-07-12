@@ -1,0 +1,18 @@
+* Sequence after property drawer
+:PROPERTIES:
+:CUSTOM_ID: seq-root
+:END:
+:LOGBOOK:
+First drawer paragraph with [[#seq-root][root]].
+:END:
+- item after drawers
+  | col | val |
+  |-----+-----|
+  | one | <2026-07-19 Sun> |
+:AFTER:
+#+begin_quote
+Quote in second drawer with [fn:seq].
+#+end_quote
+:END:
+
+[fn:seq] Sequence footnote.

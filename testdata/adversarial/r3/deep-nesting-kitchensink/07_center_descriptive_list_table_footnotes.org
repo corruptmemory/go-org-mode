@@ -1,0 +1,11 @@
+#+begin_center
+- term *bold* :: description with [[file:./x.org::section][file section]] and \zeta{}
+  - [X] nested checkbox
+    | col | payload |
+    |-----+---------|
+    | 1   | [fn:center] |
+    | 2   | x^{y} and {{{center(1\,2)}}} |
+- next :: second item with <<center-desc-target>>
+#+end_center
+
+[fn:center] Center definition linking [[#center-desc-target][back]].

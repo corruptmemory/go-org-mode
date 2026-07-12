@@ -1,0 +1,4 @@
+A unicode footnote [fn:café] and [fn:漢字].
+
+[fn:café] Café body.
+[fn:漢字] 漢字 body.

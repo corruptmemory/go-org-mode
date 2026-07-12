@@ -1,0 +1,4 @@
+1. [@5] starts at five
+2. next natural item
+3. [@2] reset down to two
+4. after reset item

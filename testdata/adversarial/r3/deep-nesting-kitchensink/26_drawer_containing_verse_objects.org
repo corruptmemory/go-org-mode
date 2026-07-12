@@ -1,0 +1,7 @@
+* Drawer with verse object gaps
+:LOGBOOK:
+#+begin_verse
+Drawer verse has x_{sub} \beta{} and [[#drawer-verse][target]] <2026-07-14 Tue>
+#+end_verse
+:END:
+Paragraph with <<drawer-verse>> after drawer.

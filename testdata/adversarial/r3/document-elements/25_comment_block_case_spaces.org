@@ -1,0 +1,7 @@
+#+begin_comment
+lowercase comment block opener
+#+END_COMMENT
+#+BEGIN_COMMENT   
+trailing spaces on begin line
+#+end_comment
+Visible.

@@ -1,0 +1,5 @@
+#+NAME: list-name
+#+CAPTION: List caption
+#+ATTR_ORG: :compact t
+- item one
+- item two with [[https://example.com][link]]

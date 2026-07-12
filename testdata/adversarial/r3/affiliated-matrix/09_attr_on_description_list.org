@@ -1,0 +1,4 @@
+#+attr_html: :class glossary
+#+caption: Description list caption
+- term :: definition with _underline_
+- next :: second definition

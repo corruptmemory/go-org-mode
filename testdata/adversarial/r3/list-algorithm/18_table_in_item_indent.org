@@ -1,0 +1,6 @@
+- table item
+  | A | B |
+  |---+---|
+  | 1 | 2 |
+  after table
+- done

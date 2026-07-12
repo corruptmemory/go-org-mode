@@ -1,0 +1,6 @@
+- parent
+  body line at content indent
+  - child exactly body indent
+    child body
+  body after child
+- sibling

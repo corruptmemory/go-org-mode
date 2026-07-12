@@ -1,0 +1,18 @@
+- top item
+  #+begin_quote
+  Quote paragraph with *bold*.
+  #+end_quote
+  #+begin_center
+  | center | table |
+  |--------+-------|
+  | c      | [2026-07-18 Sat] |
+  #+end_center
+  #+begin_note
+  - nested special list item with \nu{}
+  #+end_note
+  | final | table |
+  |-------+-------|
+  | f     | [[https://example.net][net]] |
+- sibling item after blocks with [fn:listblocks]
+
+[fn:listblocks] Footnote after multi-block list.

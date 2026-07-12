@@ -1,0 +1,5 @@
+* Target
+:PROPERTIES:
+:CUSTOM_ID: café-漢
+:END:
+Link [[#café-漢][unicode id]].

@@ -1,0 +1,6 @@
+* Heading
+#+NAME: props-name
+:PROPERTIES:
+:CUSTOM_ID: h1
+:END:
+Body.

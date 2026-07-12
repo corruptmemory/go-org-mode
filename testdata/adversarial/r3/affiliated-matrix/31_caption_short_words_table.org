@@ -1,0 +1,4 @@
+#+CAPTION[short words]: Table caption with a spaced short form
+| a | b |
+|---+---|
+| 1 | 2 |

@@ -1,0 +1,8 @@
+:DATA:
+| object | nested |
+|--------+--------|
+| [[file:./doc.org::*Heading][file heading]] | *bold /italic/ \mu{}* |
+| [fn:dcell] | y_{z^{2}} and {{{d(a,b)}}} |
+:END:
+
+[fn:dcell] Drawer table footnote.

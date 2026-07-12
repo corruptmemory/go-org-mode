@@ -1,0 +1,15 @@
+#+TITLE: Boundary title
+* Comment keyword block boundaries
+#+begin_quote
+# comment inside quote is omitted
+#+name: quoted-table
+| h | v |
+|---+---|
+| a | *b* |
+# another omitted comment
+- item after commented table with [fn:ck]
+#+end_quote
+#+RESULTS: ignored as affiliated before paragraph?
+Paragraph after affiliated-looking keyword with \pi{}.
+
+[fn:ck] Footnote with # plain text marker after hash.

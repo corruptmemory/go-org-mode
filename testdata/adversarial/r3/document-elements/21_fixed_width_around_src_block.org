@@ -1,0 +1,8 @@
+#+BEGIN_SRC org
+: inside src is literal
+#+TITLE: inside src literal
+#+END_SRC
+: fixed immediately after src
+#+BEGIN_SRC text
+plain
+#+END_SRC

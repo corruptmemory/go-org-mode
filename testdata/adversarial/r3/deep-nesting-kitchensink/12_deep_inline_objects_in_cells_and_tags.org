@@ -1,0 +1,9 @@
+* Heading with [[https://example.com][*bold* desc]] and x_{a^{b}} :tag1:
+- tag /it/ :: body with <<tag-target>> and \lambda{}
+  | left | right |
+  |------+-------|
+  | *b /i _u_/* | [[#tag-target][target /desc/]] |
+  | [fn:: anonymous footnote with +strike+ and $m$] | {{{macro(alpha\,beta,gamma)}}} |
+Paragraph after list with @@html:<span>@@ and \begin{equation}
+E=mc^2
+\end{equation}

@@ -1,0 +1,2 @@
+#+name: para-lower
+Paragraph named by a lowercase affiliated keyword.

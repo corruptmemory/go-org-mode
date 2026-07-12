@@ -1,0 +1,6 @@
+#+NAME: first-name
+#+name: second-name
+#+TBLNAME: legacy-name
+| k | v |
+|---+---|
+| a | b |

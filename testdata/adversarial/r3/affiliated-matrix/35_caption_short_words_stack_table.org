@@ -1,0 +1,6 @@
+#+NAME: spaced-short-table
+#+CAPTION[short words]: Caption in the middle of a stack
+#+ATTR_HTML: :class after-caption
+| h |
+|---|
+| v |

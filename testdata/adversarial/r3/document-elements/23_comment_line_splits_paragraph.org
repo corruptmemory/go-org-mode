@@ -1,0 +1,5 @@
+Alpha before.
+# comment between paragraphs
+Beta after comment.
+#+COMMENT: keyword named comment, not comment line
+Gamma after keyword.

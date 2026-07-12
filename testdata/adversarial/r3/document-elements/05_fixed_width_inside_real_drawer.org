@@ -1,0 +1,7 @@
+* Drawer with fixed payload
+:LOGBOOK:
+: fixed line inside drawer
+: another fixed with /italic/
+- list item inside drawer
+:END:
+After drawer.

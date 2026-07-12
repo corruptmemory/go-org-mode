@@ -1,0 +1,5 @@
+#+HEADER: :var a=1
+#+HEADER: :var b=2
+#+begin_src
+echo no lang
+#+end_src

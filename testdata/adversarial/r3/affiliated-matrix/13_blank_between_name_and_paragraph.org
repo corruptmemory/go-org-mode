@@ -1,0 +1,3 @@
+#+NAME: separated-name
+
+Paragraph after blank keeps keyword visible.
