@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "** // ~~ heading near-miss")) (section (table (table-row (table-cell (plain-text "**")) (table-cell (plain-text "//")) (table-cell (plain-text "~~")) (table-cell (plain-text "==")) (table-cell (plain-text "++")) (table-cell (plain-text "__")))))))

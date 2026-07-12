@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Targets: << <<>> << >> <<<>>>") (target :value "ok") (plain-text "after."))))

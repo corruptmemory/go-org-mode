@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Paragraph A.")) (paragraph (plain-text "Paragraph B."))))

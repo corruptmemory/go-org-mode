@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "parent")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "child after a single blank"))))) (item :bullet "- " (paragraph (plain-text "sibling"))))))

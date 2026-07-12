@@ -1,0 +1,1 @@
+(document (section (paragraph (footnote-reference :label "mañana" (plain-text "Inline naïve body")) (plain-text "after."))))

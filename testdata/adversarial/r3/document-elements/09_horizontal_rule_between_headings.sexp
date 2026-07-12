@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Alpha")) (section (paragraph (plain-text "Text A.")))) (heading :level 1 :title ((plain-text "Beta")) (section (paragraph (plain-text "Text B.")))))

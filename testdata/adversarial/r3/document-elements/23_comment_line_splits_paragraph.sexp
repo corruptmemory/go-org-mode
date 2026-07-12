@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Alpha before.")) (paragraph (plain-text "Beta after comment.")) (keyword :key "COMMENT" :value "keyword named comment, not comment line") (paragraph (plain-text "Gamma after keyword."))))

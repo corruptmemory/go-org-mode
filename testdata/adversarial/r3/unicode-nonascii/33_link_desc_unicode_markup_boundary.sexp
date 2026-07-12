@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype regular :type https :path "//example.com" :desc ((plain-text "é*not bold*é and") (bold (plain-text "太字")))) (plain-text "."))))

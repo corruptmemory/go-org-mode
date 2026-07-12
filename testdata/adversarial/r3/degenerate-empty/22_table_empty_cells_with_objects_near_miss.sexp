@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "<<")) (table-cell (plain-text "[fn:")) (table-cell (plain-text "[[")) (table-cell (plain-text "**")) (table-cell (entity :name "alpha"))))))

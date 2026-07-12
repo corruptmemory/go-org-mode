@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype angle :type https :path "//例え.テスト/パス?é=1") (plain-text "after angle link."))))

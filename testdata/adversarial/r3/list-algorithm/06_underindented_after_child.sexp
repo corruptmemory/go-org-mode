@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "parent deep body before child")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "three-space child child body at four columns")))) (paragraph (plain-text "two-space line after child"))) (item :bullet "- " (paragraph (plain-text "sibling"))))))

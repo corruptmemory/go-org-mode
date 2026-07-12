@@ -1,0 +1,1 @@
+(document (section (keyword :key "CAPTION" :value "split by comment") (keyword :key "ATTR_HTML" :value ":class split") (table (table-row (table-cell (plain-text "x")) (table-cell (plain-text "y"))) (table-row :type rule) (table-row (table-cell (plain-text "1")) (table-cell (plain-text "2"))))))

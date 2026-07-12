@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text ":: body begins with marker"))) (item :bullet "- " :checkbox off :tag ((plain-text "checkbox tag")) (paragraph (plain-text "body after checkbox"))) (item :bullet "- " :checkbox on :tag ((plain-text "done tag")) (paragraph (plain-text "body with state"))))))

@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ()))

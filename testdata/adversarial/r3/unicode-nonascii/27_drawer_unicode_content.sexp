@@ -1,0 +1,1 @@
+(document (section (drawer :drawer-name "LOGBOOK" (paragraph (plain-text "Café") (bold (plain-text "bold")) (plain-text "漢字")))))

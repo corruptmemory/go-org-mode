@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Paragraph after caption with") (bold (plain-text "body")) (plain-text "text."))))

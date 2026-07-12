@@ -1,0 +1,1 @@
+(document (section (paragraph (footnote-reference))))

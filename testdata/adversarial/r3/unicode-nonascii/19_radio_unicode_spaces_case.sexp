@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype plain :path "são  Paulo" :desc ((plain-text "são Paulo"))) (link :subtype plain :path "São	Paulo" :desc ((plain-text "São Paulo"))) (plain-text "SAO Paulo."))))

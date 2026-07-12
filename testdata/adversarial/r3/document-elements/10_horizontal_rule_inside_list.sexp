@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item before rule")) (paragraph (plain-text "continuation after rule"))) (item :bullet "- " (paragraph (plain-text "item after"))))))

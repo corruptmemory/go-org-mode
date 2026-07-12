@@ -1,0 +1,1 @@
+(document (section (plain-list :type descriptive (item :bullet "- " :tag ((plain-text "café")) (paragraph (plain-text "tag value with é"))) (item :bullet "- " :tag ((plain-text "漢字")) (paragraph (plain-text "CJK tag"))) (item :bullet "- " :tag ((plain-text "👩‍💻")) (paragraph (plain-text "emoji tag"))))))

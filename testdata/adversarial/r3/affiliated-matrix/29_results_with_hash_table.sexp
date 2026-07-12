@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "output"))) (table-row :type rule) (table-row (table-cell (plain-text "ok"))))))

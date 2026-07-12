@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "dash item"))) (item :bullet "+ " (paragraph (plain-text "plus item at same column"))) (item :bullet "1. " (paragraph (plain-text "ordered item at same column"))) (item :bullet "- " (paragraph (plain-text "dash again"))))))

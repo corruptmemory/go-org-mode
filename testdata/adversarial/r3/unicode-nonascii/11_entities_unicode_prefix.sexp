@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "é") (entity :name "alpha") (plain-text "and 漢") (entity :name "beta") (plain-text "and A") (entity :name "gamma") (plain-text "."))))

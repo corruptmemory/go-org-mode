@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text ":LOGBOOK:")) (table (table-row (table-cell (plain-text "a"))))))

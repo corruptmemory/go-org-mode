@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "word‍*bold* and") (bold (plain-text "👩‍💻")) (plain-text "plus x_👩‍💻."))))

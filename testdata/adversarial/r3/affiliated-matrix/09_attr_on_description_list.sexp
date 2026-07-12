@@ -1,0 +1,1 @@
+(document (section (plain-list :type descriptive (item :bullet "- " :tag ((plain-text "term")) (paragraph (plain-text "definition with") (underline (plain-text "underline")))) (item :bullet "- " :tag ((plain-text "next")) (paragraph (plain-text "second definition"))))))

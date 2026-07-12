@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "A unicode footnote") (footnote-reference :label "café") (plain-text "and") (footnote-reference :label "漢字") (plain-text ".")) (footnote-definition :label "café" (paragraph (plain-text "Café body."))) (footnote-definition :label "漢字" (paragraph (plain-text "漢字 body.")))))

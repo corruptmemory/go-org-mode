@@ -1,0 +1,1 @@
+(document (section (keyword :key "TITLE" :value "Top Title")) (heading :level 1 :title ((plain-text "First")) (section (keyword :key "AUTHOR" :value "Inside heading author") (paragraph (plain-text "Text after fixed.")))) (heading :level 1 :title ((plain-text "Second")) (section (keyword :key "STARTUP" :value "folded"))))
