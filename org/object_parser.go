@@ -19,7 +19,6 @@ type objectParseOptions struct {
 	allowTargets    bool
 	allowTimestamps bool
 	allowFootnotes  bool
-	omitTargets     bool
 }
 
 var defaultObjectParseOptions = objectParseOptions{
@@ -41,9 +40,7 @@ func parseLinkDescriptionObjects(text string) []InlineObject {
 }
 
 func parseTableCellObjects(text string) []InlineObject {
-	opts := defaultObjectParseOptions
-	opts.omitTargets = true
-	return parseObjectsWithOptions(text, opts)
+	return parseObjectsWithOptions(text, defaultObjectParseOptions)
 }
 
 func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObject {
@@ -57,7 +54,7 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 		consumed, obj := tryObject(text, i, opts)
 		if consumed > 0 {
 			if i > runStart {
-				out = append(out, &PlainText{Text: collapsePlainWhitespace(text[runStart:i])})
+				out = append(out, makePlainText(text[runStart:i]))
 			}
 			out = append(out, obj)
 			i += consumed
@@ -67,7 +64,7 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 		}
 	}
 	if runStart < len(text) {
-		out = append(out, &PlainText{Text: collapsePlainWhitespace(text[runStart:])})
+		out = append(out, makePlainText(text[runStart:]))
 	}
 
 	if len(out) > 0 {
@@ -104,12 +101,10 @@ func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) 
 			}
 		}
 	case '<':
-		if opts.omitTargets {
-			if consumed := tryRadioTargetSpan(text, i); consumed > 0 {
-				return consumed, &PlainText{}
-			}
-		}
 		if opts.allowTargets {
+			if consumed, obj := tryRadioTarget(text, i); consumed > 0 {
+				return consumed, obj
+			}
 			if consumed, obj := tryTarget(text, i); consumed > 0 {
 				return consumed, obj
 			}
@@ -280,6 +275,15 @@ func tryTarget(text string, i int) (int, InlineObject) {
 	}
 	content := text[i+2 : i+consumed-2]
 	return consumed, &Target{Value: content}
+}
+
+func tryRadioTarget(text string, i int) (int, InlineObject) {
+	consumed := tryRadioTargetSpan(text, i)
+	if consumed == 0 {
+		return 0, nil
+	}
+	content := text[i+3 : i+consumed-3]
+	return consumed, &RadioTarget{Value: content}
 }
 
 func trySimpleTargetSpan(text string, i int) int {
@@ -1033,6 +1037,10 @@ func collapsePlainWhitespace(s string) string {
 		b.WriteByte(' ')
 	}
 	return b.String()
+}
+
+func makePlainText(raw string) *PlainText {
+	return &PlainText{Text: collapsePlainWhitespace(raw), Raw: raw}
 }
 
 func canonWhitespace(s string) string {
