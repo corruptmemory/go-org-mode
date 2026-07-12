@@ -1,0 +1,4 @@
+<<<path>>>
+[[path]]
+[[https://example.com/path][path in desc]]
+plain path.

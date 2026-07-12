@@ -1,0 +1,2 @@
+Define <<<term>>>.
+terminal determine term interminable.

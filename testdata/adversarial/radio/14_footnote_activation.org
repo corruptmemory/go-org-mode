@@ -1,0 +1,4 @@
+<<<note>>>
+Text note.[fn:1]
+
+[fn:1] footnote note and prenote.

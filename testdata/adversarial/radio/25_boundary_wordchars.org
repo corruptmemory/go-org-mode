@@ -1,0 +1,2 @@
+<<<term>>>
+xterm term2 2term termX term/term term.term term: term; @term term@ #term term#.
