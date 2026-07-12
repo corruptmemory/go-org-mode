@@ -1,0 +1,1 @@
+(document (section (paragraph (target :value "a") (export-snippet :back-end "html" :value "<span>A</span>") (line-break) (target :value "b") (export-snippet :back-end "latex" :value "\\textbf{B}") (plain-text "end."))))

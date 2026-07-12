@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Define") (plain-text ". terminal determine") (link :subtype plain :path "term" :desc ((plain-text "term"))) (plain-text "interminable."))))

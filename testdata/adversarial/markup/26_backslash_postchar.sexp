@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Backslash post:") (bold (plain-text "bold")) (entity :name "alpha") (plain-text "and") (italic (plain-text "italic")) (entity :name "beta") (plain-text "then") (underline (plain-text "under")) (entity :name "gamma") (plain-text "plus") (strike-through (plain-text "strike")) (entity :name "delta") (plain-text "."))))

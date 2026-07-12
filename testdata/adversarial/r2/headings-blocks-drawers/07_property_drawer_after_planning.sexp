@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Scheduled props")) (section (property-drawer (node-property :key "Owner" :value "Ada") (node-property :key "EMPTY" :value "")) (paragraph (plain-text "Body after planned properties.")))))

@@ -1,0 +1,2 @@
+(document (heading :level 1 :title ((plain-text "Case variants")) (section (property-drawer (node-property :key "custom_id" :value "lower-case-property-drawer") (node-property :key "Owner" :value "Mixed")) (src-block :language "python" :value "print(\"case\")
+") (drawer :drawer-name "Mixed-Drawer" (paragraph (plain-text "inside mixed drawer"))))))

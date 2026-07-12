@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype regular :path "./rel.org" :search-option "plain target") (link :subtype regular :path "../up/notes.org" :search-option "42" :desc ((plain-text "relative line"))) (link :subtype regular :path "/tmp/abs.org" :search-option "/needle.*hay/" :desc ((plain-text "absolute regex"))))))

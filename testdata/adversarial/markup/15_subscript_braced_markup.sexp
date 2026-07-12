@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Subscript braced: x") (subscript (bold (plain-text "bold")) (italic (plain-text "italic")) (underline (plain-text "under"))) (plain-text "and y") (superscript (strike-through (plain-text "strike")) (verbatim "verb") (code "code")) (plain-text "."))))

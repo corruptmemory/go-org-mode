@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Nested braces: x") (subscript (plain-text "a{b}c")) (plain-text "y") (superscript (plain-text "one {two} three")) (plain-text "z") (subscript (plain-text "outer {inner") (entity :name "alpha") (plain-text "} tail")) (plain-text "."))))

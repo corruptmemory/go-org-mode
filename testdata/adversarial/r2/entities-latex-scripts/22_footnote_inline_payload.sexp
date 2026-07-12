@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Note") (footnote-reference :label "edge" (plain-text "inline") (entity :name "alpha") (plain-text "x and y") (superscript (plain-text "a{b}")) (plain-text "plus") (latex-fragment :value "$m$") (superscript (plain-text "n"))) (plain-text "after."))))

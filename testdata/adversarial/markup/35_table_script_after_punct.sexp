@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "a/") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+")) (table-cell (plain-text "x") (superscript (plain-text "*")) (plain-text "bold*")) (table-cell (plain-text "plain"))))))

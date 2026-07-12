@@ -1,0 +1,1 @@
+(document (heading :level 1 :todo "TODO" :title ((bold (plain-text "Bold") (italic (plain-text "Italic"))) (plain-text "title with") (underline (plain-text "under")) (plain-text "and") (verbatim "code")) (section (paragraph (plain-text "Body with") (strike-through (plain-text "strike")) (plain-text "after heading.")))))

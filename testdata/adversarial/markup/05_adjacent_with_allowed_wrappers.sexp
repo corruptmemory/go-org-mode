@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Wrapped adjacency: (") (bold (plain-text "b")) (plain-text ")(") (italic (plain-text "i")) (plain-text "){") (underline (plain-text "u")) (plain-text "}'") (verbatim "v") (plain-text "'\"") (code "c") (plain-text "\"") (strike-through (plain-text "s")) (plain-text "."))))

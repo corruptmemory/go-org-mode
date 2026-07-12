@@ -1,0 +1,1 @@
+(document (heading :level 1 :title () (heading :level 2 :todo "TODO" :title () (heading :level 20 :commented :title ((plain-text "Deep stars")) :tags (deep ARCHIVE) (section (paragraph (plain-text "Paragraph under a very deep commented headline.")))) (heading :level 3 :title ((plain-text "Sibling after deep")) (section (paragraph (plain-text "Plain body.")))))))

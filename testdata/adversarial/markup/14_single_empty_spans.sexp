@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Empty-ish:") (bold (plain-text "* // __ ++ == ~~ plus single *b")) (italic (plain-text "i")) (underline (plain-text "u")) (strike-through (plain-text "s")) (verbatim "v") (code "c") (plain-text "."))))

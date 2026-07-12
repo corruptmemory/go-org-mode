@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Ambiguous after word: x") (subscript (plain-text "*")) (plain-text "bold* and y^/italic/ and z") (subscript (plain-text "+strike")) (plain-text "+."))))

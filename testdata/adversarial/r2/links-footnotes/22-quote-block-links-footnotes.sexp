@@ -1,0 +1,1 @@
+(document (section (quote-block (paragraph (plain-text "Quoted") (link :subtype regular :type https :path "//quote.test" :desc ((plain-text "link"))) (plain-text "and") (footnote-reference :label "q") (plain-text "."))) (footnote-definition :label "q" (paragraph (plain-text "Quote footnote.")))))

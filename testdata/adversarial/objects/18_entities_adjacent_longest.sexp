@@ -1,0 +1,1 @@
+(document (section (paragraph (entity :name "notin") (entity :name "rightarrow") (entity :name "alpha") (entity :name "beta") (latex-fragment :value "\\frac") (plain-text "12x") (entity :name "sup3") (plain-text "and") (entity :name "sup") (plain-text "3 with") (entity :name "there4") (entity :name "because") (plain-text "."))))

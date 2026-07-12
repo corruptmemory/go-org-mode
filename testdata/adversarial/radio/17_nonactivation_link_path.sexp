@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype regular :path "path") (link :subtype regular :type https :path "//example.com/path" :desc ((plain-text "path in desc"))) (plain-text "plain") (link :subtype plain :path "path" :desc ((plain-text "path"))) (plain-text "."))))

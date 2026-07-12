@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype regular :type https :path "//example.test/a_b?x=1" :desc ((plain-text "desc") (entity :name "alpha") (macro :key "kbd" :args ("C-c C-o")) (latex-fragment :value "$x_i$") (plain-text "H") (subscript (plain-text "2O")) (plain-text "and E=mc") (superscript (plain-text "2")))))))

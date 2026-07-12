@@ -1,0 +1,1 @@
+(document (heading :level 1 :todo "TODO" :title ((plain-text "Scheduled node")) (section (property-drawer (node-property :key "CUSTOM_ID" :value "white-boundary") (node-property :key "Owner" :value "Alice Bob")) (paragraph (plain-text "Paragraph after property drawer.")))))

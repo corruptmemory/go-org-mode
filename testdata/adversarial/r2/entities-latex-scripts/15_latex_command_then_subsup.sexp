@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Commands with scripts:") (latex-fragment :value "\\sqrt{a}") (subscript (plain-text "b")) (latex-fragment :value "\\cmd{a}{b}") (superscript (plain-text "c")) (latex-fragment :value "\\cmd[one]{two}") (subscript (plain-text "three")) (plain-text "end."))))

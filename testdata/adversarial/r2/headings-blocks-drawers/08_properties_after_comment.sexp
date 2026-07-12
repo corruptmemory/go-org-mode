@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Comment before properties")) (section (drawer :drawer-name "PROPERTIES" (paragraph (plain-text ":ID: after-comment"))) (paragraph (plain-text "Paragraph after comment-separated drawer.")))))

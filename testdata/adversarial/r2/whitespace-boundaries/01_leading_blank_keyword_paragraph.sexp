@@ -1,0 +1,1 @@
+(document (section (keyword :key "TITLE" :value "Leading blanks keep section") (paragraph (plain-text "First paragraph starts after blank lines. Second line has a tab before end."))))

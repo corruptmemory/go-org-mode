@@ -1,0 +1,2 @@
+(document (section (keyword :key "AUTHOR" :value "Differential Bot") (paragraph (plain-text "Paragraph before keyword.")) (keyword :key "DATE" :value "2026-07-11") (paragraph (plain-text "Paragraph after keyword with") (verbatim "verbatim") (plain-text "and") (code "code") (plain-text ".")) (example-block :value "# example comment is literal
+") (keyword :key "OPTIONS" :value "toc:nil")))

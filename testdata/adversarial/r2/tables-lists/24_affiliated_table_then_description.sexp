@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "captioned")) (table-cell (plain-text "table"))) (table-row :type rule) (table-row (table-cell (plain-text "a")) (table-cell (plain-text "b")))) (plain-list :type descriptive (item :bullet "- " :tag ((plain-text "caption term")) (paragraph (plain-text "desc after affiliated table Continuation paragraph."))))))

@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Star payloads: x") (subscript (plain-text "*")) (plain-text "y") (superscript (plain-text "*")) (plain-text "z") (subscript (plain-text "*")) (plain-text "w") (superscript (plain-text "*")) (plain-text "and after punctuation q.") (superscript (plain-text "*")) (plain-text "r,") (subscript (plain-text "*")) (plain-text "end."))))

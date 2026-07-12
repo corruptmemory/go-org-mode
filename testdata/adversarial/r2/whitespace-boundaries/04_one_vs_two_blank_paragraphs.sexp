@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Alpha line one.")) (paragraph (plain-text "Beta after one blank.")) (paragraph (plain-text "Gamma after two blanks."))))

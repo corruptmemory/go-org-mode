@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Define") (plain-text ".") (link :subtype plain :path "Term" :desc ((plain-text "Term"))) (link :subtype plain :path "term" :desc ((plain-text "term"))) (link :subtype plain :path "TERM" :desc ((plain-text "TERM"))) (plain-text "."))))

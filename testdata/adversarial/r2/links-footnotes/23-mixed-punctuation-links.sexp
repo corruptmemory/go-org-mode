@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Punctuated") (link :subtype plain :type mailto :path "user+tag@example.org?subject=Hi") (plain-text ",") (link :subtype plain :type doi :path "10.5555/abc.def") (plain-text ". and") (link :subtype plain :type shell :path "echo-ok") (plain-text "!"))))

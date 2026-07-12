@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Delimited:") (latex-fragment :value "\\(x\\)") (latex-fragment :value "\\(y\\)") (plain-text "then") (latex-fragment :value "\\[a\\]") (latex-fragment :value "\\[b\\]") (plain-text "and mix") (latex-fragment :value "\\(m\\)") (latex-fragment :value "\\[n\\]") (plain-text "."))))

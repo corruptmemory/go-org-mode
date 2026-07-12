@@ -1,0 +1,1 @@
+(document (section (paragraph (export-snippet :back-end "html" :value "<b>start</b>") (plain-text "middle") (export-snippet :back-end "latex" :value "\\alpha") (plain-text "then") (export-snippet :back-end "md" :value "**x**") (plain-text "."))))

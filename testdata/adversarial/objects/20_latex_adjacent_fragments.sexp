@@ -1,0 +1,1 @@
+(document (section (paragraph (latex-fragment :value "$x$") (plain-text ",") (latex-fragment :value "\\(y\\)") (latex-fragment :value "\\[z\\]") (plain-text "then") (latex-fragment :value "\\sqrt{a}") (latex-fragment :value "\\cmd[opt]{arg}") (plain-text "and") (bold (latex-fragment :value "\\(\\alpha+\\beta\\)")) (plain-text "."))))

@@ -1,0 +1,1 @@
+(document (heading :level 1 :todo "TODO" :priority B :commented :title ((plain-text "Complex")) :tags (x y) (section (property-drawer (node-property :key "ID" :value "complex")) (quote-block (drawer :drawer-name "LOGBOOK" (paragraph (plain-text "Inside quote generic drawer.")))) (drawer :drawer-name "LOGBOOK" (paragraph (plain-text "Clock note."))))))

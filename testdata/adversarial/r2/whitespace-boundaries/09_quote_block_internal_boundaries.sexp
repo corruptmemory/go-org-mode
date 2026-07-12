@@ -1,0 +1,1 @@
+(document (section (quote-block (paragraph (plain-text "Quoted first paragraph.")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "quoted item continuation with tab inside.")))) (table (table-row (table-cell (plain-text "q")) (table-cell (plain-text "r"))))) (paragraph (plain-text "Paragraph immediately after quote block."))))

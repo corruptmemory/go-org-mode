@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Footnote ref") (footnote-reference :label "m" (bold (plain-text "bold")) (italic (plain-text "italic"))) (plain-text "inline.")) (footnote-definition :label "m" (paragraph (plain-text "Definition with") (underline (plain-text "under")) (plain-text "and") (code "code") (plain-text ".")))))

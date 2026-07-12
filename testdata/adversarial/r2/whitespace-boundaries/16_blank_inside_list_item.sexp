@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item before internal blank first paragraph line")) (paragraph (plain-text "second paragraph still indented after one blank"))) (item :bullet "- " (paragraph (plain-text "next item after resumed item"))))))

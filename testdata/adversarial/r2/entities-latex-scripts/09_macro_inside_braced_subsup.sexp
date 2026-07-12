@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Macro payloads: x_{") (macro :key "m" :args ("\\alpha" "\\beta")) (plain-text "} and y^{pre") (macro :key "n" :args ("a,b")) (plain-text "post} end."))))

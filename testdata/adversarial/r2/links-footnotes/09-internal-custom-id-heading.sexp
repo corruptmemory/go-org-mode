@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Anchor Heading")) (section (property-drawer (node-property :key "CUSTOM_ID" :value "cid-1")) (paragraph (plain-text "Link to") (link :subtype regular :path "*Anchor Heading") (plain-text "and") (link :subtype regular :type custom-id :path "cid-1") (plain-text ", with") (target :value "local-target") (plain-text "beside text.")))))

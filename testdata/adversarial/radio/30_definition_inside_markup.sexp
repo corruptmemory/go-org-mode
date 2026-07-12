@@ -1,0 +1,1 @@
+(document (section (paragraph (bold) (plain-text "then") (link :subtype plain :path "boldtarget" :desc ((plain-text "boldtarget"))) (plain-text "."))))

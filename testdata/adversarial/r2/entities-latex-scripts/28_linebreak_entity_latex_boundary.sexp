@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Line one") (entity :name "alpha") (line-break) (plain-text "Line two") (latex-fragment :value "$x$") (superscript (plain-text "2")) (line-break) (plain-text "Line three y") (subscript (plain-text "a{b}")) (plain-text "."))))

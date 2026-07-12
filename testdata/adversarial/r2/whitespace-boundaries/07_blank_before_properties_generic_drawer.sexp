@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Heading with separated drawer")) (section (drawer :drawer-name "PROPERTIES" (paragraph (plain-text ":CUSTOM") (subscript (plain-text "ID")) (plain-text ": not-a-property-drawer"))) (paragraph (plain-text "Paragraph after drawer.")))))

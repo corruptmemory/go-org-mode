@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text ".") (link :subtype plain :path "go-mode" :desc ((plain-text "go-mode"))) (link :subtype plain :path "C++" :desc ((plain-text "C++"))) (link :subtype plain :path "a.b" :desc ((plain-text "a.b"))) (plain-text "go mode aXb."))))

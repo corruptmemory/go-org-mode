@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Macro edge:") (macro :key "m" :args ("\\alpha" "\\beta")) (subscript (plain-text "x")) (plain-text "and") (macro :key "upper" :args ("")) (superscript (latex-fragment :value "\\sqrt{a}")) (plain-text "end."))))

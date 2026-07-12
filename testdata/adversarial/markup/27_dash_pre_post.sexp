@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Dash-pre: a -") (bold (plain-text "bold")) (plain-text "- b -") (italic (plain-text "italic")) (plain-text "- c -") (underline (plain-text "under")) (plain-text "- d -") (strike-through (plain-text "strike")) (plain-text "-."))))

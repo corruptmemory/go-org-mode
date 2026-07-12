@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Ref") (footnote-reference :label "one") (plain-text "after.")) (footnote-definition :label "one" (paragraph (plain-text "Definition with") (link :subtype regular :type https :path "//example.org" :desc ((plain-text "link"))) (plain-text "and") (target :value "fn-target") (plain-text ".")))))

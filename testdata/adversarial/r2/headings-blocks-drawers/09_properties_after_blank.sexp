@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Blank before properties")) (section (drawer :drawer-name "PROPERTIES" (paragraph (plain-text ":ID: after-blank"))) (paragraph (plain-text "Paragraph after blank-separated drawer.")))))

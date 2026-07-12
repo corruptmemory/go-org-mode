@@ -1,0 +1,1 @@
+(document (section (plain-list :type ordered (item :bullet "1. " :counter 3 (paragraph (plain-text "ordered item with counter"))) (item :bullet "2. " (paragraph (plain-text "second item")))) (paragraph (plain-text "Term :: description item begins immediately after ordered list? Next paragraph."))))

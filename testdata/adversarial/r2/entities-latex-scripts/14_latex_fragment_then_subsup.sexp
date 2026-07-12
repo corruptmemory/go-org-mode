@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "After fragments:") (latex-fragment :value "\\(x\\)") (subscript (plain-text "i")) (latex-fragment :value "\\[y\\]") (superscript (plain-text "2")) (plain-text "$z$") (subscript (plain-text "k")) (latex-fragment :value "$$w$$") (superscript (plain-text "n")) (plain-text "end."))))

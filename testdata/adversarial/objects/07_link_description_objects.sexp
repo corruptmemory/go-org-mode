@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "See") (link :subtype regular :type https :path "//example.org/a#b" :desc ((plain-text "<<desc-target>> <2024-02-03 Sat>") (entity :name "alpha") (macro :key "m" :args ("a,b")) (latex-fragment :value "\\(x\\)") (plain-text "H") (subscript (plain-text "2O")))) (plain-text "now."))))

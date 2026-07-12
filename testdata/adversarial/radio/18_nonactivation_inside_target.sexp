@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype plain :path "inner" :desc ((plain-text "inner"))) (plain-text "outside."))))

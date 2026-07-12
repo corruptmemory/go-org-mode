@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Adjacent run:") (entity :name "alpha") (entity :name "beta") (entity :name "gamma") (plain-text "x and split") (entity :name "there4") (entity :name "because") (plain-text "why and") (latex-fragment :value "\\notinA") (plain-text "."))))

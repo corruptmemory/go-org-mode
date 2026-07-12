@@ -1,0 +1,1 @@
+(document (heading :level 1 :todo "TODO" :title ((plain-text "Boundary") (entity :name "alpha") (plain-text "x") (superscript (plain-text "2")) (plain-text "and") (latex-fragment :value "$m$") (superscript (plain-text "n"))) :tags (tag) (section (paragraph (plain-text "Body has") (entity :name "beta") (subscript (plain-text "i")) (plain-text "after title.")))))

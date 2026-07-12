@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item with") (bold (plain-text "bold")) (plain-text "and") (italic (plain-text "italic")))) (item :bullet "- " :tag ((plain-text "term")) (paragraph (underline (plain-text "under")) (plain-text "plus") (strike-through (plain-text "strike,")) (plain-text "and") (verbatim "verb"))))))

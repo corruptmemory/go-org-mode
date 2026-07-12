@@ -1,0 +1,3 @@
+(document (heading :level 1 :title ((plain-text "Indented blocks in items")) (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item before source")) (src-block :language "python" :value "  print(\"indented source\")
+") (paragraph (plain-text "paragraph after source"))) (item :bullet "- " (paragraph (plain-text "item before export")) (export-block :type "HTML" :value "  <span>inside list</span>
+")) (item :bullet "- " (paragraph (plain-text "item before quote")) (quote-block (paragraph (plain-text "quoted in item")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "nested list in quote in item"))))))))))

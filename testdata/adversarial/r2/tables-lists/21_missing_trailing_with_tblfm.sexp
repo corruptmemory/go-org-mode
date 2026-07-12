@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "x")) (table-cell (plain-text "y"))) (table-row :type rule) (table-row (table-cell (plain-text "1")) (table-cell (plain-text "2")))) (paragraph (plain-text "Text after missing trailing pipe table."))))

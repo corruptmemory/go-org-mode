@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Pyramid:") (italic (plain-text "i") (bold (plain-text "b") (underline (plain-text "u") (strike-through (plain-text "s") (code "code with = equals =") (plain-text "s")) (plain-text "u")) (plain-text "b")) (plain-text "i")) (plain-text "after."))))

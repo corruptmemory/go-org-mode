@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Apostrophe wrappers: '") (bold (plain-text "b")) (plain-text "' \"") (italic (plain-text "i")) (plain-text "\" '") (underline (plain-text "u")) (plain-text "' '") (strike-through (plain-text "s")) (plain-text "' '") (verbatim "v") (plain-text "' '") (code "c") (plain-text "'"))))

@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Deep mix:") (bold (plain-text "bold") (italic (plain-text "italic") (underline (plain-text "under") (strike-through (plain-text "strike") (verbatim "verb ~not-code~ verb") (plain-text "tail")) (plain-text "under")) (plain-text "italic")) (plain-text "bold")) (plain-text "done."))))

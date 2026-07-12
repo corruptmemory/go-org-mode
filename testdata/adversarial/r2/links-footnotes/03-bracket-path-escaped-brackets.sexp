@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Before") (link :subtype regular :type https :path "//example.test/a[b]c?x=[1]" :desc ((plain-text "escaped [brackets] desc"))) (plain-text "after."))))

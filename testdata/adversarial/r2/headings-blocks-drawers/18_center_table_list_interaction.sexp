@@ -1,0 +1,1 @@
+(document (section (center-block (table (table-row (table-cell (plain-text "c1")) (table-cell (plain-text "c2"))) (table-row :type rule) (table-row (table-cell (bold (plain-text "a"))) (table-cell (italic (plain-text "b"))))) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "centered list item"))))) (paragraph (plain-text "Paragraph after center."))))
