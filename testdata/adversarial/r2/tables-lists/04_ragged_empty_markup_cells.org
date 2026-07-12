@@ -1,0 +1,6 @@
+| head | second | third | fourth |
+|------+--------+-------+--------|
+| one  |        | three |
+| two  || /italic/ | =code= |
+|      | last |
+

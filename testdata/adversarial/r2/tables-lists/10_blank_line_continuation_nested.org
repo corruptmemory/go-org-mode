@@ -1,0 +1,11 @@
+- root item
+  First paragraph line.
+
+  Second paragraph belongs to root.
+
+  - child after blank continuation
+    Child paragraph.
+
+    Another child paragraph.
+- next root
+

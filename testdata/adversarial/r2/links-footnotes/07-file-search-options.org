@@ -1,0 +1,4 @@
+[[file:notes.org::*Target Heading][heading search]]
+[[file:notes.org::#custom-id][custom search]]
+[[file:notes.org::42][line search]]
+[[file:notes.org::/alpha\[0-9\]+/][regex search]]

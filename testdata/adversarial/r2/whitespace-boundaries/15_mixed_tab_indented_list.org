@@ -1,0 +1,5 @@
+- root item
+	- tab-indented child item
+  	- space-tab child item
+    - four-space child item
+- sibling after mixed indent

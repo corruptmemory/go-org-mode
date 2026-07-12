@@ -1,0 +1,7 @@
+* Mixed properties
+:properties:
+:ID: lower-drawer
+:Custom_ID: mixed-case-key
+:EXPORT_FILE_NAME: page
+:END:
+Body after mixed-case property drawer.

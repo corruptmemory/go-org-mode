@@ -1,0 +1,1 @@
+Stops: \alpha1 \alphab \alpha{}b \alpha{b} \alpha_2 \alpha{}_{2} end.

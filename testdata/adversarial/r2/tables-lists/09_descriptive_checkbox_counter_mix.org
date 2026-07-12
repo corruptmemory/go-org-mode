@@ -1,0 +1,7 @@
+- [ ] plain task
+- [X] done task
+- [-] partial task
+- term *bold* :: description with [[https://orgmode.org][Org]] and <2026-07-11 Sat>
+- [@4] counter-looking dash
+- term_two :: second description
+

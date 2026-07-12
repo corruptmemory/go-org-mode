@@ -1,0 +1,6 @@
+| k | v |
+|---+---|
+| key | value |
+- list starts immediately at column zero
+  continuation paragraph in list
+| maybe | table after list |

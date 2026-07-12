@@ -1,0 +1,4 @@
+#+begin_quote
+\alpha{}x touches \beta{}_{i}.
+Inside quote $x$$y$ and z_{a{b}}.
+#+end_quote

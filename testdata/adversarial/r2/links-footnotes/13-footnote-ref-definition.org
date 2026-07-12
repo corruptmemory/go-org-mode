@@ -1,0 +1,3 @@
+Ref[fn:one] after.
+
+[fn:one] Definition with [[https://example.org][link]] and <<fn-target>>.

@@ -1,0 +1,2 @@
+- EOF item starts a list
+  continuation has *bold* and [[https://eof.example][link]]

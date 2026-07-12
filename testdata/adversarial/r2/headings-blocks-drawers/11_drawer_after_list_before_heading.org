@@ -1,0 +1,8 @@
+* List then drawer
+- item one
+- item two
+:PROPERTIES:
+:ID: not-property
+:END:
+** Next heading
+Next body.

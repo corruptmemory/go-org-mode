@@ -1,0 +1,1 @@
+Inline anonymous [fn::anonymous *bold* [[https://ex.test][link desc]]] and labeled [fn:lab:inline _under_ and \beta].

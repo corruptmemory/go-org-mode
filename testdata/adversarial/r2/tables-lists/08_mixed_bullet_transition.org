@@ -1,0 +1,7 @@
+- dash root
+  + plus child
+    * star grandchild
+      - dash again
++ plus root after dash list
+* star root after plus list
+

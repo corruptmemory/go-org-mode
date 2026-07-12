@@ -1,0 +1,4 @@
+#+CAPTION: separated by whitespace-only blank	
+   
+| a | b |
+| 1 | 2 |

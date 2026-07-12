@@ -1,0 +1,11 @@
+* Drawer host
+:LOGBOOK:
+Line before blank in drawer.  
+
+| d | e |
+|---+---|
+| 4 | 5 |
+
+- drawer list item
+:END:
+After drawer paragraph.

@@ -1,0 +1,1 @@
+Adjacent math: $x$$y$ and separated $a$,$b$ with word$c$d.

@@ -1,0 +1,6 @@
+* Timed work
+:LOGBOOK:
+CLOCK: [2026-07-11 Sat 09:00]--[2026-07-11 Sat 10:15] =>  1:15
+CLOCK: [2026-07-11 Sat 10:30]--[2026-07-11 Sat 11:00]
+:END:
+Logged body <2026-07-11 Sat 11:30>.

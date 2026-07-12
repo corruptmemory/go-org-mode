@@ -1,0 +1,8 @@
+#+AUTHOR: Someone	
+Paragraph before list with no blank.
+- item one trailing spaces   
+- item two with [[https://example.com][link]]	
+| a | b |
+|---+---|
+| 1 | 2 |
+After table immediately paragraph.

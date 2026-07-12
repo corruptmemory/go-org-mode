@@ -1,0 +1,6 @@
+#+begin_example
+* Not a heading because example
+  - not a list either	
+,#+begin_src sh
+#+end_example
+- list after example without blank

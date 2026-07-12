@@ -1,0 +1,4 @@
+| [[https://a.test][A]] | <mailto:x@y.test> | <<cell-target>> |
+| file:doc.org::42 | [[#cid]] | [fn:t] |
+
+[fn:t] table note

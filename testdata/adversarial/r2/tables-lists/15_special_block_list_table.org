@@ -1,0 +1,11 @@
+#+begin_aside
+- list in special block
+  - child
+
+  | a | b |
+  |---+---|
+  | 1 | 2 |
+#+end_aside
+
+Outside paragraph.
+

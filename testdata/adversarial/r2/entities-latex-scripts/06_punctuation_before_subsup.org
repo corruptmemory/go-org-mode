@@ -1,0 +1,1 @@
+Punctuation triggers: end._a comma,_b semi;^c colon:^d paren)^e bracket]^f brace}^{g}.

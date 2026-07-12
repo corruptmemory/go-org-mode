@@ -1,0 +1,1 @@
+Punctuated mailto:user+tag@example.org?subject=Hi, doi:10.5555/abc.def. and shell:echo-ok!

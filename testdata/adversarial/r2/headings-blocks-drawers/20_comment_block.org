@@ -1,0 +1,7 @@
+#+begin_comment
+* Hidden heading?
+:PROPERTIES:
+:ID: hidden
+:END:
+#+end_comment
+Visible paragraph.

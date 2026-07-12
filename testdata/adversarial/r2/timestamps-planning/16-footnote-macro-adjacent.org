@@ -1,0 +1,3 @@
+Footnote ref[fn:due]<2026-07-11 Sat> and macro {{{name}}}[2026-07-12 Sun].
+
+[fn:due] Footnote definition with <2026-07-13 Mon 09:00-10:00> inside.

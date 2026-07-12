@@ -1,0 +1,5 @@
+Intro paragraph with trailing blanks.   
+* TODO [#A] Boundary heading :tag:	  
+Body immediately after heading without blank.	 
+** Child directly follows paragraph
+Child text.

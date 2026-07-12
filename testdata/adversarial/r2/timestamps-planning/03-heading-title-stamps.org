@@ -1,0 +1,5 @@
+* TODO Ship <2026-07-11 Sat 09:00-10:00 +1w -2d> and [2026-07-12 Sun] :release:
+:PROPERTIES:
+:CUSTOM_ID: ship-2026-07-11
+:END:
+Body starts with <2026-07-13 Mon> immediately after the drawer.

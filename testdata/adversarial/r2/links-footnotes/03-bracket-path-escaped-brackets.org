@@ -1,0 +1,1 @@
+Before [[https://example.test/a\[b\]c?x=\[1\]][escaped [brackets] desc]] after.

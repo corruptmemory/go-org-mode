@@ -1,0 +1,6 @@
+#+CAPTION: Caption has <2026-07-11 Sat> and [2026-07-12 Sun].
+| A | B |
+| <2026-07-13 Mon> | cell |
+# Comment with <2026-07-14 Tue> should stay comment text.
+#+NAME: stamp-2026-07-15
+After keyword <2026-07-15 Wed>.

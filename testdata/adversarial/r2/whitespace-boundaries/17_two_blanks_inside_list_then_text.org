@@ -1,0 +1,6 @@
+- item with text
+
+
+  indented text after two blanks
+- following bullet
+Outside paragraph no blank after list.

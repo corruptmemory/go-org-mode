@@ -1,0 +1,4 @@
+#+CAPTION: Table caption
+           
+| A | B |
+| 1 | 2 |

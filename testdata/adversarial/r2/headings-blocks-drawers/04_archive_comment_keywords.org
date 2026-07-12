@@ -1,0 +1,7 @@
+#+TODO: IDEA(i) ARCHIVE(a) | DONE(d)
+* ARCHIVE COMMENT Archived todo with comment word :ARCHIVE:
+Text under an archive todo keyword.
+** IDEA Child idea :work:
+Child text.
+* COMMENT Plain commented heading :hold:
+Visible body below commented heading.

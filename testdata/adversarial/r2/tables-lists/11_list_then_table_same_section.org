@@ -1,0 +1,14 @@
+- item before table
+- item with paragraph
+  continuation text
+
+| k | v |
+|---+---|
+| a | 1 |
+| b | 2 |
+
+- list after table
+  | nested | table |
+  |--------+-------|
+  | in     | item  |
+

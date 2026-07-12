@@ -1,0 +1,6 @@
+* Blank before properties
+
+:PROPERTIES:
+:ID: after-blank
+:END:
+Paragraph after blank-separated drawer.

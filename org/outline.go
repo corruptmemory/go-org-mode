@@ -140,7 +140,7 @@ func parseHeadline(line string, level int, after int, todoKeywords []string) *He
 		h.Commented = true
 		rest = trimOrgLeft(rest[commentEnd:])
 	}
-	h.Title = parseObjects(trimOrgRight(rest))
+	h.Title = parseHeadingTitleObjects(trimOrgRight(rest))
 	return h
 }
 
@@ -171,6 +171,58 @@ func parsePriority(s string) (string, int, bool) {
 		return strconv.Itoa(n), i + 1, true
 	}
 	return "", 0, false
+}
+
+func parseHeadingTitleObjects(s string) []InlineObject {
+	var out []InlineObject
+	seg := 0
+	found := false
+	for i := 0; i < len(s); i++ {
+		if s[i] != '[' || (i > 0 && !isOrgWhitespace(s[i-1])) {
+			continue
+		}
+		end, ok := headingStatisticsCookieEnd(s, i)
+		if !ok || (end < len(s) && !isOrgWhitespace(s[end])) {
+			continue
+		}
+		out = append(out, parseObjects(s[seg:i])...)
+		seg = end
+		found = true
+		i = end - 1
+	}
+	if !found {
+		return parseObjects(s)
+	}
+	out = append(out, parseObjects(s[seg:])...)
+	return out
+}
+
+func headingStatisticsCookieEnd(s string, i int) (int, bool) {
+	p := i + 1
+	if p >= len(s) || !isDigit(s[p]) {
+		return 0, false
+	}
+	for p < len(s) && isDigit(s[p]) {
+		p++
+	}
+	if p >= len(s) {
+		return 0, false
+	}
+	if s[p] == '%' {
+		p++
+		return p + 1, p < len(s) && s[p] == ']'
+	}
+	if s[p] != '/' {
+		return 0, false
+	}
+	p++
+	if p >= len(s) || !isDigit(s[p]) {
+		return 0, false
+	}
+	for p < len(s) && isDigit(s[p]) {
+		p++
+	}
+	return p + 1, p < len(s) && s[p] == ']'
 }
 
 func takeTrailingTags(s string, tags *[]string) string {
@@ -271,12 +323,19 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			clearPending()
 			continue
 		}
-		if ok, btype, bparams := parseBlockBegin(line); ok {
+		if isClockLine(line) {
 			propertyDrawerAllowed = false
 			flushPara()
+			*children = append(*children, &Clock{})
+			pos = next
+			clearPending()
+			continue
+		}
+		if ok, btype, bparams := parseBlockBegin(line); ok {
+			propertyDrawerAllowed = false
 			contentStart := next
-			contentEnd := len(body)
-			afterEnd := len(body)
+			contentEnd := -1
+			afterEnd := -1
 			for p := next; p < len(body); {
 				l2, n2 := nextLine(body, p)
 				if isBlockEnd(l2, btype) {
@@ -286,10 +345,13 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				}
 				p = n2
 			}
-			*children = append(*children, buildBlock(body, source, btype, bparams, contentStart, contentEnd))
-			pos = afterEnd
-			clearPending()
-			continue
+			if afterEnd >= 0 {
+				flushPara()
+				*children = append(*children, buildBlock(body, source, btype, bparams, contentStart, contentEnd))
+				pos = afterEnd
+				clearPending()
+				continue
+			}
 		}
 		if ok, dname := parseDrawerStart(line); ok {
 			contentStart := next
@@ -495,11 +557,8 @@ type itemHeader struct {
 
 func parseItemHeader(line string) itemHeader {
 	h := itemHeader{counter: -1}
-	i := 0
-	for i < len(line) && line[i] == ' ' {
-		i++
-	}
-	h.indent = i
+	var i int
+	h.indent, i = leadingListIndentOffset(line)
 	if i >= len(line) {
 		return h
 	}
@@ -509,7 +568,7 @@ func parseItemHeader(line string) itemHeader {
 		if c == '*' && h.indent == 0 {
 			return h
 		}
-		if i+1 < len(line) && line[i+1] != ' ' {
+		if i+1 < len(line) && !isOrgHorizontalWhitespace(line[i+1]) {
 			return h
 		}
 		i++
@@ -521,21 +580,21 @@ func parseItemHeader(line string) itemHeader {
 			return h
 		}
 		i++
-		if i < len(line) && line[i] != ' ' {
+		if i < len(line) && !isOrgHorizontalWhitespace(line[i]) {
 			return h
 		}
 		h.ordered = true
 	} else {
 		return h
 	}
-	if i < len(line) && line[i] == ' ' {
+	if i < len(line) && isOrgHorizontalWhitespace(line[i]) {
 		i++
 	}
 	h.bullet = line[bulletStart:i]
 	h.ok = true
 
 	k := i
-	for k < len(line) && line[k] == ' ' {
+	for k < len(line) && isOrgHorizontalWhitespace(line[k]) {
 		k++
 	}
 	if k+2 < len(line) && line[k] == '[' && line[k+1] == '@' {
@@ -550,14 +609,14 @@ func parseItemHeader(line string) itemHeader {
 		if digits > 0 && m < len(line) && line[m] == ']' {
 			h.counter = n
 			i = m + 1
-			if i < len(line) && line[i] == ' ' {
+			if i < len(line) && isOrgHorizontalWhitespace(line[i]) {
 				i++
 			}
 		}
 	}
 
 	k = i
-	for k < len(line) && line[k] == ' ' {
+	for k < len(line) && isOrgHorizontalWhitespace(line[k]) {
 		k++
 	}
 	if k+2 < len(line) && line[k] == '[' && line[k+2] == ']' {
@@ -572,7 +631,7 @@ func parseItemHeader(line string) itemHeader {
 			h.checkbox = CheckboxTrans
 			i = k + 3
 		}
-		if i == k+3 && i < len(line) && line[i] == ' ' {
+		if i == k+3 && i < len(line) && isOrgHorizontalWhitespace(line[i]) {
 			i++
 		}
 	}
@@ -584,6 +643,32 @@ func parseItemHeader(line string) itemHeader {
 	}
 	h.contentOff = i
 	return h
+}
+
+func leadingListIndentOffset(line string) (int, int) {
+	indent := 0
+	i := 0
+	for i < len(line) {
+		switch line[i] {
+		case ' ':
+			indent++
+		case '\t':
+			indent += 8
+		default:
+			return indent, i
+		}
+		i++
+	}
+	return indent, i
+}
+
+func leadingListIndent(line string) int {
+	indent, _ := leadingListIndentOffset(line)
+	return indent
+}
+
+func isOrgHorizontalWhitespace(c byte) bool {
+	return c == ' ' || c == '\t'
 }
 
 func findTagSep(s string) (bool, int, int) {
@@ -629,13 +714,13 @@ func findListRegionEnd(body string, start int, baseIndent int) int {
 			}
 			after, _ := nextLine(body, p)
 			ah := parseItemHeader(after)
-			if !(leadingSpaces(after) > baseIndent || (ah.ok && ah.indent == baseIndent)) {
+			if !(leadingListIndent(after) > baseIndent || (ah.ok && ah.indent == baseIndent)) {
 				return lastEnd
 			}
 			pos = next
 			continue
 		}
-		indent := leadingSpaces(line)
+		indent := leadingListIndent(line)
 		if indent < baseIndent {
 			return lastEnd
 		}
@@ -736,6 +821,14 @@ func parseTable(children *[]Node, body string, source string, start int) int {
 		pos = next
 	}
 	*children = append(*children, table)
+	for p := regionEnd; p < len(body); {
+		line, next := nextLine(body, p)
+		if !isTblfmLine(line) {
+			break
+		}
+		regionEnd = next
+		p = next
+	}
 	return regionEnd
 }
 
@@ -756,11 +849,16 @@ func parseTableCells(row *TableRow, line string) {
 	cs := segStart
 	for k := segStart; k <= end; k++ {
 		if k == end || line[k] == '|' {
-			cell := &TableCell{Objects: parseObjects(trimOrgSpace(line[cs:k]))}
+			cell := &TableCell{Objects: parseTableCellObjects(trimOrgSpace(line[cs:k]))}
 			row.Cells = append(row.Cells, cell)
 			cs = k + 1
 		}
 	}
+}
+
+func isTblfmLine(line string) bool {
+	ok, key, _ := parseKeywordLine(line)
+	return ok && equalCI(key, "TBLFM")
 }
 
 func parseFootnoteDefStart(line string) (bool, string, int) {
@@ -782,6 +880,21 @@ func buildFootnoteDef(children *[]Node, body string, source string, label string
 	regionEnd := findFootnoteDefRegionEnd(body, beginPos)
 	fd := &FootnoteDefinition{Label: label}
 	if contentStart < regionEnd {
+		firstLine, afterFirst := nextLine(body, beginPos)
+		firstLineEnd := beginPos + len(firstLine)
+		if contentStart < firstLineEnd {
+			firstContent := body[contentStart:firstLineEnd]
+			if parseItemHeader(firstContent).ok {
+				if hasNonBlank(firstContent) {
+					fd.Children = append(fd.Children, &Paragraph{Objects: parseObjects(trimOrgSpace(firstContent))})
+				}
+				if afterFirst < regionEnd {
+					parseSectionBody(&fd.Children, body[afterFirst:regionEnd], source, false, false)
+				}
+				*children = append(*children, fd)
+				return regionEnd
+			}
+		}
 		parseSectionBody(&fd.Children, body[contentStart:regionEnd], source, false, false)
 	}
 	*children = append(*children, fd)
@@ -975,6 +1088,10 @@ func isCommentLine(line string) (bool, int) {
 func isPlanningLine(line string) bool {
 	s := trimOrgLeft(line)
 	return strings.HasPrefix(s, "DEADLINE:") || strings.HasPrefix(s, "SCHEDULED:") || strings.HasPrefix(s, "CLOSED:")
+}
+
+func isClockLine(line string) bool {
+	return strings.HasPrefix(trimOrgLeft(line), "CLOCK:")
 }
 
 func parsePlanningLine(line string) *Planning {

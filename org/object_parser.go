@@ -18,11 +18,14 @@ var linkTypes = []string{"http", "https", "ftp", "mailto", "file", "id", "news",
 type objectParseOptions struct {
 	allowTargets    bool
 	allowTimestamps bool
+	allowFootnotes  bool
+	omitTargets     bool
 }
 
 var defaultObjectParseOptions = objectParseOptions{
 	allowTargets:    true,
 	allowTimestamps: true,
+	allowFootnotes:  true,
 }
 
 func parseObjects(text string) []InlineObject {
@@ -33,6 +36,13 @@ func parseLinkDescriptionObjects(text string) []InlineObject {
 	opts := defaultObjectParseOptions
 	opts.allowTargets = false
 	opts.allowTimestamps = false
+	opts.allowFootnotes = false
+	return parseObjectsWithOptions(text, opts)
+}
+
+func parseTableCellObjects(text string) []InlineObject {
+	opts := defaultObjectParseOptions
+	opts.omitTargets = true
 	return parseObjectsWithOptions(text, opts)
 }
 
@@ -83,8 +93,10 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) {
 	switch text[i] {
 	case '[':
-		if consumed, obj := tryFootnoteRef(text, i, opts); consumed > 0 {
-			return consumed, obj
+		if opts.allowFootnotes {
+			if consumed, obj := tryFootnoteRef(text, i, opts); consumed > 0 {
+				return consumed, obj
+			}
 		}
 		if opts.allowTimestamps {
 			if consumed, obj := tryTimestamp(text, i); consumed > 0 {
@@ -92,6 +104,11 @@ func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) 
 			}
 		}
 	case '<':
+		if opts.omitTargets {
+			if consumed := tryRadioTargetSpan(text, i); consumed > 0 {
+				return consumed, &PlainText{}
+			}
+		}
 		if opts.allowTargets {
 			if consumed, obj := tryTarget(text, i); consumed > 0 {
 				return consumed, obj
@@ -156,14 +173,8 @@ func trySubsuperscript(text string, i int, opts objectParseOptions) (int, Inline
 	}
 	p := i + 1
 	if text[p] == '{' {
-		q := p + 1
-		for q < len(text) && text[q] != '}' && text[q] != '\n' {
-			if text[q] == '{' {
-				return 0, nil
-			}
-			q++
-		}
-		if q >= len(text) || text[q] != '}' {
+		q := findBalancedScriptBrace(text, p)
+		if q < 0 {
 			return 0, nil
 		}
 		return q + 1 - i, make(text[p+1 : q])
@@ -196,6 +207,31 @@ func trySubsuperscript(text string, i int, opts objectParseOptions) (int, Inline
 		return 0, nil
 	}
 	return q - i, make(text[i+1 : q])
+}
+
+func findBalancedScriptBrace(text string, open int) int {
+	if open >= len(text) || text[open] != '{' {
+		return -1
+	}
+	depth := 1
+	for p := open + 1; p < len(text); p++ {
+		if text[p] == '\n' {
+			return -1
+		}
+		if p+2 < len(text) && text[p] == '{' && text[p+1] == '{' && text[p+2] == '{' {
+			return -1
+		}
+		switch text[p] {
+		case '{':
+			depth++
+		case '}':
+			depth--
+			if depth == 0 {
+				return p
+			}
+		}
+	}
+	return -1
 }
 
 func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObject) {
@@ -238,14 +274,23 @@ func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObj
 }
 
 func tryTarget(text string, i int) (int, InlineObject) {
-	if i+1 >= len(text) || text[i] != '<' || text[i+1] != '<' {
+	consumed := trySimpleTargetSpan(text, i)
+	if consumed == 0 {
 		return 0, nil
+	}
+	content := text[i+2 : i+consumed-2]
+	return consumed, &Target{Value: content}
+}
+
+func trySimpleTargetSpan(text string, i int) int {
+	if i+1 >= len(text) || text[i] != '<' || text[i+1] != '<' {
+		return 0
 	}
 	if i+2 < len(text) && text[i+2] == '<' {
-		return 0, nil
+		return 0
 	}
 	if i > 0 && text[i-1] == '<' {
-		return 0, nil
+		return 0
 	}
 	p := i + 2
 	start := p
@@ -253,13 +298,35 @@ func tryTarget(text string, i int) (int, InlineObject) {
 		p++
 	}
 	if p+1 >= len(text) || text[p] != '>' || text[p+1] != '>' {
-		return 0, nil
+		return 0
 	}
 	content := text[start:p]
 	if content == "" || isOrgWhitespace(content[0]) || isOrgWhitespace(content[len(content)-1]) {
-		return 0, nil
+		return 0
 	}
-	return p + 2 - i, &Target{Value: content}
+	return p + 2 - i
+}
+
+func tryRadioTargetSpan(text string, i int) int {
+	if i+2 >= len(text) || text[i] != '<' || text[i+1] != '<' || text[i+2] != '<' {
+		return 0
+	}
+	if i > 0 && text[i-1] == '<' {
+		return 0
+	}
+	p := i + 3
+	start := p
+	for p < len(text) && text[p] != '>' && text[p] != '<' && text[p] != '\n' {
+		p++
+	}
+	if p+2 >= len(text) || text[p] != '>' || text[p+1] != '>' || text[p+2] != '>' {
+		return 0
+	}
+	content := text[start:p]
+	if content == "" || isOrgWhitespace(content[0]) || isOrgWhitespace(content[len(content)-1]) {
+		return 0
+	}
+	return p + 3 - i
 }
 
 func tryExportSnippet(text string, i int) (int, InlineObject) {
@@ -616,7 +683,7 @@ func dollarPostOK(c byte) bool {
 		return true
 	}
 	switch c {
-	case '.', ',', ';', ':', '!', '?', '\'', '"', ')', ']', '}':
+	case '.', ',', ';', ':', '!', '?', '\'', '"', ')', ']', '}', '^':
 		return true
 	default:
 		return false
@@ -759,10 +826,7 @@ func tryPlainLink(text string, i int) (int, InlineObject) {
 	if ok, _ := matchLinkScheme(text[i:j]); !ok {
 		return 0, nil
 	}
-	k := j + 1
-	for k < len(text) && !isOrgWhitespace(text[k]) && !isBracket(text[k]) {
-		k++
-	}
+	k := scanPlainLinkEnd(text, j+1)
 	for k > j+1 && isTrailingPunct(text[k-1]) {
 		k--
 	}
@@ -770,6 +834,29 @@ func tryPlainLink(text string, i int) (int, InlineObject) {
 		return 0, nil
 	}
 	return k - i, makeLink(LinkPlain, text[i:k], text[i:k])
+}
+
+func scanPlainLinkEnd(text string, start int) int {
+	k := start
+	var parens []int
+	for k < len(text) && !isOrgWhitespace(text[k]) {
+		switch text[k] {
+		case '[', ']', '<', '>':
+			return k
+		case '(':
+			parens = append(parens, k)
+		case ')':
+			if len(parens) == 0 {
+				return k
+			}
+			parens = parens[:len(parens)-1]
+		}
+		k++
+	}
+	if len(parens) > 0 {
+		return parens[0]
+	}
+	return k
 }
 
 func makeLink(subtype LinkSubtype, whole string, raw string) *Link {
@@ -1019,15 +1106,6 @@ func isASCIILetter(c byte) bool {
 
 func isDigit(c byte) bool {
 	return c >= '0' && c <= '9'
-}
-
-func isBracket(c byte) bool {
-	switch c {
-	case '(', ')', '[', ']', '<', '>':
-		return true
-	default:
-		return false
-	}
 }
 
 func isTrailingPunct(c byte) bool {

@@ -1,0 +1,3 @@
+Paragraph with link[[https://example.org][desc]]and timestamp <2026-07-11 Sat>  \\
+Next line after explicit break	
+* Heading immediately after paragraph

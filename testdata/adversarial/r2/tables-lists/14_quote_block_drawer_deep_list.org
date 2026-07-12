@@ -1,0 +1,13 @@
+* Blocked nesting
+#+begin_quote
+:NOTE:
+- inside drawer in quote
+  1. ordered child
+     - term :: desc
+:END:
+
+| q | table |
+|---+-------|
+| 1 | *b*   |
+#+end_quote
+

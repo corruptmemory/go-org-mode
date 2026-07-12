@@ -1,0 +1,7 @@
+| Name | Align | When | Ref |
+|------+------+------+-----|
+| <l>  | <r>   | <c>  | <>  |
+| *B*  | /i/   | <2026-07-11 Sat> | [[https://example.com][Ex]] |
+| _u_  | +s+   | [2026-07-12 Sun] | <<<cell-target>>> |
+#+TBLFM: $2=$1
+

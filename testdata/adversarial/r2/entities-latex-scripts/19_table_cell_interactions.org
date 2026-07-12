@@ -1,0 +1,3 @@
+| entity | math | nested |
+| \alpha{}x | $x$^2 | a_{b{c}} |
+| \frac12{} | \sqrt{a}_b | y^{\cmd{z}} |

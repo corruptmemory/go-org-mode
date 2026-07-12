@@ -1,0 +1,5 @@
+\begin{equation}
+E = mc^2
+\end{equation}
+| after | latex |
+| row | 1 |

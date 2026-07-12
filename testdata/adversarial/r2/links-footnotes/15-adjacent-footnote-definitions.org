@@ -1,0 +1,2 @@
+[fn:a] Alpha text with [[https://a.test]]
+[fn:b] Beta text refers back [fn:a] and has <file:/tmp/b.org::/rx/>.

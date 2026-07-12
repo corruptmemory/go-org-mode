@@ -1,0 +1,1 @@
+Markup contains *\alpha{}x*^2 and /\beta/_{i} plus +\gamma+^* after closers.

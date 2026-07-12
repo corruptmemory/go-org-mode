@@ -1,0 +1,6 @@
+* Heading with separated drawer
+
+:PROPERTIES:
+:CUSTOM_ID: not-a-property-drawer
+:END:
+Paragraph after drawer.

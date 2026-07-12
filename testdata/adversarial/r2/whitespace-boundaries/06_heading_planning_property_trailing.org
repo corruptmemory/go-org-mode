@@ -1,0 +1,7 @@
+* TODO Scheduled node	
+SCHEDULED: <2026-07-11 Sat>   CLOSED: [2026-07-12 Sun]	
+:PROPERTIES:   
+:CUSTOM_ID: white-boundary	 
+:Owner: Alice	Bob  
+:END:   
+Paragraph after property drawer.

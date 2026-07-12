@@ -1,0 +1,5 @@
+:NOTE:
+Inside drawer [[https://example.org]] and [fn:drawer].
+:END:
+
+[fn:drawer] Drawer note.

@@ -1,0 +1,4 @@
+* Repeating deadlines
+DEADLINE: <2026-07-15 Wed 12:30 ++2d -1d> SCHEDULED: <2026-07-14 Tue .+1m --2d>
+CLOSED: [2026-07-16 Thu 08:00]
+After separate planning lines.

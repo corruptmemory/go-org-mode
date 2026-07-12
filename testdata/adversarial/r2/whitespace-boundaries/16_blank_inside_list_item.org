@@ -1,0 +1,5 @@
+- item before internal blank
+  first paragraph line
+
+  second paragraph still indented after one blank
+- next item after resumed item

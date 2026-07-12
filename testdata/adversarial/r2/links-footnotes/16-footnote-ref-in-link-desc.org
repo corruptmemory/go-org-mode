@@ -1,0 +1,3 @@
+[[https://example.org][desc with [fn:d] ref and \gamma entity]]
+
+[fn:d] The note body.

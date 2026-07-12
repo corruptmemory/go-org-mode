@@ -1,0 +1,8 @@
+#+BEGIN_EXAMPLE
+Inside example <2026-07-11 Sat> should be literal.
+#+END_EXAMPLE
+<2026-07-12 Sun> follows the block.
+#+BEGIN_SRC org
+Inside src [2026-07-13 Mon] should be literal.
+#+END_SRC
+[2026-07-14 Tue] follows src.

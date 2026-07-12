@@ -1,0 +1,1 @@
+Star payloads: x_* y^* z_{*} w^{*} and after punctuation q.^* r,_* end.

@@ -1,0 +1,5 @@
+* Anchor Heading
+:PROPERTIES:
+:CUSTOM_ID: cid-1
+:END:
+Link to [[*Anchor Heading]] and [[#cid-1]], with <<local-target>> beside text.

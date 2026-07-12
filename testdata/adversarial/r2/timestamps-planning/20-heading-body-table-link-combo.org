@@ -1,0 +1,6 @@
+* WAIT Combo [2026-07-11 Sat] :time:
+DEADLINE: <2026-07-12 Sun ++1w -2d>
+- Item with [[https://example.com][[2026-07-13 Mon]]] and visible <2026-07-14 Tue>.
+| Slot | When |
+| A | <2026-07-15 Wed 09:00-10:00> |
+Body tail [2026-07-16 Thu .+1m --2d].

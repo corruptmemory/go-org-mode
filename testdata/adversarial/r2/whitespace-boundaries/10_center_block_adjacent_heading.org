@@ -1,0 +1,7 @@
+#+BEGIN_CENTER	
+Centered line one.
+
+Centered paragraph two with /italic/.
+#+END_CENTER	 
+* Heading right after center
+Text.
