@@ -243,8 +243,8 @@ func writeNode(b *strings.Builder, node Node) {
 		writeLiteralMarkup(b, "verbatim", v.Text)
 	case *Code:
 		writeLiteralMarkup(b, "code", v.Text)
-	case *Comment, *Planning:
-		// Canonical dumps omit comments and planning.
+	case *Comment, *Planning, *Clock:
+		// Canonical dumps omit comments, planning, and clocks.
 	}
 }
 
@@ -395,7 +395,7 @@ func writeLiteralMarkup(b *strings.Builder, name string, text string) {
 
 func isCanonicalOmitted(node Node) bool {
 	switch node.(type) {
-	case *Comment, *Planning:
+	case *Comment, *Planning, *Clock:
 		return true
 	default:
 		return false

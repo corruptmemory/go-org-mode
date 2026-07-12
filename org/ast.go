@@ -304,6 +304,11 @@ type Planning struct {
 func (*Planning) orgNode()     {}
 func (*Planning) elementNode() {}
 
+type Clock struct{}
+
+func (*Clock) orgNode()     {}
+func (*Clock) elementNode() {}
+
 type Macro struct {
 	Key   string
 	Args  []string
