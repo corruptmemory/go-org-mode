@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "cell") (bold (plain-text "bold"))) (table-cell (italic (plain-text "italic,"))) (table-cell (verbatim "\"v\"")) (table-cell (code "c,"))))))

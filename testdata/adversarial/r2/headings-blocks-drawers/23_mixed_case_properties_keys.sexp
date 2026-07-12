@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Mixed properties")) (section (property-drawer (node-property :key "ID" :value "lower-drawer") (node-property :key "Custom_ID" :value "mixed-case-key") (node-property :key "EXPORT_FILE_NAME" :value "page")) (paragraph (plain-text "Body after mixed-case property drawer.")))))

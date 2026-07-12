@@ -1,0 +1,1 @@
+(document (section (quote-block (paragraph (plain-text "Text before nested-looking marker. #+END") (subscript (plain-text "CENTER")) (plain-text "Still in quote after wrong end marker."))) (paragraph (plain-text "After quote."))))

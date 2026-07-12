@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Clock outside drawer")) (section (paragraph (plain-text "Text after clock") (timestamp :type inactive :raw-value "[2026-07-13 Mon 00:20]") (plain-text ".")))) (heading :level 1 :title ((plain-text "Next heading") (timestamp :type active :raw-value "<2026-07-13 Mon>")) (section (paragraph (plain-text "Body.")))))

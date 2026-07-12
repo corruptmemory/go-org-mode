@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "A")) (table-cell (plain-text "B"))) (table-row (table-cell (timestamp :type active :raw-value "<2026-07-13 Mon>")) (table-cell (plain-text "cell")))) (paragraph (plain-text "After keyword") (timestamp :type active :raw-value "<2026-07-15 Wed>") (plain-text "."))))

@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "A") (subscript (plain-text "B.C,D")) (plain-text "and x") (superscript (plain-text "-2,y")) (subscript (plain-text "+z")) (plain-text "and E=mc") (superscript (plain-text "2")) (plain-text ", plus word") (superscript (plain-text "two words")) (plain-text "end."))))

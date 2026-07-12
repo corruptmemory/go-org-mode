@@ -1,0 +1,2 @@
+(document (heading :level 1 :title ((plain-text "Indented blocks in list")) (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "Item with src block")) (src-block :language "sh" :value "  echo \"under item\"
+") (paragraph (plain-text "Text after src."))) (item :bullet "- " (paragraph (plain-text "Item with quote")) (quote-block (paragraph (plain-text "quoted under item")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "quoted list"))))) (paragraph (plain-text "Done.")))))))

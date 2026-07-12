@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Paragraph") (entity :name "beta") (plain-text "x and") (latex-fragment :value "\\(n\\)") (subscript (plain-text "i")) (plain-text "after keyword."))))

@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Time") (timestamp :type active :raw-value "<2026-07-11 Sat>") (superscript (plain-text "2")) (plain-text "and inactive") (timestamp :type inactive :raw-value "[2026-07-12 Sun]") (subscript (plain-text "note")) (plain-text "with") (entity :name "alpha") (plain-text "x."))))

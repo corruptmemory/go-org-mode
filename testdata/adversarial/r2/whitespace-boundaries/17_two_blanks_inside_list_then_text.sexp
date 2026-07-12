@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item with text")))) (paragraph (plain-text "indented text after two blanks")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "following bullet")))) (paragraph (plain-text "Outside paragraph no blank after list."))))

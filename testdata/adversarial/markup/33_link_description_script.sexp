@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Link desc script:") (link :subtype regular :type https :path "//example.com" :desc ((plain-text "desc/") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+ and x") (superscript (plain-text "*")) (plain-text "bold*"))) (plain-text "outside."))))

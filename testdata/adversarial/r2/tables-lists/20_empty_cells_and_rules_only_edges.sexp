@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell) (table-cell)) (table-row :type rule) (table-row (table-cell)) (table-row :type rule) (table-row (table-cell (plain-text "a")) (table-cell) (table-cell (plain-text "c"))) (table-row :type rule))))

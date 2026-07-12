@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Markup contains") (bold (entity :name "alpha") (plain-text "x*") (superscript (plain-text "2")) (plain-text "and /") (entity :name "beta") (plain-text "/") (subscript (plain-text "i")) (plain-text "plus +") (entity :name "gamma") (plain-text "+^")) (plain-text "after closers."))))

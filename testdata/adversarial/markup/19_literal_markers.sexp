@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Literal markers:") (verbatim "*bold?* /italic?/") (plain-text "and") (code "_under_ +strike+ =verb?=") (plain-text "outside") (bold (plain-text "real")) (plain-text "."))))

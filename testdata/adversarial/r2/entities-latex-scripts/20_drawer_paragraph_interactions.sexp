@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Drawer host")) (section (drawer :drawer-name "LOGBOOK" (paragraph (entity :name "alpha") (plain-text "x and y") (superscript (latex-fragment :value "\\sqrt{z}")) (plain-text "plus $m$") (subscript (plain-text "n")) (plain-text "."))) (paragraph (plain-text "After drawer") (entity :name "beta") (plain-text "tail.")))))

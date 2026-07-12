@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Heading with") (bold (plain-text "\"quoted\"")) (plain-text "and") (italic (plain-text "italic,")) (plain-text "markers")) (section (paragraph (plain-text "Plain body.")))))

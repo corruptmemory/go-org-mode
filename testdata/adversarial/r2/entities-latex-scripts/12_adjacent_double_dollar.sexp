@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Displays touch:") (latex-fragment :value "$$x$$") (latex-fragment :value "$$y$$") (plain-text "and punct") (latex-fragment :value "$$a+b$$") (plain-text ",") (latex-fragment :value "$$c+d$$") (plain-text "end."))))

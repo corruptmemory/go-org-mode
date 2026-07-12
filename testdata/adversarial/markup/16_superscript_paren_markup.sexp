@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Superscript paren: power") (superscript (plain-text "(") (italic (plain-text "italic")) (bold (plain-text "bold")) (plain-text ")")) (plain-text "and base") (subscript (plain-text "(") (strike-through (plain-text "strike")) (underline (plain-text "u")) (plain-text ")")) (plain-text "."))))

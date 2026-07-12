@@ -55,6 +55,7 @@ func (*Paragraph) elementNode() {}
 
 type PlainText struct {
 	Text string
+	Raw  string
 }
 
 func (*PlainText) orgNode()      {}
@@ -235,6 +236,13 @@ type Target struct {
 
 func (*Target) orgNode()      {}
 func (*Target) inlineObject() {}
+
+type RadioTarget struct {
+	Value string
+}
+
+func (*RadioTarget) orgNode()      {}
+func (*RadioTarget) inlineObject() {}
 
 type ExportSnippet struct {
 	Backend string

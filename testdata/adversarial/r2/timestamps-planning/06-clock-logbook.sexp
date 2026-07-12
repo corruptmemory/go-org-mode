@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Timed work")) (section (drawer :drawer-name "LOGBOOK") (paragraph (plain-text "Logged body") (timestamp :type active :raw-value "<2026-07-11 Sat 11:30>") (plain-text ".")))))

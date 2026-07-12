@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "First paragraph.")) (paragraph (plain-text "Second paragraph after space-only and tab-only blank lines.")) (paragraph (plain-text "Third paragraph after real blank."))))

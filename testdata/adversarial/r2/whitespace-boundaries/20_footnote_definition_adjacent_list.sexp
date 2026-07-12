@@ -1,0 +1,1 @@
+(document (section (footnote-definition :label "list" (paragraph (plain-text "- bullet-looking content at definition start")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "nested item inside footnote?")))) (paragraph (plain-text "Next paragraph immediately after footnote definition.")))))

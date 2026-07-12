@@ -62,6 +62,7 @@ func ParseDocument(source string) *Document {
 		pos = next
 	}
 	flushSection()
+	activateRadioTargets(doc)
 	return doc
 }
 

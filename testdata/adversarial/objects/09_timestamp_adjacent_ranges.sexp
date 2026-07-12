@@ -1,0 +1,1 @@
+(document (section (paragraph (timestamp :type active-range :raw-value "<2026-07-11 Sat 09:00-10:30>") (timestamp :type inactive-range :raw-value "[2026-07-12 Sun]--[2026-07-13 Mon]") (plain-text "and") (timestamp :type active-range :raw-value "<2026-07-14 Tue>--<2026-07-15 Wed 18:00>") (plain-text "."))))

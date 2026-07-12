@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Stops:") (entity :name "alpha") (plain-text "1") (latex-fragment :value "\\alphab") (entity :name "alpha") (plain-text "b") (entity :name "alpha") (plain-text "{b}") (entity :name "alpha") (subscript (plain-text "2")) (entity :name "alpha") (subscript (plain-text "2")) (plain-text "end."))))

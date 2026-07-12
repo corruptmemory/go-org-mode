@@ -1,0 +1,1 @@
+(document (section (footnote-definition :label "a" (paragraph (plain-text "Alpha text with") (link :subtype regular :type https :path "//a.test"))) (footnote-definition :label "b" (paragraph (plain-text "Beta text refers back") (footnote-reference :label "a") (plain-text "and has") (link :subtype angle :type file :path "/tmp/b.org" :search-option "/rx/") (plain-text ".")))))

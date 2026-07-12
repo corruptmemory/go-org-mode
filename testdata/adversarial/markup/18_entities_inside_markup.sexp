@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Entities:") (bold (plain-text "alpha") (entity :name "alpha") (plain-text "beta")) (plain-text "and") (italic (plain-text "arrow") (entity :name "rightarrow") (plain-text "inside")) (plain-text "plus") (underline (plain-text "copyright") (entity :name "copy")) (plain-text "."))))

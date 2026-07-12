@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Inline") (footnote-reference (link :subtype plain :path "memo" :desc ((plain-text "memo"))) (plain-text "footnote")) (plain-text "and") (link :subtype plain :path "memo" :desc ((plain-text "memo"))) (plain-text "outside."))))

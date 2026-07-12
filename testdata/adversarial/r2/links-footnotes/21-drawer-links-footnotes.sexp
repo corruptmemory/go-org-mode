@@ -1,0 +1,1 @@
+(document (section (drawer :drawer-name "NOTE" (paragraph (plain-text "Inside drawer") (link :subtype regular :type https :path "//example.org") (plain-text "and") (footnote-reference :label "drawer") (plain-text "."))) (footnote-definition :label "drawer" (paragraph (plain-text "Drawer note.")))))

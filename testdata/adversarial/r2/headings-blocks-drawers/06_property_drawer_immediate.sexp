@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Node with properties")) (section (property-drawer (node-property :key "ID" :value "abc-123") (node-property :key "CUSTOM_ID" :value "custom-1") (node-property :key "Effort" :value "0:30") (node-property :key "weird-key+" :value "plus value")) (paragraph (plain-text "Paragraph after the property drawer.")))))

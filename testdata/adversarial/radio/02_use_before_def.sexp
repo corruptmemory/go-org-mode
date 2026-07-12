@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype plain :path "term" :desc ((plain-text "term"))) (plain-text "appears before the later definition") (plain-text "."))))

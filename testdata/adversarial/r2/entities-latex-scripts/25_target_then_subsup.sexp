@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Target") (target :value "anchor") (superscript (plain-text "2")) (plain-text "and before a_") (target :value "bad") (plain-text "plus") (entity :name "alpha") (plain-text "tail."))))

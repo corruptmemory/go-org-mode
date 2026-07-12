@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "and") (plain-text ".") (link :subtype plain :path "foo bar" :desc ((plain-text "foo bar"))) (link :subtype plain :path "foo" :desc ((plain-text "foo"))) (plain-text "."))))

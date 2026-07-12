@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Latex payloads: x") (subscript (latex-fragment :value "\\sqrt{a}")) (plain-text "y") (superscript (latex-fragment :value "\\frac{1}{2}")) (plain-text "z") (subscript (latex-fragment :value "\\cmd[opt]{arg}")) (plain-text "tail."))))

@@ -1,0 +1,1 @@
+(document (section (center-block (paragraph (plain-text "Centered line one.")) (paragraph (plain-text "Centered paragraph two with") (italic (plain-text "italic")) (plain-text ".")))) (heading :level 1 :title ((plain-text "Heading right after center")) (section (paragraph (plain-text "Text.")))))

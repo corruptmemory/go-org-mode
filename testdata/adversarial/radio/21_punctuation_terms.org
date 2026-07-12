@@ -1,0 +1,2 @@
+<<<go-mode>>> <<<C++>>> <<<a.b>>>.
+go-mode C++ a.b go mode aXb.

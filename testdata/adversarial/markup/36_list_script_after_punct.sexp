@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "a/") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+ item"))) (item :bullet "- " (paragraph (plain-text "x") (superscript (plain-text "*")) (plain-text "bold* item"))))))

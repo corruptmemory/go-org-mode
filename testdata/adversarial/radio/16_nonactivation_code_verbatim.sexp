@@ -1,0 +1,1 @@
+(document (section (paragraph (verbatim "code") (code "code") (plain-text "and plain") (link :subtype plain :path "code" :desc ((plain-text "code"))) (plain-text "."))))

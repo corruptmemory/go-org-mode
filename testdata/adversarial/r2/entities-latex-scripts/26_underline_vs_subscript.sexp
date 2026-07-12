@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Underline and scripts: word") (subscript (plain-text "under")) (subscript (plain-text "score")) (underline (plain-text "real underline")) (plain-text "and x") (subscript (plain-text "under")) (superscript (plain-text "over")) (plain-text "."))))

@@ -1,0 +1,4 @@
+<<<go-mode>>> <<<C++>>> <<<a.b>>>.
+xgo-mode go-mode2 go-mode-mode pre/go-mode go-mode/next
+C++17 xC++ C++/ok
+xa.b a.bc a.b-c.

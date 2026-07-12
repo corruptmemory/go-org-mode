@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Border open quote:") (bold (plain-text "\"quoted\"")) (italic (plain-text "'italic'")) (underline (plain-text "\"under\"")) (strike-through (plain-text "\"strike\"")) (verbatim "\"verb\"") (code "\"code\"") (plain-text "."))))

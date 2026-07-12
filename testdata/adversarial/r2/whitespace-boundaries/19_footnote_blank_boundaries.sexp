@@ -1,0 +1,1 @@
+(document (section (footnote-definition :label "edge" (paragraph (plain-text "First footnote paragraph.")) (paragraph (plain-text "Indented second paragraph after blank.")) (paragraph (plain-text "Regular paragraph after footnote. Reference") (footnote-reference :label "edge") (plain-text "here.")))))

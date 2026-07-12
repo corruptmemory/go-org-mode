@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Word-pre boundaries: alpha*no-bold* beta/no/ gamma") (subscript (plain-text "under")) (plain-text "_ delta+gone+ theta=verb= omega~code~."))))

@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Heading scripts a/") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+ and x") (superscript (plain-text "*")) (plain-text "bold*")) (section (paragraph (plain-text "Body text.")))))

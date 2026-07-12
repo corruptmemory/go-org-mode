@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Same marker stress:") (bold (plain-text "outer *inner")) (plain-text "outer* and") (italic (plain-text "outer /inner")) (plain-text "outer/."))))

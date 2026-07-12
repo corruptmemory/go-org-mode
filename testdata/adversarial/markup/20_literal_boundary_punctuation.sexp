@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Literal borders:") (verbatim ",leading") (plain-text "and") (code "trailing,") (plain-text "plus") (verbatim "\"quoted\"") (plain-text "and") (code "'quoted'") (plain-text "."))))

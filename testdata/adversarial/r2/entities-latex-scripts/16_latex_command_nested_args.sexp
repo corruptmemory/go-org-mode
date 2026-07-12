@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Command args:") (latex-fragment :value "\\cmd") (plain-text "{a{b}c} and") (latex-fragment :value "\\cmd[opt]") (plain-text "{a{b}} plus") (latex-fragment :value "\\frac{1}{2}") (plain-text "x."))))

@@ -1,0 +1,3 @@
+(document (section (keyword :key "LANGUAGE" :value "en") (table (table-row (table-cell (plain-text "before")) (table-cell (plain-text "export"))) (table-row :type rule) (table-row (table-cell (plain-text "a")) (table-cell (plain-text "b")))) (export-block :type "ASCII" :value "plain export payload
+| not | table |
+") (keyword :key "KEYWORD" :value "after export") (table (table-row (table-cell (plain-text "after")) (table-cell (plain-text "export"))) (table-row :type rule) (table-row (table-cell (plain-text "c")) (table-cell (plain-text "d"))))))

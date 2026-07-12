@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Across one newline:") (bold (plain-text "bold starts and closes")) (plain-text "then") (italic (plain-text "italic starts and closes")) (plain-text "."))))

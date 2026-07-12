@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "#+begin") (subscript (plain-text "comment")))) (heading :level 1 :title ((plain-text "Hidden heading?")) (section (property-drawer (node-property :key "ID" :value "hidden")) (paragraph (plain-text "#+end") (subscript (plain-text "comment")) (plain-text "Visible paragraph.")))))

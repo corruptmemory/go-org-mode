@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Math link") (link :subtype regular :type https :path "//math.example" :desc ((latex-fragment :value "\\(x^2\\)") (plain-text "and") (macro :key "kbd" :args ("C-c C-x")))) (plain-text "followed by") (latex-fragment :value "\\[E=mc^2\\]") (plain-text "."))))

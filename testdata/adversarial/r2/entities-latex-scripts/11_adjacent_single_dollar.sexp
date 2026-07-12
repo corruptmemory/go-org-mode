@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Adjacent math: $x$$y$ and separated") (latex-fragment :value "$a$") (plain-text ",") (latex-fragment :value "$b$") (plain-text "with word$c$d."))))

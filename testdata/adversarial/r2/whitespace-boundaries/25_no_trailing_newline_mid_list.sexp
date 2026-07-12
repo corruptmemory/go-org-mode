@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "EOF item starts a list continuation has") (bold (plain-text "bold")) (plain-text "and") (link :subtype regular :type https :path "//eof.example" :desc ((plain-text "link"))))))))

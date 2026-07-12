@@ -1,0 +1,1 @@
+(document (section (paragraph (footnote-reference (plain-text "see") (link :subtype regular :type https :path "//example.org" :desc ((plain-text "site"))) (plain-text "and") (link :subtype angle :type id :path "inline-id") (plain-text "inside anonymous footnote")))))

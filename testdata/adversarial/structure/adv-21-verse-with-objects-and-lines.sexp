@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Verse object parsing")) (section (verse-block (plain-text "first line with") (bold (plain-text "bold")) (plain-text "second line with") (timestamp :type active :raw-value "<2026-07-11 Sat>") (plain-text "third line with \\") (entity :name "alpha") (plain-text "entity")) (paragraph (plain-text "Paragraph after verse.")))))

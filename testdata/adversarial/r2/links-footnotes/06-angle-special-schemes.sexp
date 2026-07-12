@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Evaluate") (link :subtype angle :type elisp :path "(message \"hi\")") (plain-text "then run") (link :subtype angle :type shell :path "printf%20hello") (plain-text "and cite") (link :subtype angle :type doi :path "10.1000/xyz123") (plain-text "."))))

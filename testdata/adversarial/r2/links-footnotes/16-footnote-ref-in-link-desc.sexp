@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype regular :type https :path "//example.org" :desc ((plain-text "desc with [fn:d] ref and") (entity :name "gamma") (plain-text "entity")))) (footnote-definition :label "d" (paragraph (plain-text "The note body.")))))

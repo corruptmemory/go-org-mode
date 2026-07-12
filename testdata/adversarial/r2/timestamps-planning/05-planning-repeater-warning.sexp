@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Repeating deadlines")) (section (paragraph (plain-text "CLOSED:") (timestamp :type inactive :raw-value "[2026-07-16 Thu 08:00]") (plain-text "After separate planning lines.")))))

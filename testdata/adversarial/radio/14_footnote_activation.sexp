@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Text") (link :subtype plain :path "note" :desc ((plain-text "note"))) (plain-text ".") (footnote-reference :label "1")) (footnote-definition :label "1" (paragraph (plain-text "footnote") (link :subtype plain :path "note" :desc ((plain-text "note"))) (plain-text "and prenote.")))))

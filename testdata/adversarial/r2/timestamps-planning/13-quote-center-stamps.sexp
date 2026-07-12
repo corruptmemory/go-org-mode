@@ -1,0 +1,1 @@
+(document (section (quote-block (paragraph (plain-text "Quoted") (timestamp :type active :raw-value "<2026-07-11 Sat +1w -1d>") (plain-text "and") (timestamp :type inactive :raw-value "[2026-07-12 Sun]") (plain-text "."))) (center-block (paragraph (plain-text "Centered") (timestamp :type active-range :raw-value "<2026-07-13 Mon 08:00-09:00>") (plain-text "text.")))))

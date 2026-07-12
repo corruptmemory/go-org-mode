@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Paragraph with link") (link :subtype regular :type https :path "//example.org" :desc ((plain-text "desc"))) (plain-text "and timestamp") (timestamp :type active :raw-value "<2026-07-11 Sat>") (line-break) (plain-text "Next line after explicit break"))) (heading :level 1 :title ((plain-text "Heading immediately after paragraph"))))

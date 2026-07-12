@@ -1,0 +1,1 @@
+(document (section (keyword :key "CAPTION" :value "Table caption") (table (table-row (table-cell (plain-text "A")) (table-cell (plain-text "B"))) (table-row (table-cell (plain-text "1")) (table-cell (plain-text "2"))))))

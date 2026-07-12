@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Link desc:") (link :subtype regular :type https :path "//example.com" :desc ((bold (plain-text "bold")) (italic (plain-text "italic")) (verbatim "code"))) (plain-text "then") (link :subtype regular :type custom-id :path "id" :desc ((underline (plain-text "\"under\"")) (plain-text "?"))) (plain-text "."))))

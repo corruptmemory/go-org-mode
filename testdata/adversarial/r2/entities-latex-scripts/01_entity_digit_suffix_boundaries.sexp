@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Fractions and suffixes:") (entity :name "frac12") (latex-fragment :value "\\frac") (plain-text "12x") (entity :name "frac12") (plain-text "x") (entity :name "frac14") (subscript (plain-text "2")) (entity :name "frac34") (plain-text "9") (entity :name "sup") (plain-text "3x") (entity :name "sup3") (plain-text "x."))))

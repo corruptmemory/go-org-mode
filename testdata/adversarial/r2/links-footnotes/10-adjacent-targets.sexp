@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Before") (target :value "one") (target :value "two") (plain-text "after and") (link :subtype regular :path "one") (link :subtype regular :path "two") (plain-text "."))))

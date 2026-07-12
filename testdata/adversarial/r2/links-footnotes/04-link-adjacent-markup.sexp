@@ -1,0 +1,1 @@
+(document (section (paragraph (bold (plain-text "bold-before")) (link :subtype regular :type https :path "//example.org/no-space" :desc ((plain-text "Desc"))) (plain-text "/italic-after/ and") (underline (plain-text "u")) (link :subtype regular :type custom-id :path "custom-one" :desc ((plain-text "cid"))) (plain-text "+strike+"))))

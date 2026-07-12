@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Wrapped script: (") (italic (plain-text "i")) (plain-text ")") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+ and (") (bold (plain-text "b")) (plain-text ")") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+ after wrappers."))))

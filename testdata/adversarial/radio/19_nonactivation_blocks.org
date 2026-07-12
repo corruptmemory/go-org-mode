@@ -1,0 +1,10 @@
+<<<block>>>
+#+begin_src text
+block inside src
+#+end_src
+
+#+begin_example
+block inside example
+#+end_example
+
+block outside.

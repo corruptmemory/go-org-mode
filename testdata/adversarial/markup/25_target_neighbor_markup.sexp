@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Target plus markup:") (target :value "anchor") (bold (plain-text "bold")) (plain-text "before") (target :value "next") (plain-text "and") (italic (plain-text "italic")) (plain-text "after."))))

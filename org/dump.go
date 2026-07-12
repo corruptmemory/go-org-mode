@@ -174,6 +174,8 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteString("(target :value ")
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
+	case *RadioTarget:
+		// Canonical dumps omit radio target definitions.
 	case *ExportSnippet:
 		b.WriteString("(export-snippet :back-end ")
 		writeQuoted(b, v.Backend)
@@ -403,6 +405,9 @@ func isCanonicalOmitted(node Node) bool {
 }
 
 func isCanonicalEmpty(obj InlineObject) bool {
+	if _, ok := obj.(*RadioTarget); ok {
+		return true
+	}
 	pt, ok := obj.(*PlainText)
 	return ok && canonWhitespace(pt.Text) == ""
 }

@@ -1,0 +1,1 @@
+(document (section (paragraph) (plain-list :type unordered (item :bullet "- " (paragraph (link :subtype plain :path "item" :desc ((plain-text "item"))) (plain-text "in a bullet"))) (item :bullet "- " (paragraph (plain-text "prefixitem and") (link :subtype plain :path "item" :desc ((plain-text "item"))) (plain-text "."))))))

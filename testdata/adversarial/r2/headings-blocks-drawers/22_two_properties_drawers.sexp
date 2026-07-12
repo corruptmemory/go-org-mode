@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Two drawers")) (section (property-drawer (node-property :key "A" :value "1")) (drawer :drawer-name "PROPERTIES" (paragraph (plain-text ":B: 2"))) (paragraph (plain-text "Text after second properties drawer.")))))

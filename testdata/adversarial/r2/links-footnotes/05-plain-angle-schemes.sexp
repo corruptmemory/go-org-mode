@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Visit") (link :subtype plain :type https :path "//example.org/a(b)") (plain-text ". Then") (link :subtype angle :type mailto :path "user+tag@example.org") (plain-text "and") (link :subtype angle :type id :path "ABC-123") (plain-text "."))))

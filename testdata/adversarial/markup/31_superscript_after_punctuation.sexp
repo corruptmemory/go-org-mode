@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Superscript punctuation: a/") (superscript (plain-text "b")) (plain-text "^ and c)") (superscript (plain-text "d")) (plain-text "^ plus e,") (superscript (plain-text "f")) (plain-text "^."))))

@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Literal closers: =x=") (superscript (plain-text "2")) (plain-text "~y~") (subscript (plain-text "z")) (plain-text "and code =") (entity :name "alpha") (plain-text "=") (subscript (plain-text "raw")) (plain-text "with text."))))

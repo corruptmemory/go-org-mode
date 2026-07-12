@@ -1,0 +1,2 @@
+(document (heading :level 1 :title ((plain-text "Affiliated split by comment")) (section (keyword :key "CAPTION" :value "Lost caption?") (example-block :value "literal
+") (paragraph (plain-text "After example.")))))
