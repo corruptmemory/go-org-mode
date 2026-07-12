@@ -1,0 +1,5 @@
+1. [@3] parent starts at three
+   1. child one
+   2. [@7] child reset to seven
+   3. child after reset
+2. parent next

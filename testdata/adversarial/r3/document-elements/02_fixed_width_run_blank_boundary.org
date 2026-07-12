@@ -1,0 +1,6 @@
+#+AUTHOR: Boundary Tester
+: first fixed line
+: second fixed line with <2026-07-12 Sun>
+
+Paragraph after fixed run.
+: final fixed line

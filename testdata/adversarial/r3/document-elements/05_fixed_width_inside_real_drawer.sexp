@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Drawer with fixed payload")) (section (drawer :drawer-name "LOGBOOK" (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "list item inside drawer"))))) (paragraph (plain-text "After drawer.")))))

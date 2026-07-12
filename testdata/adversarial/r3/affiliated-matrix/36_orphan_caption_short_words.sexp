@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "#+CAPTION[short words]: Orphan spaced short caption"))))

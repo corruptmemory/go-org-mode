@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Before rule.")) (paragraph (plain-text "After rule."))))

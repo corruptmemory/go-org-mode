@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "----")) (paragraph (plain-text "---- not a rule because text"))))

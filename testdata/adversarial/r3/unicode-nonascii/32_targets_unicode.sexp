@@ -1,0 +1,1 @@
+(document (section (paragraph (target :value "café-漢") (target :value "emoji-👩‍💻") (plain-text "seen."))))

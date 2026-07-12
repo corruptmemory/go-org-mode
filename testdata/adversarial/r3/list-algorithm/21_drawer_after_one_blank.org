@@ -1,0 +1,7 @@
+- drawer after one blank
+
+  :DETAILS:
+  body in drawer
+  :END:
+  continuation
+- next

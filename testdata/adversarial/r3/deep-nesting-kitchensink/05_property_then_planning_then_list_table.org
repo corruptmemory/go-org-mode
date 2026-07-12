@@ -1,0 +1,11 @@
+* Property before planning boundary
+:PROPERTIES:
+:CUSTOM_ID: prop-before-plan
+:END:
+SCHEDULED: <2026-07-13 Mon>
+- [ ] item after late planning with [[#prop-before-plan][self]]
+  | phase | when |
+  |-------+------|
+  | p1    | [2026-07-14 Tue] |
+
+Paragraph after table with \epsilon{} and *bold*.

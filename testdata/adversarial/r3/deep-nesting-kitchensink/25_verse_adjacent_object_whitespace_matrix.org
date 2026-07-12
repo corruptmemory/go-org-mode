@@ -1,0 +1,5 @@
+#+begin_verse
+*bold* /italic/ _under_ +strike+ =lit= ~code~ [[https://example.com][link]] \alpha{} <2026-07-13 Mon> [fn:v25]
+#+end_verse
+
+[fn:v25] Footnote after verse object matrix.

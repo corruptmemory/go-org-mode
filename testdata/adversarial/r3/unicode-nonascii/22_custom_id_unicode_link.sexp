@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Target")) (section (property-drawer (node-property :key "CUSTOM_ID" :value "café-漢")) (paragraph (plain-text "Link") (link :subtype regular :type custom-id :path "café-漢" :desc ((plain-text "unicode id"))) (plain-text ".")))))

@@ -1,0 +1,2 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "before block")))) (example-block :value "  not item content after two blanks
+") (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "after"))))))

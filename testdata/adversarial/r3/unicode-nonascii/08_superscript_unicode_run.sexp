@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "x") (superscript (plain-text "café")) (plain-text "and y") (superscript (plain-text "漢字")) (plain-text "and z") (superscript (plain-text "é")) (plain-text "end."))))

@@ -1,0 +1,5 @@
+# plain comment with *markup* and <2026-07-12 Sun>
+#+TITLE: Keyword wins
+# +TITLE: comment because space after hash
+#+AUTHOR: Author Value
+Paragraph.

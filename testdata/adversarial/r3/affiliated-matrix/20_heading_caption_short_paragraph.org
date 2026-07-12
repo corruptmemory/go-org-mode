@@ -1,0 +1,3 @@
+* Heading
+#+caption[short]: Long cap with /markup/
+Paragraph under heading.

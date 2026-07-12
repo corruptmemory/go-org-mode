@@ -1,0 +1,8 @@
+Paragraph before.
+: fixed before example
+#+BEGIN_EXAMPLE
+: literal colon in example
+#+TITLE: not keyword in example
+#+END_EXAMPLE
+: fixed after example
+Paragraph after.

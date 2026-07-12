@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "名前")) (table-cell (plain-text "値"))) (table-row :type rule) (table-row (table-cell (plain-text "東京")) (table-cell (bold (plain-text "太字")))) (table-row (table-cell (plain-text "café")) (table-cell (plain-text "x") (subscript (plain-text "é")))))))

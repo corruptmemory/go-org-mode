@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "*") (bold (plain-text "* **")) (bold (plain-text "**")))))

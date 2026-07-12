@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "é[item] after marker continuation 漢字"))) (item :bullet "+ " :checkbox on (paragraph (plain-text "déjà vu"))) (item :bullet "1. " :counter 2 (paragraph (plain-text "東京 item"))))))

@@ -1,0 +1,17 @@
+[fn:nest] Intro paragraph with *bold* and [[https://example.net][net]].
+- [ ] first item in footnote with \alpha{} and {{{fnmacro(a,b)}}}
+  #+begin_quote
+  Quote inside footnote item.
+  | q | v |
+  |---+---|
+  | 1 | _u_ |
+  #+end_quote
+  1. ordered child with <2026-07-18 Sat>
+     | child | cell |
+     |-------+------|
+     | c     | x_{1} |
+
+After one blank still same footnote paragraph with <<fn-target>>.
+
+
+Outside paragraph with [[#fn-target][target link]].

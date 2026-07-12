@@ -1,0 +1,1 @@
+x_{café *bold*} and y^{漢字 /italic/}.

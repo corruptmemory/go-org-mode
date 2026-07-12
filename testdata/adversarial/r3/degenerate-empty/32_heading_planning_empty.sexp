@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Empty planning")) (section (paragraph (plain-text "Body after empty planning.")))))

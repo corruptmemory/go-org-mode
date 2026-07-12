@@ -1,0 +1,1 @@
+(document (section (plain-list :type descriptive (item :bullet "- " :tag ((plain-text "term"))) (item :bullet "- " :tag ((plain-text "*"))) (item :bullet "- " (paragraph (plain-text "::"))))))

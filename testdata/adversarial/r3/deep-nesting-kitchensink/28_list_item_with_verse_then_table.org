@@ -1,0 +1,10 @@
+- item owns verse block
+  #+begin_verse
+  List verse has [[https://example.net][net]] \delta{} and z_{1} <2026-07-16 Thu>
+  #+end_verse
+  | after | table |
+  |-------+-------|
+  | one   | *bold* |
+- sibling item with [fn:list-verse]
+
+[fn:list-verse] List verse footnote.

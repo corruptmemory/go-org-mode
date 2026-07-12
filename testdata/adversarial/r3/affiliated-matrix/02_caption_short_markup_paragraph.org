@@ -1,0 +1,2 @@
+#+CAPTION[short *cap*]: Long caption with *bold*, /italic/, [[https://example.com][link]], and \alpha{}.
+Paragraph after caption with *body* text.

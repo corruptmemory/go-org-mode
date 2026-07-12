@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "parent body line at content indent")) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "child exactly body indent child body")))) (paragraph (plain-text "body after child"))) (item :bullet "- " (paragraph (plain-text "sibling"))))))

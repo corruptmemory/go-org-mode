@@ -1,0 +1,3 @@
+#+NAME: orphan-name
+#+ATTR_HTML: :class orphan
+#+HEADER: :var x=1

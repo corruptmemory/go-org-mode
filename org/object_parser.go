@@ -1,6 +1,10 @@
 package org
 
-import "strings"
+import (
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
 
 type markupKind byte
 
@@ -90,6 +94,9 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) {
 	switch text[i] {
 	case '[':
+		if consumed, obj := tryStatisticsCookie(text, i); consumed > 0 {
+			return consumed, obj
+		}
 		if opts.allowFootnotes {
 			if consumed, obj := tryFootnoteRef(text, i, opts); consumed > 0 {
 				return consumed, obj
@@ -157,7 +164,7 @@ func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) 
 }
 
 func trySubsuperscript(text string, i int, opts objectParseOptions) (int, InlineObject) {
-	if i == 0 || isOrgWhitespace(text[i-1]) || i+1 >= len(text) {
+	if i == 0 || prevRuneIsOrgWhitespace(text, i) || i+1 >= len(text) {
 		return 0, nil
 	}
 	make := func(content string) InlineObject {
@@ -192,11 +199,20 @@ func trySubsuperscript(text string, i int, opts objectParseOptions) (int, Inline
 		q++
 	}
 	runStart := q
-	for q < len(text) && (isWordChar(text[q]) || text[q] == '.' || text[q] == ',' || text[q] == '\\') {
-		q++
+	for q < len(text) {
+		r, size := utf8.DecodeRuneInString(text[q:])
+		if isOrgWordRune(r) || r == '.' || r == ',' || r == '\\' {
+			q += size
+			continue
+		}
+		break
 	}
-	for q > runStart && !isWordChar(text[q-1]) {
-		q--
+	for q > runStart {
+		r, size := lastRuneBefore(text, q)
+		if isOrgWordRune(r) {
+			break
+		}
+		q -= size
 	}
 	if q <= runStart {
 		return 0, nil
@@ -235,14 +251,15 @@ func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObj
 	}
 	p := i + 4
 	labelStart := p
-	for p < len(text) && (isWordChar(text[p]) || text[p] == '-' || text[p] == '_') {
-		p++
-	}
+	p = scanFootnoteLabel(text, p)
 	if p >= len(text) {
 		return 0, nil
 	}
 	label := text[labelStart:p]
 	if text[p] == ']' {
+		if label == "" {
+			return 0, nil
+		}
 		return p + 1 - i, &FootnoteReference{Label: label}
 	}
 	if text[p] == ':' {
@@ -266,6 +283,41 @@ func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObj
 		return q + 1 - i, &FootnoteReference{Label: label, Children: parseObjectsWithOptions(text[defStart:q], opts)}
 	}
 	return 0, nil
+}
+
+func tryStatisticsCookie(text string, i int) (int, InlineObject) {
+	if i+2 >= len(text) || text[i] != '[' {
+		return 0, nil
+	}
+	p := i + 1
+	digits := 0
+	for p < len(text) && isDigit(text[p]) {
+		p++
+		digits++
+	}
+	if digits == 0 || p >= len(text) {
+		return 0, nil
+	}
+	if text[p] == '%' {
+		p++
+		if p < len(text) && text[p] == ']' {
+			return p + 1 - i, &StatisticsCookie{Value: text[i : p+1]}
+		}
+		return 0, nil
+	}
+	if text[p] != '/' {
+		return 0, nil
+	}
+	p++
+	secondDigits := 0
+	for p < len(text) && isDigit(text[p]) {
+		p++
+		secondDigits++
+	}
+	if secondDigits == 0 || p >= len(text) || text[p] != ']' {
+		return 0, nil
+	}
+	return p + 1 - i, &StatisticsCookie{Value: text[i : p+1]}
 }
 
 func tryTarget(text string, i int) (int, InlineObject) {
@@ -544,10 +596,10 @@ func tryEntity(text string, i int) (int, InlineObject) {
 	}
 	name := ""
 	nameEnd := 0
-	if q > p && isKnownEntity(text[nameStart:q]) && (q >= len(text) || !isASCIILetter(text[q])) {
+	if q > p && isKnownEntity(text[nameStart:q]) && entityBoundaryOK(text, q) {
 		name = text[nameStart:q]
 		nameEnd = q
-	} else if isKnownEntity(text[nameStart:p]) {
+	} else if isKnownEntity(text[nameStart:p]) && (q > p || entityBoundaryOK(text, p)) {
 		name = text[nameStart:p]
 		nameEnd = p
 	} else {
@@ -705,7 +757,7 @@ func tryLink(text string, i int) (int, InlineObject) {
 			return consumed, obj
 		}
 	}
-	if isWordChar(text[i]) && (i == 0 || !isWordChar(text[i-1])) {
+	if isWordChar(text[i]) && !isBoundaryWordBefore(text, i) {
 		if consumed, obj := tryPlainLink(text, i); consumed > 0 {
 			return consumed, obj
 		}
@@ -738,20 +790,32 @@ func tryRegularLink(text string, i int) (int, InlineObject) {
 		return 0, nil
 	}
 	whole, _ := unescapeBrackets(text[p:pathEnd])
+	if whole == "" {
+		return 0, nil
+	}
 	if text[pathEnd+1] == ']' {
 		return pathEnd + 2 - i, makeLink(LinkRegular, whole, text[i:pathEnd+2])
 	}
 	descStart := pathEnd + 2
 	q := descStart
-	for q+1 < len(text) && !(text[q] == ']' && text[q+1] == ']') {
+	for q+1 < len(text) {
+		if text[q] == '\\' && q+1 < len(text) && (text[q+1] == '\\' || text[q+1] == ']' || text[q+1] == '[') {
+			q += 2
+			continue
+		}
+		if text[q] == ']' && text[q+1] == ']' {
+			if q == descStart {
+				q++
+				continue
+			}
+			link := makeLink(LinkRegular, whole, text[i:q+2])
+			link.HasDescription = true
+			link.Description = parseLinkDescriptionObjects(text[descStart:q])
+			return q + 2 - i, link
+		}
 		q++
 	}
-	if q+1 >= len(text) {
-		return 0, nil
-	}
-	link := makeLink(LinkRegular, whole, text[i:q+2])
-	link.Description = parseLinkDescriptionObjects(text[descStart:q])
-	return q + 2 - i, link
+	return 0, nil
 }
 
 func unescapeBrackets(s string) (string, bool) {
@@ -1106,6 +1170,92 @@ func isPostChar(c byte) bool {
 
 func isWordChar(c byte) bool {
 	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+}
+
+func isOrgWordRune(r rune) bool {
+	return unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.IsMark(r)
+}
+
+func prevRuneIsOrgWhitespace(s string, i int) bool {
+	if i <= 0 {
+		return false
+	}
+	r, _ := lastRuneBefore(s, i)
+	return isOrgWhitespaceRune(r)
+}
+
+func lastRuneBefore(s string, end int) (rune, int) {
+	if end <= 0 {
+		return utf8.RuneError, 0
+	}
+	r, size := utf8.DecodeLastRuneInString(s[:end])
+	return r, size
+}
+
+func isOrgWhitespaceRune(r rune) bool {
+	switch r {
+	case ' ', '\t', '\n', '\r':
+		return true
+	default:
+		return false
+	}
+}
+
+func isBoundaryWordBefore(s string, i int) bool {
+	if i <= 0 {
+		return false
+	}
+	r, _ := lastRuneBefore(s, i)
+	return isBoundaryWordRune(r)
+}
+
+func isBoundaryWordAt(s string, i int) bool {
+	if i < 0 || i >= len(s) {
+		return false
+	}
+	r, _ := utf8.DecodeRuneInString(s[i:])
+	return isBoundaryWordRune(r)
+}
+
+func isBoundaryWordRune(r rune) bool {
+	if r < utf8.RuneSelf {
+		return isWordChar(byte(r))
+	}
+	if unicode.In(r, unicode.Han, unicode.Hangul, unicode.Hiragana, unicode.Katakana) {
+		return false
+	}
+	return isOrgWordRune(r)
+}
+
+func scanFootnoteLabel(s string, p int) int {
+	for p < len(s) {
+		r, size := utf8.DecodeRuneInString(s[p:])
+		if isOrgWordRune(r) || r == '-' || r == '_' {
+			p += size
+			continue
+		}
+		break
+	}
+	return p
+}
+
+func entityBoundaryOK(s string, p int) bool {
+	if p >= len(s) {
+		return true
+	}
+	if s[p] < utf8.RuneSelf {
+		return !isASCIILetter(s[p])
+	}
+	r, _ := utf8.DecodeRuneInString(s[p:])
+	return !isOrgWordRune(r)
+}
+
+func isTagCharRune(r rune) bool {
+	return isOrgWordRune(r) || r == '_' || r == '@' || r == '#' || r == '%'
+}
+
+func isDrawerNameRune(r rune) bool {
+	return isOrgWordRune(r) || r == '_' || r == '-'
 }
 
 func isASCIILetter(c byte) bool {

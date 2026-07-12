@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Zero spans: ** // __ ++ == ~~ at EOF"))))

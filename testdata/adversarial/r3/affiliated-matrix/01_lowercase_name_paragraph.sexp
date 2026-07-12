@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Paragraph named by a lowercase affiliated keyword."))))

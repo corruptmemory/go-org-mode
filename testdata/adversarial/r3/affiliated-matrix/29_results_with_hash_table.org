@@ -1,0 +1,4 @@
+#+RESULTS[abc123]:
+| output |
+|--------|
+| ok     |

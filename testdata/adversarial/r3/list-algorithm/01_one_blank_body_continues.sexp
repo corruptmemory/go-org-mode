@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "alpha first line")) (paragraph (plain-text "alpha after one blank is still item body"))) (item :bullet "- " (paragraph (plain-text "beta"))))))

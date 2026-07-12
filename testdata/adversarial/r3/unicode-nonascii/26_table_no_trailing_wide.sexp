@@ -1,0 +1,1 @@
+(document (section (table (table-row (table-cell (plain-text "漢字")) (table-cell (plain-text "emoji 👩‍💻"))) (table-row (table-cell (plain-text "a")) (table-cell (plain-text "b"))))))

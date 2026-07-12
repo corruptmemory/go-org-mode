@@ -1,0 +1,3 @@
+- café :: tag value with é
+- 漢字 :: CJK tag
+- 👩‍💻 :: emoji tag

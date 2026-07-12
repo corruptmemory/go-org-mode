@@ -1,0 +1,1 @@
+(document (section (keyword :key "CAPTION[LONELY]" :value "No element after this")))

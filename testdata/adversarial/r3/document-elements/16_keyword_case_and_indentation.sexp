@@ -1,0 +1,1 @@
+(document (section (keyword :key "TITLE" :value "lowercase title key") (keyword :key "AUTHOR" :value "Mixed Case Name") (keyword :key "STARTUP" :value "indented with spaces") (paragraph (plain-text "Paragraph after."))))

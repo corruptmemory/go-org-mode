@@ -1,0 +1,3 @@
+#+CAPTION[short words]: List caption with a spaced short form
+- alpha
+- beta

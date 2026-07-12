@@ -1,0 +1,3 @@
+#+begin_src python :var x="é"
+print('東京')
+#+end_src

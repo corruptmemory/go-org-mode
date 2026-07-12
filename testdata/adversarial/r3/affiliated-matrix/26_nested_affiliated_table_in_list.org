@@ -1,0 +1,5 @@
+- item intro
+  #+NAME: nested-table
+  #+CAPTION: nested table caption
+  | A | B |
+  | 1 | 2 |

@@ -30,6 +30,8 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteString("(paragraph")
 		writeInlineChildren(b, v.Objects)
 		b.WriteByte(')')
+	case *FixedWidth, *HorizontalRule:
+		// Canonical dumps omit fixed-width lines and horizontal rules.
 	case *Heading:
 		b.WriteString("(heading :level ")
 		b.WriteString(strconv.Itoa(v.Level))
@@ -201,6 +203,8 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteString(" :raw-value ")
 		writeQuoted(b, v.Raw)
 		b.WriteByte(')')
+	case *StatisticsCookie:
+		// Canonical dumps omit statistics cookies.
 	case *Entity:
 		b.WriteString("(entity :name ")
 		writeQuoted(b, v.Name)
@@ -360,7 +364,7 @@ func writeLink(b *strings.Builder, link *Link) {
 		b.WriteString(" :search-option ")
 		writeQuoted(b, link.SearchOption)
 	}
-	if len(link.Description) > 0 {
+	if link.HasDescription || len(link.Description) > 0 {
 		b.WriteString(" :desc (")
 		writeInlineObjects(b, link.Description)
 		b.WriteByte(')')
@@ -396,16 +400,22 @@ func writeLiteralMarkup(b *strings.Builder, name string, text string) {
 }
 
 func isCanonicalOmitted(node Node) bool {
-	switch node.(type) {
-	case *Comment, *Planning, *Clock:
+	if obj, ok := node.(InlineObject); ok && isCanonicalEmpty(obj) {
 		return true
+	}
+	switch v := node.(type) {
+	case *Comment, *Planning, *Clock, *FixedWidth, *HorizontalRule:
+		return true
+	case *Block:
+		return v.Type == "comment"
 	default:
 		return false
 	}
 }
 
 func isCanonicalEmpty(obj InlineObject) bool {
-	if _, ok := obj.(*RadioTarget); ok {
+	switch obj.(type) {
+	case *RadioTarget, *StatisticsCookie:
 		return true
 	}
 	pt, ok := obj.(*PlainText)

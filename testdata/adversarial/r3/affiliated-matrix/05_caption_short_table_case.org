@@ -1,0 +1,5 @@
+#+caption[tab]: Lowercase short caption
+#+ATTR_HTML: :class compact
+| A | B |
+|---+---|
+| x | y |

@@ -1,0 +1,1 @@
+(document (section (plain-list :type ordered (item :bullet "1) " :counter 10 (paragraph (plain-text "paren counter starts ten")) (paragraph (plain-text "continuation after one blank"))) (item :bullet "2) " (paragraph (plain-text "next paren item"))))))

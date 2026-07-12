@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Paragraph body after lowercase caption."))))

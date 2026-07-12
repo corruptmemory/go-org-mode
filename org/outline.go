@@ -3,6 +3,7 @@ package org
 import (
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 var defaultTodoKeywords = []string{"TODO", "DONE"}
@@ -234,18 +235,17 @@ func takeTrailingTags(s string, tags *[]string) string {
 	if end == 0 || s[end-1] != ':' {
 		return s
 	}
-	start := end - 1
-	j := start - 1
+	j := end - 1
 	valid := false
-	for j >= 0 {
-		c := s[j]
-		if c == ':' {
+	for j > 0 {
+		r, size := lastRuneBefore(s, j)
+		if r == ':' {
 			valid = true
-			j--
+			j -= size
 			continue
 		}
-		if isTagChar(c) {
-			j--
+		if isTagCharRune(r) {
+			j -= size
 			continue
 		}
 		break
@@ -253,7 +253,7 @@ func takeTrailingTags(s string, tags *[]string) string {
 	if !valid {
 		return s
 	}
-	tagRegion := s[j+1 : end]
+	tagRegion := s[j:end]
 	var parsed []string
 	seg := 1
 	for k := 1; k < len(tagRegion); k++ {
@@ -265,12 +265,7 @@ func takeTrailingTags(s string, tags *[]string) string {
 		}
 	}
 	*tags = parsed
-	return trimOrgRight(s[:j+1])
-}
-
-func isTagChar(c byte) bool {
-	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-		(c >= '0' && c <= '9') || c == '_' || c == '@' || c == '#' || c == '%'
+	return trimOrgRight(s[:j])
 }
 
 func parseSectionBody(children *[]Node, body string, source string, planningAllowed bool, bodyTrailingNewline bool) {
@@ -328,6 +323,31 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			propertyDrawerAllowed = false
 			flushPara()
 			*children = append(*children, &Clock{})
+			pos = next
+			clearPending()
+			continue
+		}
+		if isFixedWidthLine(line) {
+			propertyDrawerAllowed = false
+			flushPara()
+			start := pos
+			p := pos
+			for p < len(body) {
+				l2, n2 := nextLine(body, p)
+				if !isFixedWidthLine(l2) {
+					break
+				}
+				p = n2
+			}
+			*children = append(*children, &FixedWidth{Value: body[start:p]})
+			pos = p
+			clearPending()
+			continue
+		}
+		if isHorizontalRuleLine(line) {
+			propertyDrawerAllowed = false
+			flushPara()
+			*children = append(*children, &HorizontalRule{})
 			pos = next
 			clearPending()
 			continue
@@ -445,11 +465,15 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				if absorbed {
 					pendingAffiliated = true
 				} else {
-					for q := pos; q < p; {
-						l2, n2 := nextLine(body, q)
-						_, k2, v2 := parseKeywordLine(l2)
-						*children = append(*children, &Keyword{Key: strings.ToUpper(k2), Value: v2})
-						q = n2
+					if affiliatedStackShouldBeParagraph(body, pos, p) {
+						*children = append(*children, &Paragraph{Objects: parseObjects(trimOrgSpace(body[pos:p]))})
+					} else {
+						for q := pos; q < p; {
+							l2, n2 := nextLine(body, q)
+							_, k2, v2 := parseKeywordLine(l2)
+							*children = append(*children, &Keyword{Key: strings.ToUpper(k2), Value: v2})
+							q = n2
+						}
 					}
 					clearPending()
 				}
@@ -486,6 +510,8 @@ func buildBlock(body string, source string, btype string, params string, content
 		block.Value = unescapeLiteralBlockContent(content)
 	case "export":
 		block.Parameter = strings.ToUpper(firstToken(params))
+		block.Value = content
+	case "comment":
 		block.Value = content
 	case "verse":
 		for _, obj := range parseObjects(content) {
@@ -637,10 +663,12 @@ func parseItemHeader(line string) itemHeader {
 		}
 	}
 
-	if found, tagEnd, contentOff := findTagSep(line[i:]); found {
-		h.hasTag = true
-		h.tagText = line[i : i+tagEnd]
-		i += contentOff
+	if !h.ordered {
+		if found, tagEnd, contentOff := findTagSep(line[i:]); found {
+			h.hasTag = true
+			h.tagText = line[i : i+tagEnd]
+			i += contentOff
+		}
 	}
 	h.contentOff = i
 	return h
@@ -838,6 +866,9 @@ func parseTableCells(row *TableRow, line string) {
 	if i >= len(line) || line[i] != '|' {
 		return
 	}
+	if trimOrgSpace(line[i:]) == "|" {
+		return
+	}
 	segStart := i + 1
 	e := len(line)
 	for e > segStart && (line[e-1] == ' ' || line[e-1] == '\t') {
@@ -868,9 +899,7 @@ func parseFootnoteDefStart(line string) (bool, string, int) {
 	}
 	p := 4
 	labelStart := p
-	for p < len(line) && (isWordChar(line[p]) || line[p] == '-' || line[p] == '_') {
-		p++
-	}
+	p = scanFootnoteLabel(line, p)
 	if p == labelStart || p >= len(line) || line[p] != ']' {
 		return false, "", 0
 	}
@@ -947,17 +976,14 @@ func parseDrawerStart(line string) (bool, string) {
 	if name == "" || equalCI(name, "END") {
 		return false, ""
 	}
-	for i := 0; i < len(name); i++ {
-		if !isDrawerNameChar(name[i]) {
+	for i := 0; i < len(name); {
+		r, size := utf8.DecodeRuneInString(name[i:])
+		if !isDrawerNameRune(r) {
 			return false, ""
 		}
+		i += size
 	}
 	return true, name
-}
-
-func isDrawerNameChar(c byte) bool {
-	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-		(c >= '0' && c <= '9') || c == '_' || c == '-'
 }
 
 func isDrawerEnd(line string) bool {
@@ -1014,13 +1040,69 @@ func parseKeywordLine(line string) (bool, string, string) {
 		return false, "", ""
 	}
 	i := 2
-	for i < len(s) && s[i] != ':' && !isOrgWhitespace(s[i]) {
+	for i < len(s) && s[i] != ':' && s[i] != '[' && !isOrgWhitespace(s[i]) {
+		i++
+	}
+	if i < len(s) && s[i] == '[' && i > 2 {
+		i++
+		for i < len(s) && s[i] != ']' {
+			i++
+		}
+		if i >= len(s) || s[i] != ']' {
+			return false, "", ""
+		}
 		i++
 	}
 	if i >= len(s) || s[i] != ':' || i == 2 {
 		return false, "", ""
 	}
 	return true, s[2:i], trimOrgSpace(s[i+1:])
+}
+
+func affiliatedStackShouldBeParagraph(body string, start int, end int) bool {
+	for q := start; q < end; {
+		line, next := nextLine(body, q)
+		if ok, key, _ := parseKeywordLine(line); ok && keyOptionalSuffixHasWhitespace(key) {
+			return true
+		}
+		q = next
+	}
+	return false
+}
+
+func keyOptionalSuffixHasWhitespace(key string) bool {
+	open := strings.IndexByte(key, '[')
+	if open < 0 {
+		return false
+	}
+	close := strings.LastIndexByte(key, ']')
+	if close < open {
+		return false
+	}
+	for i := open + 1; i < close; i++ {
+		if isOrgWhitespace(key[i]) {
+			return true
+		}
+	}
+	return false
+}
+
+func isFixedWidthLine(line string) bool {
+	s := trimOrgLeft(line)
+	return len(s) > 0 && s[0] == ':' && (len(s) == 1 || s[1] == ' ' || s[1] == '\t')
+}
+
+func isHorizontalRuleLine(line string) bool {
+	s := trimOrgSpace(line)
+	if len(s) < 5 {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		if s[i] != '-' {
+			return false
+		}
+	}
+	return true
 }
 
 func isAffiliatedKeyword(key string) bool {

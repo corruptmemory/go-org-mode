@@ -1,0 +1,5 @@
+#+aTtR_hTmL: :id mixed
+#+AtTr_Org: :width 30
+#+begin_center
+Centered text
+#+end_center

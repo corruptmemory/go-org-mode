@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "#+begin") (subscript (plain-text "quote"))) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item that might be quoted"))))))

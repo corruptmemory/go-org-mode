@@ -1,0 +1,3 @@
+:LOGBOOK:
+Café *bold* 漢字
+:END:

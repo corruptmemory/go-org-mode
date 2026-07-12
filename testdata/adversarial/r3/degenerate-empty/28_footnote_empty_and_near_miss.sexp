@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Refs: [fn:]") (footnote-reference) (plain-text "[fn:: [fn:a")) (footnote-definition :label "a")))

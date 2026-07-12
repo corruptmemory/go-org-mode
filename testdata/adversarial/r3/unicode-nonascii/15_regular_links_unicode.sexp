@@ -1,0 +1,1 @@
+(document (section (paragraph (link :subtype regular :type file :path "résumé/東京.org" :search-option "*見出し" :desc ((plain-text "Résumé 東京"))) (plain-text "and") (link :subtype regular :type custom-id :path "café-漢" :desc ((plain-text "Café ID"))) (plain-text "."))))

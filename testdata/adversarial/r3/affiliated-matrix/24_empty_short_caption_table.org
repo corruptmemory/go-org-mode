@@ -1,0 +1,3 @@
+#+CAPTION[]: Empty short caption long text
+| only |
+| row  |

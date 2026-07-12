@@ -1,0 +1,3 @@
+#+NAME: spaced-name   
+#+CAPTION: Caption with trailing spaces    
+Paragraph after trailing whitespace.

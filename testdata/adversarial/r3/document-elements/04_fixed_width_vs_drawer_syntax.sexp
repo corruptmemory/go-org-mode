@@ -1,0 +1,1 @@
+(document (heading :level 1 :title ((plain-text "Drawer-looking fixed width")) (section (paragraph (plain-text "Paragraph after.")))))

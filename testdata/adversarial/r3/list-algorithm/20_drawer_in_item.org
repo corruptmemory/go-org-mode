@@ -1,0 +1,6 @@
+- drawer item
+  :LOGBOOK:
+  note in drawer
+  :END:
+  after drawer
+- next

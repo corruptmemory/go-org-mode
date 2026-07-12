@@ -1,0 +1,8 @@
+#+TITLE: Top Title
+* First
+#+AUTHOR: Inside heading author
+# comment inside heading
+: fixed width in heading section
+Text after fixed.
+* Second
+#+STARTUP: folded

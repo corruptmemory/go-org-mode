@@ -1,0 +1,1 @@
+(document (section (keyword :key "TITLE" :value "value: with: colons") (keyword :key "KEYWORD" :value "# hash at value start is still value") (keyword :key "STARTUP" :value "showall latexpreview") (paragraph (plain-text "Text."))))

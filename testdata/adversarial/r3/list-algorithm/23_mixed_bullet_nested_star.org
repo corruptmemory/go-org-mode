@@ -1,0 +1,5 @@
+- parent
+  * star child as bullet
+  + plus child same indent
+  - dash child same indent
+- sibling

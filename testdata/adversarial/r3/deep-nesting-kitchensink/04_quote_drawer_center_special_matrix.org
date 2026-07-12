@@ -1,0 +1,19 @@
+#+begin_quote
+:NOTE:
+#+begin_center
+- centered item with *bold* and [fn:c]
+  | c | d |
+  |---+---|
+  | 1 | \delta{} |
+#+end_center
+:END:
+#+begin_aside
+Aside paragraph with [[mailto:a@example.com][mail /desc/]] and a^{b_{c}}.
+- aside item
+  | a | b |
+  |---+---|
+  | x | {{{aside(one)}}} |
+#+end_aside
+#+end_quote
+
+[fn:c] Center footnote body with <2026-07-19 Sun>.

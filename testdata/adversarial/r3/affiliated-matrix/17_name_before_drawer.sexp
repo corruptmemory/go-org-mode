@@ -1,0 +1,1 @@
+(document (section (drawer :drawer-name "LOGBOOK" (paragraph (plain-text "Inside drawer paragraph."))) (paragraph (plain-text "After drawer."))))

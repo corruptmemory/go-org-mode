@@ -1,0 +1,8 @@
+[fn:verse-def] Footnote intro.
+#+begin_verse
+Footnote verse has *bold* \gamma{} and y^{sup} [2026-07-15 Wed]
+#+end_verse
+- item after verse with [[https://example.org][org]].
+
+
+Outside paragraph with [fn:verse-def].

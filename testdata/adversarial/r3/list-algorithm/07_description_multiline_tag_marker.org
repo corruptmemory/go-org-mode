@@ -1,0 +1,4 @@
+- term line one
+  term line two :: body starts after a continued tag
+  body continues here
+- next term :: next body

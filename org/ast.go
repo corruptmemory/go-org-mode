@@ -53,6 +53,18 @@ type Paragraph struct {
 func (*Paragraph) orgNode()     {}
 func (*Paragraph) elementNode() {}
 
+type FixedWidth struct {
+	Value string
+}
+
+func (*FixedWidth) orgNode()     {}
+func (*FixedWidth) elementNode() {}
+
+type HorizontalRule struct{}
+
+func (*HorizontalRule) orgNode()     {}
+func (*HorizontalRule) elementNode() {}
+
 type PlainText struct {
 	Text string
 	Raw  string
@@ -275,6 +287,13 @@ type Timestamp struct {
 func (*Timestamp) orgNode()      {}
 func (*Timestamp) inlineObject() {}
 
+type StatisticsCookie struct {
+	Value string
+}
+
+func (*StatisticsCookie) orgNode()      {}
+func (*StatisticsCookie) inlineObject() {}
+
 type Entity struct {
 	Name string
 }
@@ -341,6 +360,7 @@ type Link struct {
 	SearchOption    string
 	HasSearchOption bool
 	Description     []InlineObject
+	HasDescription  bool
 	Raw             string
 }
 

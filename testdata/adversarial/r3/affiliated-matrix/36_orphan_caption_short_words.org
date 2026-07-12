@@ -1,0 +1,1 @@
+#+CAPTION[short words]: Orphan spaced short caption

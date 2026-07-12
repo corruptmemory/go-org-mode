@@ -1,0 +1,5 @@
+* Drawer-looking fixed width
+: PROPERTIES:
+: CUSTOM_ID: not-a-property
+: END:
+Paragraph after.

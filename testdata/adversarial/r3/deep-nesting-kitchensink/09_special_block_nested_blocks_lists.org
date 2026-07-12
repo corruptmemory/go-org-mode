@@ -1,0 +1,13 @@
+#+begin_warning
+Before nested block with <<warn-target>>.
+#+begin_quote
+- quote item in special block
+  | q | link |
+  |---+------|
+  | 1 | [[#warn-target][warn]] |
+#+end_quote
+#+begin_center
+1. centered ordered item with {{{warn(arg)}}}
+2. second item with \theta{}
+#+end_center
+#+end_warning

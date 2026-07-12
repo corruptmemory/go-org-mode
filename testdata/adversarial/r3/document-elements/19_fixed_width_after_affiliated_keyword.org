@@ -1,0 +1,5 @@
+#+CAPTION: Caption should attach only if next element absorbs it
+: fixed-width line after caption
+| a | b |
+|---+---|
+| 1 | 2 |

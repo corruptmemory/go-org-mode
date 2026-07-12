@@ -1,0 +1,1 @@
+(document (section (plain-list :type ordered (item :bullet "1. " :counter 5 (paragraph (bold (plain-text "bold tag")) (italic (plain-text "italic tail")) (plain-text ":: body after multiline marked-up tag body has") (plain-text "and") (plain-text "cookies"))) (item :bullet "2. " (paragraph (plain-text "plain tag :: body after reset start"))))))

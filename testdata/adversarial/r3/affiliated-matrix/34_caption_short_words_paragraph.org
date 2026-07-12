@@ -1,0 +1,2 @@
+#+caption[short words]: Paragraph caption with a spaced short form
+Paragraph body after lowercase caption.

@@ -1,0 +1,17 @@
+#+TITLE: Drawer quote list table objects
+* TODO [#A] Root *bold [[https://example.com][link /desc/]]* :deep:
+SCHEDULED: <2026-07-13 Mon> DEADLINE: [2026-07-14 Tue]
+:PROPERTIES:
+:CUSTOM_ID: root-nest
+:Owner: qa
+:END:
+:LOGBOOK:
+#+begin_quote
+- [ ] item with table below and *bold /italic/ _under_ +strike+ =lit= ~code~
+  | h | obj | stamp |
+  |---+-----+-------|
+  | 1 | [[file:./a.org::target][file /desc/]] | <2026-07-15 Wed 10:00-11:00> |
+  | 2 | \alpha{} x^{\beta} {{{macro(one\,two,three)}}} | [fn:cell] |
+#+end_quote
+:END:
+[fn:cell] Footnote body with [[#root-nest][back]] and <<cell-target>>.

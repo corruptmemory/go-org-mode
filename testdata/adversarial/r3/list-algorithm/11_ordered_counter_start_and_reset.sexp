@@ -1,0 +1,1 @@
+(document (section (plain-list :type ordered (item :bullet "1. " :counter 5 (paragraph (plain-text "starts at five"))) (item :bullet "2. " (paragraph (plain-text "next natural item"))) (item :bullet "3. " :counter 2 (paragraph (plain-text "reset down to two"))) (item :bullet "4. " (paragraph (plain-text "after reset item"))))))

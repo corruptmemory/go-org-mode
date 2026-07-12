@@ -1,0 +1,1 @@
+(document (section (plain-list :type ordered (item :bullet "1.") (item :bullet "2) " :checkbox off) (item :bullet "3) " :checkbox on) (item :bullet "4) " :checkbox trans))))

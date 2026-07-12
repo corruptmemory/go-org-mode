@@ -1,0 +1,6 @@
+#+CAPTION: split by comment
+#+ATTR_HTML: :class split
+# boundary comment
+| x | y |
+|---+---|
+| 1 | 2 |

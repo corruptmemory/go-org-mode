@@ -1,0 +1,23 @@
+#+TODO: TODO HOLD | DONE
+* HOLD Matrix root with {{{h(arg)}}}
+SCHEDULED: <2026-07-14 Tue>
+:PROPERTIES:
+:CUSTOM_ID: matrix-root
+:END:
+#+begin_quote
+:INNER:
+- drawer list in quote with [fn:matrix]
+  #+begin_center
+  | c | payload |
+  |---+---------|
+  | 1 | [[#matrix-root][root]] |
+  #+end_center
+:END:
+#+end_quote
+** DONE Matrix child with <<matrix-child>>
+Paragraph with [[#matrix-child][child]] and \upsilon{}.
+
+[fn:matrix] Footnote with table.
+| f | v |
+|---+---|
+| m | <2026-07-15 Wed> |

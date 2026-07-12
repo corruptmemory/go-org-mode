@@ -1,0 +1,9 @@
+#+begin_quote
+| cell | payload |
+|------+---------|
+| a | [fn:: anonymous *bold* note with [[https://e.example][e]] and \xi{}] |
+| b | [fn:named] and x^{2} |
+- list after table in same quote with <<quote-target>>
+#+end_quote
+
+[fn:named] Named definition points to [[#quote-target][quote target]].

@@ -1,0 +1,13 @@
+[fn:drawer] Footnote starts with paragraph and [[https://example.com][link]].
+:NOTE:
+#+begin_center
+- item inside drawer inside footnote
+  | h | v |
+  |---+---|
+  | x | _under_ |
+#+end_center
+:END:
+Trailing paragraph inside footnote with <<inside-footnote>>.
+
+
+Outside link to [[#inside-footnote][inside]].

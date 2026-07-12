@@ -1,0 +1,1 @@
+(document (section (table (table-row :type rule) (table-row (table-cell (plain-text "+"))) (table-row (table-cell)))))

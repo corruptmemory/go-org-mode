@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "table item")) (table (table-row (table-cell (plain-text "A")) (table-cell (plain-text "B"))) (table-row :type rule) (table-row (table-cell (plain-text "1")) (table-cell (plain-text "2")))) (paragraph (plain-text "after table"))) (item :bullet "- " (paragraph (plain-text "done"))))))

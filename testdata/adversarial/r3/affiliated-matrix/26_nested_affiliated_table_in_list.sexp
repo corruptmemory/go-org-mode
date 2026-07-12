@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item intro")) (table (table-row (table-cell (plain-text "A")) (table-cell (plain-text "B"))) (table-row (table-cell (plain-text "1")) (table-cell (plain-text "2"))))))))

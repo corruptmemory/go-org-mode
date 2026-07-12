@@ -1,0 +1,4 @@
+#+title: lowercase title key
+#+AuThOr: Mixed Case Name
+  #+STARTUP: indented with spaces
+Paragraph after.

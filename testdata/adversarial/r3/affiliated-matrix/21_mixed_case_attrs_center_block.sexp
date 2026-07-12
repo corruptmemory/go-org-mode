@@ -1,0 +1,1 @@
+(document (section (center-block (paragraph (plain-text "Centered text")))))

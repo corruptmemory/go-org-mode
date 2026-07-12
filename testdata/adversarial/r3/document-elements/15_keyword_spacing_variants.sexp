@@ -1,0 +1,1 @@
+(document (section (keyword :key "TITLE" :value "No leading space value") (keyword :key "AUTHOR" :value "Many spaces collapse") (keyword :key "OPTIONS" :value "toc:nil num:nil") (keyword :key "STARTUP" :value "overview")))

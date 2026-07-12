@@ -1,0 +1,4 @@
+- item before rule
+  -----
+  continuation after rule
+- item after

@@ -1,0 +1,25 @@
+#+TODO: NEXT WAIT | DONE
+* NEXT Level one [[id:root][root id]] :alpha:
+:PROPERTIES:
+:CUSTOM_ID: deep-root
+:END:
+** WAIT Level two with [fn:l2] and \beta{}
+:LOGBOOK:
+- tag :: desc with [[https://example.org][site]] and <2026-07-16 Thu>
+:END:
+*** DONE Level three with *nested /title/*
+#+begin_center
+1. [@4] First centered item with <<center-target>>
+   | key | value |
+   |-----+-------|
+   | a   | /italic/ and y_{sub} |
+   | b   | [[#deep-root][root]] and {{{m(arg)}}} |
+#+end_center
+**** COMMENT Level four with +strike+
+Paragraph with inline note [fn:inline:*bold* note with \gamma{} and $x+y$] after text.
+***** Leaf with target <<leaf-target>>
+| leaf | ref |
+|------+-----|
+| one  | [[#center-target][center]] |
+
+[fn:l2] Definition at root section with [2026-07-17 Fri] and z^2.

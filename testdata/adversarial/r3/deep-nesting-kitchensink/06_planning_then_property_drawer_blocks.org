@@ -1,0 +1,19 @@
+* Planning before property then drawer matrix
+DEADLINE: <2026-07-15 Wed>
+:PROPERTIES:
+:CUSTOM_ID: plan-prop
+:Effort: 3h
+:END:
+:TRACE:
+#+begin_quote
+- trace item with [[#plan-prop][custom id]]
+  | k | v |
+  |---+---|
+  | t | +done+ |
+#+end_quote
+:END:
+| outside | table |
+|---------+-------|
+| after   | [fn:pp] |
+
+[fn:pp] Footnote after planned property drawer.

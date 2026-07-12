@@ -1,0 +1,10 @@
+#+BEGIN_QUOTE
+Quoted before.
+-----
+Quoted after.
+#+END_QUOTE
+#+BEGIN_CENTER
+Centered before.
+-----
+Centered after.
+#+END_CENTER

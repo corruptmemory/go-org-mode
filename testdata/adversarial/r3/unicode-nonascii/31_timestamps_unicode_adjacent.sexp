@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "é") (timestamp :type active :raw-value "<2026-07-11 Sat>") (plain-text "漢 and") (timestamp :type inactive :raw-value "[2026-07-12 Sun]") (plain-text "é."))))

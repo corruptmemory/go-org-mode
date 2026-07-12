@@ -1,0 +1,2 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "before block")) (src-block :language "emacs-lisp" :value "  (+ 1 2)
+") (paragraph (plain-text "after block"))) (item :bullet "- " (paragraph (plain-text "after"))))))

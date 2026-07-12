@@ -1,0 +1,4 @@
+é*bold*e
+漢/italic/字
+Å_under_Ö
+é+strike+ç

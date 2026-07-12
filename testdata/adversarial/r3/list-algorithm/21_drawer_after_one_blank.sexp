@@ -1,0 +1,1 @@
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "drawer after one blank")) (drawer :drawer-name "DETAILS" (paragraph (plain-text "body in drawer"))) (paragraph (plain-text "continuation"))) (item :bullet "- " (paragraph (plain-text "next"))))))

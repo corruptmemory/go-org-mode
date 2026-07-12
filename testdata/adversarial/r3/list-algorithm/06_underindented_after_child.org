@@ -1,0 +1,6 @@
+- parent
+    deep body before child
+   - three-space child
+    child body at four columns
+  two-space line after child
+- sibling

@@ -1,0 +1,4 @@
+#+CAPTION[short words]: Quote caption with a spaced short form
+#+begin_quote
+Quoted body.
+#+end_quote

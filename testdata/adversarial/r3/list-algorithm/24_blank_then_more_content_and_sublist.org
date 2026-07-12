@@ -1,0 +1,7 @@
+- first paragraph
+
+  second paragraph after one blank
+
+  - child after second paragraph
+  third paragraph after child
+- sibling

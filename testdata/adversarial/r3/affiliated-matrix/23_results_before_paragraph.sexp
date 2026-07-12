@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "Result paragraph from babel."))))

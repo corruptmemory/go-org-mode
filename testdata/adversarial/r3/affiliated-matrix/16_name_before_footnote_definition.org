@@ -1,0 +1,3 @@
+#+NAME: footnote-def-name
+[fn:aff] Footnote body with *bold*.
+Paragraph with [fn:aff].

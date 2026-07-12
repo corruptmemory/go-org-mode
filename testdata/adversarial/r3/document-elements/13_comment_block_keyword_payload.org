@@ -1,0 +1,8 @@
+#+TITLE: Before Comment Block
+#+BEGIN_COMMENT
+# plain comment inside block
+#+AUTHOR: hidden author
+-----
+: hidden fixed width
+#+END_COMMENT
+Visible paragraph.

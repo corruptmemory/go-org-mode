@@ -1,0 +1,1 @@
+(document (section (quote-block (paragraph (plain-text "Quoted body.")))))

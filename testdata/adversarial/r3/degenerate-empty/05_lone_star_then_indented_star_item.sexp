@@ -1,0 +1,1 @@
+(document (section (paragraph (plain-text "*")) (plain-list :type unordered (item :bullet "* " (paragraph (plain-text "continuation under an indented star item"))))))

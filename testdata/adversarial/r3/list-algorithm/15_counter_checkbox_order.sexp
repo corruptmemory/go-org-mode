@@ -1,0 +1,1 @@
+(document (section (plain-list :type ordered (item :bullet "1. " :checkbox off :counter 4 (paragraph (plain-text "counted unchecked task"))) (item :bullet "2. " :checkbox on (paragraph (plain-text "counted done task"))) (item :bullet "3. " :checkbox trans (paragraph (plain-text "counted partial task"))))))

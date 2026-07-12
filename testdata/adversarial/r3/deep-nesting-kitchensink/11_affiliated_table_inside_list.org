@@ -1,0 +1,11 @@
+* Affiliated table inside list
+- item before named table
+  #+name: tbl-in-item
+  #+caption: Caption with *bold* ignored canonically
+  | h | value |
+  |---+-------|
+  | a | [[id:a][A]] |
+  | b | <2026-07-17 Fri> |
+- item after table with [fn:aff]
+
+[fn:aff] Footnote with #+notakey literal text.
