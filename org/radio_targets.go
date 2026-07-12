@@ -268,7 +268,7 @@ func activateRadioTargetsInPlainText(pt *PlainText, patterns []radioPattern) []I
 }
 
 func matchRadioPatternAt(text string, start int, patterns []radioPattern) int {
-	if start > 0 && isWordChar(text[start-1]) {
+	if isBoundaryWordBefore(text, start) {
 		return 0
 	}
 	best := 0
@@ -298,7 +298,7 @@ func matchSingleRadioPattern(text string, start int, pattern radioPattern) int {
 		}
 		pos += len(part.text)
 	}
-	if pos < len(text) && isWordChar(text[pos]) {
+	if isBoundaryWordAt(text, pos) {
 		return 0
 	}
 	return pos - start
