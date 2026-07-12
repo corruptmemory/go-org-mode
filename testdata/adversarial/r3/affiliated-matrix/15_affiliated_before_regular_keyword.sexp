@@ -1,1 +1,1 @@
-(document (section (keyword :key "TITLE" :value "Named title keyword") (paragraph (plain-text "Paragraph after title."))))
+(document (section (keyword :name "title-name" :key "TITLE" :value "Named title keyword") (paragraph (plain-text "Paragraph after title."))))

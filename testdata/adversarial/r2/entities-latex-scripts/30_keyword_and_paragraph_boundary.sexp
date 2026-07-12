@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Paragraph") (entity :name "beta") (plain-text "x and") (latex-fragment :value "\\(n\\)") (subscript (plain-text "i")) (plain-text "after keyword."))))
+(document (section (paragraph :caption ((entity :name "alpha") (plain-text "x and") (latex-fragment :value "$m$") (superscript (plain-text "2")) (plain-text "stay keyword text")) (plain-text "Paragraph") (entity :name "beta") (plain-text "x and") (latex-fragment :value "\\(n\\)") (subscript (plain-text "i")) (plain-text "after keyword."))))

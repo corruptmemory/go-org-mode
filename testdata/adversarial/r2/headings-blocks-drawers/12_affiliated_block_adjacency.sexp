@@ -1,2 +1,2 @@
-(document (heading :level 1 :title ((plain-text "Affiliated block adjacency")) (section (src-block :language "emacs-lisp" :value "(message \"hi\")
+(document (heading :level 1 :title ((plain-text "Affiliated block adjacency")) (section (src-block :name "src-name" :caption ((plain-text "Caption one")) :language "emacs-lisp" :value "(message \"hi\")
 ") (paragraph (plain-text "After block.")))))

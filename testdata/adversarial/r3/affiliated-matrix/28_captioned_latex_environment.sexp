@@ -1,4 +1,4 @@
-(document (section (latex-environment :value "\\begin{equation}
+(document (section (latex-environment :name "eq-env" :caption ((plain-text "Equation caption")) :value "\\begin{equation}
 x=1
 \\end{equation}
 ")))

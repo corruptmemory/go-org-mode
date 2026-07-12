@@ -1,1 +1,1 @@
-(document (heading :level 1 :todo "TODO" :title ((plain-text "Planned")) (section (paragraph (plain-text "DEADLINE:") (timestamp :type active :raw-value "<2026-07-12 Sun>") (plain-text "Body.")))))
+(document (heading :level 1 :todo "TODO" :title ((plain-text "Planned")) (section (paragraph :name "planning-name" (plain-text "DEADLINE:") (timestamp :type active :raw-value "<2026-07-12 Sun>") (plain-text "Body.")))))

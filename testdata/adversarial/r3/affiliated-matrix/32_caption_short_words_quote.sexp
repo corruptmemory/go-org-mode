@@ -1,1 +1,1 @@
-(document (section (quote-block (paragraph (plain-text "Quoted body.")))))
+(document (section (quote-block :caption ((plain-text "Quote caption with a spaced short form")) (paragraph (plain-text "Quoted body.")))))

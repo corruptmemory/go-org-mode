@@ -1,1 +1,1 @@
-(document (section (footnote-definition :label "aff" (paragraph (plain-text "Footnote body with") (bold (plain-text "bold")) (plain-text ". Paragraph with") (footnote-reference :label "aff") (plain-text ".")))))
+(document (section (footnote-definition :name "footnote-def-name" :label "aff" (paragraph (plain-text "Footnote body with") (bold (plain-text "bold")) (plain-text ". Paragraph with") (footnote-reference :label "aff") (plain-text ".")))))

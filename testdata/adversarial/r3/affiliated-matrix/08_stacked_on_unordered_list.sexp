@@ -1,1 +1,1 @@
-(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "item one"))) (item :bullet "- " (paragraph (plain-text "item two with") (link :subtype regular :type https :path "//example.com" :desc ((plain-text "link"))))))))
+(document (section (plain-list :name "list-name" :caption ((plain-text "List caption")) :type unordered (item :bullet "- " (paragraph (plain-text "item one"))) (item :bullet "- " (paragraph (plain-text "item two with") (link :subtype regular :type https :path "//example.com" :desc ((plain-text "link"))))))))

@@ -272,17 +272,18 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 	pos := 0
 	paraStart := -1
 	paraEnd := 0
-	pendingAffiliated := false
+	pendingAffiliated := pendingAffiliatedStack{}
 	propertyDrawerAllowed := planningAllowed
 
 	clearPending := func() {
-		pendingAffiliated = false
+		pendingAffiliated = pendingAffiliatedStack{}
 	}
 	flushPara := func() {
 		if paraStart < 0 {
 			return
 		}
 		paragraph := &Paragraph{Objects: parseObjects(trimOrgSpace(body[paraStart:paraEnd]))}
+		attachAffiliated(paragraph, pendingAffiliated)
 		*children = append(*children, paragraph)
 		paraStart = -1
 		clearPending()
@@ -302,6 +303,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			propertyDrawerAllowed = false
 			flushPara()
 			pos = parsePlainList(children, body, source, pos)
+			attachAffiliatedToLast(children, pendingAffiliated)
 			clearPending()
 			continue
 		}
@@ -309,6 +311,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			propertyDrawerAllowed = false
 			flushPara()
 			pos = parseTable(children, body, source, pos)
+			attachAffiliatedToLast(children, pendingAffiliated)
 			clearPending()
 			continue
 		}
@@ -316,6 +319,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			propertyDrawerAllowed = false
 			flushPara()
 			pos = buildFootnoteDef(children, body, source, label, pos, pos+contentOff)
+			attachAffiliatedToLast(children, pendingAffiliated)
 			clearPending()
 			continue
 		}
@@ -339,7 +343,9 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				}
 				p = n2
 			}
-			*children = append(*children, &FixedWidth{Value: body[start:p]})
+			fixed := &FixedWidth{Value: body[start:p]}
+			attachAffiliated(fixed, pendingAffiliated)
+			*children = append(*children, fixed)
 			pos = p
 			clearPending()
 			continue
@@ -347,7 +353,9 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if isHorizontalRuleLine(line) {
 			propertyDrawerAllowed = false
 			flushPara()
-			*children = append(*children, &HorizontalRule{})
+			rule := &HorizontalRule{}
+			attachAffiliated(rule, pendingAffiliated)
+			*children = append(*children, rule)
 			pos = next
 			clearPending()
 			continue
@@ -368,7 +376,9 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			}
 			if afterEnd >= 0 {
 				flushPara()
-				*children = append(*children, buildBlock(body, source, btype, bparams, contentStart, contentEnd))
+				block := buildBlock(body, source, btype, bparams, contentStart, contentEnd)
+				attachAffiliated(block, pendingAffiliated)
+				*children = append(*children, block)
 				pos = afterEnd
 				clearPending()
 				continue
@@ -391,7 +401,9 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				isPropertyDrawer := propertyDrawerAllowed && equalCI(dname, "PROPERTIES")
 				propertyDrawerAllowed = false
 				flushPara()
-				*children = append(*children, buildDrawer(body, source, dname, contentStart, contentEnd, isPropertyDrawer))
+				drawer := buildDrawer(body, source, dname, contentStart, contentEnd, isPropertyDrawer)
+				attachAffiliated(drawer, pendingAffiliated)
+				*children = append(*children, drawer)
 				pos = afterEnd
 				clearPending()
 				continue
@@ -414,7 +426,9 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				if afterEnd == len(body) && bodyTrailingNewline {
 					value += "\n"
 				}
-				*children = append(*children, &LatexEnvironment{Value: value})
+				latex := &LatexEnvironment{Value: value}
+				attachAffiliated(latex, pendingAffiliated)
+				*children = append(*children, latex)
 				pos = afterEnd
 				clearPending()
 				continue
@@ -459,11 +473,10 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				}
 				if p < len(body) {
 					la, _ := nextLine(body, p)
-					isComment, _ := isCommentLine(la)
-					absorbed = !isBlankLine(la) && !isComment
+					absorbed = affiliatedStackCanAttachToLine(la)
 				}
 				if absorbed {
-					pendingAffiliated = true
+					pendingAffiliated = collectPendingAffiliated(body, pos, p)
 				} else {
 					if affiliatedStackShouldBeParagraph(body, pos, p) {
 						*children = append(*children, &Paragraph{Objects: parseObjects(trimOrgSpace(body[pos:p]))})
@@ -481,12 +494,14 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				continue
 			}
 			flushPara()
-			*children = append(*children, &Keyword{Key: strings.ToUpper(key), Value: value})
+			keyword := &Keyword{Key: strings.ToUpper(key), Value: value}
+			attachAffiliated(keyword, pendingAffiliated)
+			*children = append(*children, keyword)
 			clearPending()
 			pos = next
 			continue
 		}
-		if pendingAffiliated {
+		if pendingAffiliated.active {
 			// The metadata is canonical-invisible; the next real element consumes it.
 		}
 		propertyDrawerAllowed = false
@@ -497,6 +512,76 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		pos = next
 	}
 	flushPara()
+}
+
+type pendingAffiliatedStack struct {
+	active bool
+	Affiliated
+}
+
+type affiliatedNode interface {
+	affiliation() *Affiliated
+}
+
+func collectPendingAffiliated(body string, start int, end int) pendingAffiliatedStack {
+	pending := pendingAffiliatedStack{active: true}
+	for q := start; q < end; {
+		line, next := nextLine(body, q)
+		ok, key, value := parseKeywordLine(line)
+		if !ok {
+			q = next
+			continue
+		}
+		switch base := affiliatedKeywordBase(key); {
+		case isAffiliatedNameKeyword(base):
+			pending.HasName = true
+			pending.Name = value
+		case equalCI(base, "CAPTION"):
+			if !pending.HasCaption {
+				pending.HasCaption = true
+				pending.Caption = parseObjects(value)
+			}
+		}
+		q = next
+	}
+	return pending
+}
+
+func isAffiliatedNameKeyword(key string) bool {
+	for _, nameKey := range []string{"DATA", "LABEL", "NAME", "RESNAME", "SOURCE", "SRCNAME", "TBLNAME"} {
+		if equalCI(key, nameKey) {
+			return true
+		}
+	}
+	return false
+}
+
+func attachAffiliated(node Node, pending pendingAffiliatedStack) {
+	if !pending.active {
+		return
+	}
+	affiliated, ok := node.(affiliatedNode)
+	if !ok {
+		return
+	}
+	*affiliated.affiliation() = pending.Affiliated
+}
+
+func attachAffiliatedToLast(children *[]Node, pending pendingAffiliatedStack) {
+	if len(*children) == 0 {
+		return
+	}
+	attachAffiliated((*children)[len(*children)-1], pending)
+}
+
+func affiliatedStackCanAttachToLine(line string) bool {
+	if isBlankLine(line) {
+		return false
+	}
+	if ok, _ := isCommentLine(line); ok {
+		return false
+	}
+	return !isClockLine(line)
 }
 
 func buildBlock(body string, source string, btype string, params string, contentStart int, contentEnd int) *Block {
@@ -1106,10 +1191,7 @@ func isHorizontalRuleLine(line string) bool {
 }
 
 func isAffiliatedKeyword(key string) bool {
-	k := key
-	if idx := strings.IndexByte(k, '['); idx >= 0 {
-		k = k[:idx]
-	}
+	k := affiliatedKeywordBase(key)
 	if startsWithCI(k, "ATTR_") {
 		return true
 	}
@@ -1119,6 +1201,13 @@ func isAffiliatedKeyword(key string) bool {
 		}
 	}
 	return false
+}
+
+func affiliatedKeywordBase(key string) string {
+	if idx := strings.IndexByte(key, '['); idx >= 0 {
+		return key[:idx]
+	}
+	return key
 }
 
 func latexEnvBeginName(line string) string {

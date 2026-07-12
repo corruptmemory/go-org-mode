@@ -28,6 +28,7 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteByte(')')
 	case *Paragraph:
 		b.WriteString("(paragraph")
+		writeAffiliated(b, v.Affiliated)
 		writeInlineChildren(b, v.Objects)
 		b.WriteByte(')')
 	case *FixedWidth, *HorizontalRule:
@@ -66,7 +67,9 @@ func writeNode(b *strings.Builder, node Node) {
 	case *PlainText:
 		writePlainText(b, v.Text)
 	case *Keyword:
-		b.WriteString("(keyword :key ")
+		b.WriteString("(keyword")
+		writeAffiliated(b, v.Affiliated)
+		b.WriteString(" :key ")
 		writeQuoted(b, v.Key)
 		b.WriteString(" :value ")
 		writeQuoted(b, canonWhitespace(v.Value))
@@ -75,6 +78,7 @@ func writeNode(b *strings.Builder, node Node) {
 		writeBlock(b, v)
 	case *PropertyDrawer:
 		b.WriteString("(property-drawer")
+		writeAffiliated(b, v.Affiliated)
 		for _, prop := range v.Properties {
 			b.WriteByte(' ')
 			writeNode(b, prop)
@@ -87,14 +91,18 @@ func writeNode(b *strings.Builder, node Node) {
 		writeQuoted(b, canonWhitespace(v.Value))
 		b.WriteByte(')')
 	case *Drawer:
-		b.WriteString("(drawer :drawer-name ")
+		b.WriteString("(drawer")
+		writeAffiliated(b, v.Affiliated)
+		b.WriteString(" :drawer-name ")
 		writeQuoted(b, v.Name)
 		for _, child := range v.Children {
 			writeChild(b, child)
 		}
 		b.WriteByte(')')
 	case *PlainList:
-		b.WriteString("(plain-list :type ")
+		b.WriteString("(plain-list")
+		writeAffiliated(b, v.Affiliated)
+		b.WriteString(" :type ")
 		switch v.Type {
 		case ListTypeOrdered:
 			b.WriteString("ordered")
@@ -137,6 +145,7 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteByte(')')
 	case *Table:
 		b.WriteString("(table")
+		writeAffiliated(b, v.Affiliated)
 		for _, row := range v.Rows {
 			b.WriteByte(' ')
 			writeNode(b, row)
@@ -158,7 +167,9 @@ func writeNode(b *strings.Builder, node Node) {
 		writeInlineChildren(b, v.Objects)
 		b.WriteByte(')')
 	case *FootnoteDefinition:
-		b.WriteString("(footnote-definition :label ")
+		b.WriteString("(footnote-definition")
+		writeAffiliated(b, v.Affiliated)
+		b.WriteString(" :label ")
 		writeQuoted(b, v.Label)
 		for _, child := range v.Children {
 			writeChild(b, child)
@@ -214,7 +225,9 @@ func writeNode(b *strings.Builder, node Node) {
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
 	case *LatexEnvironment:
-		b.WriteString("(latex-environment :value ")
+		b.WriteString("(latex-environment")
+		writeAffiliated(b, v.Affiliated)
+		b.WriteString(" :value ")
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
 	case *Macro:
@@ -292,10 +305,23 @@ func writeInlineObjects(b *strings.Builder, objects []InlineObject) {
 	}
 }
 
+func writeAffiliated(b *strings.Builder, affiliated Affiliated) {
+	if affiliated.HasName {
+		b.WriteString(" :name ")
+		writeQuoted(b, canonWhitespace(affiliated.Name))
+	}
+	if affiliated.HasCaption {
+		b.WriteString(" :caption (")
+		writeInlineObjects(b, affiliated.Caption)
+		b.WriteByte(')')
+	}
+}
+
 func writeBlock(b *strings.Builder, block *Block) {
 	switch block.Type {
 	case "src":
 		b.WriteString("(src-block")
+		writeAffiliated(b, block.Affiliated)
 		if block.Parameter != "" {
 			b.WriteString(" :language ")
 			writeQuoted(b, block.Parameter)
@@ -304,11 +330,14 @@ func writeBlock(b *strings.Builder, block *Block) {
 		writeQuoted(b, block.Value)
 		b.WriteByte(')')
 	case "example":
-		b.WriteString("(example-block :value ")
+		b.WriteString("(example-block")
+		writeAffiliated(b, block.Affiliated)
+		b.WriteString(" :value ")
 		writeQuoted(b, block.Value)
 		b.WriteByte(')')
 	case "export":
 		b.WriteString("(export-block")
+		writeAffiliated(b, block.Affiliated)
 		if block.Parameter != "" {
 			b.WriteString(" :type ")
 			writeQuoted(b, block.Parameter)
@@ -318,24 +347,29 @@ func writeBlock(b *strings.Builder, block *Block) {
 		b.WriteByte(')')
 	case "quote":
 		b.WriteString("(quote-block")
+		writeAffiliated(b, block.Affiliated)
 		for _, child := range block.Children {
 			writeChild(b, child)
 		}
 		b.WriteByte(')')
 	case "center":
 		b.WriteString("(center-block")
+		writeAffiliated(b, block.Affiliated)
 		for _, child := range block.Children {
 			writeChild(b, child)
 		}
 		b.WriteByte(')')
 	case "verse":
 		b.WriteString("(verse-block")
+		writeAffiliated(b, block.Affiliated)
 		for _, child := range block.Children {
 			writeChild(b, child)
 		}
 		b.WriteByte(')')
 	default:
-		b.WriteString("(special-block :type ")
+		b.WriteString("(special-block")
+		writeAffiliated(b, block.Affiliated)
+		b.WriteString(" :type ")
 		writeQuoted(b, block.Type)
 		for _, child := range block.Children {
 			writeChild(b, child)

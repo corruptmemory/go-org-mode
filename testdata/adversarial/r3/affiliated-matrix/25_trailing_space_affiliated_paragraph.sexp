@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Paragraph after trailing whitespace."))))
+(document (section (paragraph :name "spaced-name" :caption ((plain-text "Caption with trailing spaces")) (plain-text "Paragraph after trailing whitespace."))))

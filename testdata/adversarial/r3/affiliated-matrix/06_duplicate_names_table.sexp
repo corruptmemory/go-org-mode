@@ -1,1 +1,1 @@
-(document (section (table (table-row (table-cell (plain-text "k")) (table-cell (plain-text "v"))) (table-row :type rule) (table-row (table-cell (plain-text "a")) (table-cell (plain-text "b"))))))
+(document (section (table :name "legacy-name" (table-row (table-cell (plain-text "k")) (table-cell (plain-text "v"))) (table-row :type rule) (table-row (table-cell (plain-text "a")) (table-cell (plain-text "b"))))))

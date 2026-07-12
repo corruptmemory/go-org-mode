@@ -1,1 +1,1 @@
-(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "first")))) (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "second"))))))
+(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "first")))) (plain-list :name "second-list-name" :type unordered (item :bullet "- " (paragraph (plain-text "second"))))))

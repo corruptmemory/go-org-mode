@@ -16,6 +16,17 @@ type InlineObject interface {
 	inlineObject()
 }
 
+type Affiliated struct {
+	HasName    bool
+	Name       string
+	HasCaption bool
+	Caption    []InlineObject
+}
+
+func (a *Affiliated) affiliation() *Affiliated {
+	return a
+}
+
 // Document is the root of a parsed Org document.
 type Document struct {
 	Children []Node
@@ -47,6 +58,7 @@ func (*Section) elementNode() {}
 
 // Paragraph is a run of prose parsed into inline objects.
 type Paragraph struct {
+	Affiliated
 	Objects []InlineObject
 }
 
@@ -54,13 +66,16 @@ func (*Paragraph) orgNode()     {}
 func (*Paragraph) elementNode() {}
 
 type FixedWidth struct {
+	Affiliated
 	Value string
 }
 
 func (*FixedWidth) orgNode()     {}
 func (*FixedWidth) elementNode() {}
 
-type HorizontalRule struct{}
+type HorizontalRule struct {
+	Affiliated
+}
 
 func (*HorizontalRule) orgNode()     {}
 func (*HorizontalRule) elementNode() {}
@@ -130,6 +145,7 @@ func (*Code) orgNode()      {}
 func (*Code) inlineObject() {}
 
 type Keyword struct {
+	Affiliated
 	Key   string
 	Value string
 }
@@ -138,6 +154,7 @@ func (*Keyword) orgNode()     {}
 func (*Keyword) elementNode() {}
 
 type Block struct {
+	Affiliated
 	Type      string
 	Parameter string
 	Value     string
@@ -148,6 +165,7 @@ func (*Block) orgNode()     {}
 func (*Block) elementNode() {}
 
 type PropertyDrawer struct {
+	Affiliated
 	Properties []*NodeProperty
 }
 
@@ -163,6 +181,7 @@ func (*NodeProperty) orgNode()     {}
 func (*NodeProperty) elementNode() {}
 
 type Drawer struct {
+	Affiliated
 	Name     string
 	Children []Node
 }
@@ -188,6 +207,7 @@ const (
 )
 
 type PlainList struct {
+	Affiliated
 	Type  ListType
 	Items []*Item
 }
@@ -207,6 +227,7 @@ func (*Item) orgNode()     {}
 func (*Item) elementNode() {}
 
 type Table struct {
+	Affiliated
 	Rows []*TableRow
 }
 
@@ -235,6 +256,7 @@ func (*FootnoteReference) orgNode()      {}
 func (*FootnoteReference) inlineObject() {}
 
 type FootnoteDefinition struct {
+	Affiliated
 	Label    string
 	Children []Node
 }
@@ -309,6 +331,7 @@ func (*LatexFragment) orgNode()      {}
 func (*LatexFragment) inlineObject() {}
 
 type LatexEnvironment struct {
+	Affiliated
 	Value string
 }
 

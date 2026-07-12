@@ -1,1 +1,1 @@
-(document (section (table (table-row (table-cell (plain-text "A")) (table-cell (plain-text "B"))) (table-row :type rule) (table-row (table-cell (plain-text "x")) (table-cell (plain-text "y"))))))
+(document (section (table :caption ((plain-text "Lowercase short caption")) (table-row (table-cell (plain-text "A")) (table-cell (plain-text "B"))) (table-row :type rule) (table-row (table-cell (plain-text "x")) (table-cell (plain-text "y"))))))

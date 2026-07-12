@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Paragraph after caption with") (bold (plain-text "body")) (plain-text "text."))))
+(document (section (paragraph :caption ((plain-text "Long caption with") (bold (plain-text "bold")) (plain-text ",") (italic (plain-text "italic")) (plain-text ",") (link :subtype regular :type https :path "//example.com" :desc ((plain-text "link"))) (plain-text ", and") (entity :name "alpha") (plain-text ".")) (plain-text "Paragraph after caption with") (bold (plain-text "body")) (plain-text "text."))))

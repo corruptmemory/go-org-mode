@@ -1,1 +1,1 @@
-(document (section (table (table-row (table-cell (plain-text "h"))) (table-row :type rule) (table-row (table-cell (plain-text "v"))))))
+(document (section (table :name "spaced-short-table" :caption ((plain-text "Caption in the middle of a stack")) (table-row (table-cell (plain-text "h"))) (table-row :type rule) (table-row (table-cell (plain-text "v"))))))

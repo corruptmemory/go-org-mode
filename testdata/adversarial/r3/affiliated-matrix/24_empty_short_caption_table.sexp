@@ -1,1 +1,1 @@
-(document (section (table (table-row (table-cell (plain-text "only"))) (table-row (table-cell (plain-text "row"))))))
+(document (section (table :caption ((plain-text "Empty short caption long text")) (table-row (table-cell (plain-text "only"))) (table-row (table-cell (plain-text "row"))))))

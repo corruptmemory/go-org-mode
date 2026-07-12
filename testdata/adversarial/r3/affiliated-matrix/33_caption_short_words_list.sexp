@@ -1,1 +1,1 @@
-(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "alpha"))) (item :bullet "- " (paragraph (plain-text "beta"))))))
+(document (section (plain-list :caption ((plain-text "List caption with a spaced short form")) :type unordered (item :bullet "- " (paragraph (plain-text "alpha"))) (item :bullet "- " (paragraph (plain-text "beta"))))))

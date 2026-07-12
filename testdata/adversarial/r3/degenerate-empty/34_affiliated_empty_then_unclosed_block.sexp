@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "#+begin") (subscript (plain-text "src")) (plain-text "body"))))
+(document (section (paragraph :caption () (plain-text "#+begin") (subscript (plain-text "src")) (plain-text "body"))))

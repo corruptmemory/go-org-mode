@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Heading")) (section (paragraph (plain-text "Paragraph under heading.")))))
+(document (heading :level 1 :title ((plain-text "Heading")) (section (paragraph :caption ((plain-text "Long cap with") (italic (plain-text "markup"))) (plain-text "Paragraph under heading.")))))

@@ -47,6 +47,17 @@ Mirrors the title/desc joining in dump.jai (space between, none before first)."
   (mapconcat (lambda (c) (let ((s (org-oracle--node c))) (if s (concat " " s) "")))
              (org-element-contents n) ""))
 
+(defun org-oracle--affiliated-attrs (n)
+  "Return canonical affiliated attributes for element N."
+  (let ((name    (org-element-property :name n))
+        (caption (org-element-property :caption n))
+        (out     ""))
+    (when name
+      (setq out (concat out " :name " (org-oracle--quote (org-oracle--canon name)))))
+    (when caption
+      (setq out (concat out " :caption (" (org-oracle--inline (caar caption)) ")")))
+    out))
+
 (defun org-oracle--headline (n)
   (let ((level (org-element-property :level n))
         (todo  (org-element-property :todo-keyword n))
@@ -107,7 +118,8 @@ Mirrors the title/desc joining in dump.jai (space between, none before first)."
     (pcase (org-element-type n)
       ('org-data       (concat "(document" (org-oracle--contents n) ")"))
       ('section        (concat "(section" (org-oracle--contents n) ")"))
-      ('paragraph      (concat "(paragraph" (org-oracle--contents n) ")"))
+      ('paragraph      (concat "(paragraph" (org-oracle--affiliated-attrs n)
+                               (org-oracle--contents n) ")"))
       ('subscript      (concat "(subscript" (org-oracle--contents n) ")"))
       ('superscript    (concat "(superscript" (org-oracle--contents n) ")"))
       ('entity         (format "(entity :name %s)" (org-oracle--quote (org-element-property :name n))))
@@ -115,41 +127,56 @@ Mirrors the title/desc joining in dump.jai (space between, none before first)."
       ('italic         (concat "(italic" (org-oracle--contents n) ")"))
       ('underline      (concat "(underline" (org-oracle--contents n) ")"))
       ('strike-through (concat "(strike-through" (org-oracle--contents n) ")"))
-      ('keyword        (format "(keyword :key %s :value %s)"
-                               (org-oracle--quote (org-element-property :key n))
-                               (org-oracle--quote (org-oracle--canon (org-element-property :value n)))))
+      ('keyword        (concat "(keyword" (org-oracle--affiliated-attrs n)
+                               " :key " (org-oracle--quote (org-element-property :key n))
+                               " :value " (org-oracle--quote (org-oracle--canon (org-element-property :value n))) ")"))
       ('src-block      (let ((lang (org-element-property :language n)))
                          (concat "(src-block"
+                                 (org-oracle--affiliated-attrs n)
                                  (if (and lang (> (length lang) 0))
                                      (concat " :language " (org-oracle--quote lang)) "")
                                  " :value " (org-oracle--quote (or (org-element-property :value n) "")) ")")))
-      ('example-block  (concat "(example-block :value "
+      ('example-block  (concat "(example-block"
+                               (org-oracle--affiliated-attrs n)
+                               " :value "
                                (org-oracle--quote (or (org-element-property :value n) "")) ")"))
       ('export-block   (let ((ty (org-element-property :type n)))
                          (concat "(export-block"
+                                 (org-oracle--affiliated-attrs n)
                                  (if (and ty (> (length ty) 0))
                                      (concat " :type " (org-oracle--quote ty)) "")
                                  " :value " (org-oracle--quote (or (org-element-property :value n) "")) ")")))
-      ('property-drawer (concat "(property-drawer" (org-oracle--contents n) ")"))
+      ('property-drawer (concat "(property-drawer" (org-oracle--affiliated-attrs n)
+                                (org-oracle--contents n) ")"))
       ('node-property  (format "(node-property :key %s :value %s)"
                                (org-oracle--quote (org-element-property :key n))
                                (org-oracle--quote (org-oracle--canon (or (org-element-property :value n) "")))))
-      ('drawer         (concat "(drawer :drawer-name "
+      ('drawer         (concat "(drawer"
+                               (org-oracle--affiliated-attrs n)
+                               " :drawer-name "
                                (org-oracle--quote (org-element-property :drawer-name n))
                                (org-oracle--contents n) ")"))
-      ('quote-block    (concat "(quote-block" (org-oracle--contents n) ")"))
-      ('center-block   (concat "(center-block" (org-oracle--contents n) ")"))
-      ('verse-block    (concat "(verse-block" (org-oracle--contents n) ")"))
-      ('special-block  (concat "(special-block :type "
+      ('quote-block    (concat "(quote-block" (org-oracle--affiliated-attrs n)
+                               (org-oracle--contents n) ")"))
+      ('center-block   (concat "(center-block" (org-oracle--affiliated-attrs n)
+                               (org-oracle--contents n) ")"))
+      ('verse-block    (concat "(verse-block" (org-oracle--affiliated-attrs n)
+                               (org-oracle--contents n) ")"))
+      ('special-block  (concat "(special-block"
+                               (org-oracle--affiliated-attrs n)
+                               " :type "
                                (org-oracle--quote (org-element-property :type n))
                                (org-oracle--contents n) ")"))
       ('code           (format "(code %s)" (org-oracle--quote (org-element-property :value n))))
       ('verbatim       (format "(verbatim %s)" (org-oracle--quote (org-element-property :value n))))
-      ('plain-list     (concat "(plain-list :type "
+      ('plain-list     (concat "(plain-list"
+                               (org-oracle--affiliated-attrs n)
+                               " :type "
                                (symbol-name (org-element-property :type n))
                                (org-oracle--contents n) ")"))
       ('item           (org-oracle--item n))
-      ('table          (concat "(table" (org-oracle--contents n) ")"))
+      ('table          (concat "(table" (org-oracle--affiliated-attrs n)
+                               (org-oracle--contents n) ")"))
       ('table-row      (if (eq (org-element-property :type n) 'rule)
                            "(table-row :type rule)"
                          (concat "(table-row" (org-oracle--contents n) ")")))
@@ -161,7 +188,9 @@ Mirrors the title/desc joining in dump.jai (space between, none before first)."
                                      (concat " :label " (org-oracle--quote label)) "")
                                  (org-oracle--contents n) ")")))
       ('footnote-definition
-                       (concat "(footnote-definition :label "
+                       (concat "(footnote-definition"
+                               (org-oracle--affiliated-attrs n)
+                               " :label "
                                (org-oracle--quote (org-element-property :label n))
                                (org-oracle--contents n) ")"))
       ('target         (format "(target :value %s)"
@@ -175,8 +204,10 @@ Mirrors the title/desc joining in dump.jai (space between, none before first)."
                                (org-oracle--quote (org-element-property :raw-value n))))
       ('latex-fragment (format "(latex-fragment :value %s)"
                                (org-oracle--quote (org-element-property :value n))))
-      ('latex-environment (format "(latex-environment :value %s)"
-                                  (org-oracle--quote (org-element-property :value n))))
+      ('latex-environment (concat "(latex-environment"
+                                  (org-oracle--affiliated-attrs n)
+                                  " :value "
+                                  (org-oracle--quote (org-element-property :value n)) ")"))
       ('macro          (let* ((key  (org-element-property :key n))
                              (args (org-element-property :args n))
                              (out  (format "(macro :key %s" (org-oracle--quote key))))

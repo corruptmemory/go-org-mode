@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Heading")) (section (drawer :drawer-name "PROPERTIES" (paragraph (plain-text ":CUSTOM") (subscript (plain-text "ID")) (plain-text ": h1"))) (paragraph (plain-text "Body.")))))
+(document (heading :level 1 :title ((plain-text "Heading")) (section (drawer :name "props-name" :drawer-name "PROPERTIES" (paragraph (plain-text ":CUSTOM") (subscript (plain-text "ID")) (plain-text ": h1"))) (paragraph (plain-text "Body.")))))

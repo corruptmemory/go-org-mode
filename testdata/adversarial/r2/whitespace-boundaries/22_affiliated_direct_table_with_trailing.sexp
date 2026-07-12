@@ -1,1 +1,1 @@
-(document (section (table (table-row (table-cell (plain-text "h")) (table-cell (plain-text "i"))) (table-row :type rule) (table-row (table-cell (plain-text "7")) (table-cell (plain-text "8")))) (paragraph (plain-text "Paragraph after table."))))
+(document (section (table :name "tbl-direct" :caption ((plain-text "Directly attached")) (table-row (table-cell (plain-text "h")) (table-cell (plain-text "i"))) (table-row :type rule) (table-row (table-cell (plain-text "7")) (table-cell (plain-text "8")))) (paragraph (plain-text "Paragraph after table."))))
