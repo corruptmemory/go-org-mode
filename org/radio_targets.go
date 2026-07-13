@@ -248,12 +248,13 @@ func activateRadioTargetsInPlainText(pt *PlainText, patterns []radioPattern) []I
 			i++
 			continue
 		}
-		appendPlainTextSegment(&out, raw[segStart:i])
+		appendPlainTextSegment(&out, raw[segStart:i], pt.Begin+segStart)
 		match := raw[i : i+consumed]
 		out = append(out, &Link{
+			Span:        noContentSpan(pt.Begin+i, pt.Begin+i+consumed),
 			Subtype:     LinkPlain,
 			Path:        match,
-			Description: []InlineObject{makePlainText(match)},
+			Description: []InlineObject{makePlainText(match, pt.Begin+i)},
 			Raw:         match,
 		})
 		i += consumed
@@ -263,7 +264,7 @@ func activateRadioTargetsInPlainText(pt *PlainText, patterns []radioPattern) []I
 	if !matched {
 		return []InlineObject{pt}
 	}
-	appendPlainTextSegment(&out, raw[segStart:])
+	appendPlainTextSegment(&out, raw[segStart:], pt.Begin+segStart)
 	return out
 }
 
@@ -316,11 +317,11 @@ func matchASCIIInsensitive(text string, start int, pattern string) bool {
 	return true
 }
 
-func appendPlainTextSegment(out *[]InlineObject, raw string) {
+func appendPlainTextSegment(out *[]InlineObject, raw string, begin int) {
 	if raw == "" || canonWhitespace(raw) == "" {
 		return
 	}
-	*out = append(*out, makePlainText(raw))
+	*out = append(*out, makePlainText(raw, begin))
 }
 
 func plainTextRaw(pt *PlainText) string {

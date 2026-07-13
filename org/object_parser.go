@@ -31,23 +31,23 @@ var defaultObjectParseOptions = objectParseOptions{
 	allowFootnotes:  true,
 }
 
-func parseObjects(text string) []InlineObject {
-	return parseObjectsWithOptions(text, defaultObjectParseOptions)
+func parseObjects(text string, base int) []InlineObject {
+	return parseObjectsWithOptions(text, base, defaultObjectParseOptions)
 }
 
-func parseLinkDescriptionObjects(text string) []InlineObject {
+func parseLinkDescriptionObjects(text string, base int) []InlineObject {
 	opts := defaultObjectParseOptions
 	opts.allowTargets = false
 	opts.allowTimestamps = false
 	opts.allowFootnotes = false
-	return parseObjectsWithOptions(text, opts)
+	return parseObjectsWithOptions(text, base, opts)
 }
 
-func parseTableCellObjects(text string) []InlineObject {
-	return parseObjectsWithOptions(text, defaultObjectParseOptions)
+func parseTableCellObjects(text string, base int) []InlineObject {
+	return parseObjectsWithOptions(text, base, defaultObjectParseOptions)
 }
 
-func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObject {
+func parseObjectsWithOptions(text string, base int, opts objectParseOptions) []InlineObject {
 	var out []InlineObject
 	if text == "" {
 		return out
@@ -55,10 +55,10 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 
 	runStart := 0
 	for i := 0; i < len(text); {
-		consumed, obj := tryObject(text, i, opts)
+		consumed, obj := tryObject(text, i, base, opts)
 		if consumed > 0 {
 			if i > runStart {
-				out = append(out, makePlainText(text[runStart:i]))
+				out = append(out, makePlainText(text[runStart:i], base+runStart))
 			}
 			out = append(out, obj)
 			i += consumed
@@ -68,12 +68,16 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 		}
 	}
 	if runStart < len(text) {
-		out = append(out, makePlainText(text[runStart:]))
+		out = append(out, makePlainText(text[runStart:], base+runStart))
 	}
 
 	if len(out) > 0 {
 		if pt, ok := out[0].(*PlainText); ok {
+			trimmed := leadingOrgWhitespaceBytes(pt.Raw)
+			pt.Raw = pt.Raw[trimmed:]
 			pt.Text = trimOrgLeft(pt.Text)
+			pt.Begin += trimmed
+			pt.PostAffiliated = pt.Begin
 			if pt.Text == "" {
 				out = out[1:]
 			}
@@ -81,6 +85,9 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 	}
 	if len(out) > 0 {
 		if pt, ok := out[len(out)-1].(*PlainText); ok {
+			trimmed := trailingOrgWhitespaceBytes(pt.Raw)
+			pt.Raw = pt.Raw[:len(pt.Raw)-trimmed]
+			pt.End -= trimmed
 			pt.Text = trimOrgRight(pt.Text)
 			if pt.Text == "" {
 				out = out[:len(out)-1]
@@ -91,14 +98,23 @@ func parseObjectsWithOptions(text string, opts objectParseOptions) []InlineObjec
 	return out
 }
 
-func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) {
+func tryObject(text string, i int, base int, opts objectParseOptions) (int, InlineObject) {
+	consumed, obj := tryObjectTight(text, i, base, opts)
+	if consumed == 0 {
+		return 0, nil
+	}
+	setObjectPostBlank(obj, text, i, consumed, base)
+	return consumed, obj
+}
+
+func tryObjectTight(text string, i int, base int, opts objectParseOptions) (int, InlineObject) {
 	switch text[i] {
 	case '[':
 		if consumed, obj := tryStatisticsCookie(text, i); consumed > 0 {
 			return consumed, obj
 		}
 		if opts.allowFootnotes {
-			if consumed, obj := tryFootnoteRef(text, i, opts); consumed > 0 {
+			if consumed, obj := tryFootnoteRef(text, i, base, opts); consumed > 0 {
 				return consumed, obj
 			}
 		}
@@ -144,34 +160,40 @@ func tryObject(text string, i int, opts objectParseOptions) (int, InlineObject) 
 			return consumed, obj
 		}
 	}
-	if consumed, obj := tryLink(text, i); consumed > 0 {
+	if consumed, obj := tryLink(text, i, base); consumed > 0 {
 		return consumed, obj
 	}
 	if text[i] == '_' {
-		if consumed, obj := tryMarkup(text, i, markupUnderline, opts); consumed > 0 {
+		if consumed, obj := tryMarkup(text, i, base, markupUnderline, opts); consumed > 0 {
 			return consumed, obj
 		}
 	}
 	if text[i] == '_' || text[i] == '^' {
-		if consumed, obj := trySubsuperscript(text, i, opts); consumed > 0 {
+		if consumed, obj := trySubsuperscript(text, i, base, opts); consumed > 0 {
 			return consumed, obj
 		}
 	}
 	if kind, ok := kindForMarker(text[i]); ok {
-		return tryMarkup(text, i, kind, opts)
+		return tryMarkup(text, i, base, kind, opts)
 	}
 	return 0, nil
 }
 
-func trySubsuperscript(text string, i int, opts objectParseOptions) (int, InlineObject) {
+func trySubsuperscript(text string, i int, base int, opts objectParseOptions) (int, InlineObject) {
 	if i == 0 || prevRuneIsOrgWhitespace(text, i) || i+1 >= len(text) {
 		return 0, nil
 	}
-	make := func(content string) InlineObject {
+	make := func(content string, contentStart int, contentEnd int, tightEnd int) InlineObject {
 		if text[i] == '_' {
-			return &Subscript{Children: parseObjectsWithOptions(content, opts)}
+			return &Subscript{
+				Span:     spanWithContents(base+i, base+contentStart, base+contentEnd, base+tightEnd),
+				Children: parseObjectsWithOptions(content, base+contentStart, opts),
+			}
 		}
-		return &Superscript{Children: parseObjectsWithOptions(content, opts)}
+		return &Superscript{
+			Span:     spanWithContents(base+i, base+contentStart, base+contentEnd, base+tightEnd),
+			Children: parseObjectsWithOptions(content, base+contentStart, opts),
+		}
 	}
 	p := i + 1
 	if text[p] == '{' {
@@ -179,7 +201,7 @@ func trySubsuperscript(text string, i int, opts objectParseOptions) (int, Inline
 		if q < 0 {
 			return 0, nil
 		}
-		return q + 1 - i, make(text[p+1 : q])
+		return q + 1 - i, make(text[p+1:q], p+1, q, q+1)
 	}
 	if text[p] == '(' {
 		q := p + 1
@@ -189,10 +211,10 @@ func trySubsuperscript(text string, i int, opts objectParseOptions) (int, Inline
 		if q >= len(text) || text[q] != ')' {
 			return 0, nil
 		}
-		return q + 1 - i, make(text[p : q+1])
+		return q + 1 - i, make(text[p:q+1], p, q+1, q+1)
 	}
 	if text[p] == '*' {
-		return p + 1 - i, make(text[p : p+1])
+		return p + 1 - i, make(text[p:p+1], p, p+1, p+1)
 	}
 	q := p
 	if text[q] == '+' || text[q] == '-' {
@@ -217,7 +239,7 @@ func trySubsuperscript(text string, i int, opts objectParseOptions) (int, Inline
 	if q <= runStart {
 		return 0, nil
 	}
-	return q - i, make(text[i+1 : q])
+	return q - i, make(text[i+1:q], i+1, q, q)
 }
 
 func findBalancedScriptBrace(text string, open int) int {
@@ -245,7 +267,7 @@ func findBalancedScriptBrace(text string, open int) int {
 	return -1
 }
 
-func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObject) {
+func tryFootnoteRef(text string, i int, base int, opts objectParseOptions) (int, InlineObject) {
 	if i+3 >= len(text) || text[i:i+4] != "[fn:" {
 		return 0, nil
 	}
@@ -260,7 +282,7 @@ func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObj
 		if label == "" {
 			return 0, nil
 		}
-		return p + 1 - i, &FootnoteReference{Label: label}
+		return p + 1 - i, &FootnoteReference{Span: noContentSpan(base+i, base+p+1), Label: label}
 	}
 	if text[p] == ':' {
 		defStart := p + 1
@@ -280,7 +302,11 @@ func tryFootnoteRef(text string, i int, opts objectParseOptions) (int, InlineObj
 		if q >= len(text) {
 			return 0, nil
 		}
-		return q + 1 - i, &FootnoteReference{Label: label, Children: parseObjectsWithOptions(text[defStart:q], opts)}
+		return q + 1 - i, &FootnoteReference{
+			Span:     spanWithContents(base+i, base+defStart, base+q, base+q+1),
+			Label:    label,
+			Children: parseObjectsWithOptions(text[defStart:q], base+defStart, opts),
+		}
 	}
 	return 0, nil
 }
@@ -746,9 +772,9 @@ func dollarPostOK(c byte) bool {
 	}
 }
 
-func tryLink(text string, i int) (int, InlineObject) {
+func tryLink(text string, i int, base int) (int, InlineObject) {
 	if text[i] == '[' && i+1 < len(text) && text[i+1] == '[' {
-		if consumed, obj := tryRegularLink(text, i); consumed > 0 {
+		if consumed, obj := tryRegularLink(text, i, base); consumed > 0 {
 			return consumed, obj
 		}
 	}
@@ -765,7 +791,7 @@ func tryLink(text string, i int) (int, InlineObject) {
 	return 0, nil
 }
 
-func tryRegularLink(text string, i int) (int, InlineObject) {
+func tryRegularLink(text string, i int, base int) (int, InlineObject) {
 	p := i + 2
 	pathEnd := -1
 	for j := p; j < len(text); {
@@ -810,7 +836,7 @@ func tryRegularLink(text string, i int) (int, InlineObject) {
 			}
 			link := makeLink(LinkRegular, whole, text[i:q+2])
 			link.HasDescription = true
-			link.Description = parseLinkDescriptionObjects(text[descStart:q])
+			link.Description = parseLinkDescriptionObjects(text[descStart:q], base+descStart)
 			return q + 2 - i, link
 		}
 		q++
@@ -1016,7 +1042,7 @@ func matchLinkScheme(s string) (ok bool, isFile bool) {
 	return false, false
 }
 
-func tryMarkup(text string, i int, kind markupKind, opts objectParseOptions) (int, InlineObject) {
+func tryMarkup(text string, i int, base int, kind markupKind, opts objectParseOptions) (int, InlineObject) {
 	if i > 0 && !isPreChar(text[i-1]) {
 		return 0, nil
 	}
@@ -1033,27 +1059,27 @@ func tryMarkup(text string, i int, kind markupKind, opts objectParseOptions) (in
 			continue
 		}
 		contents := text[i+1 : j]
-		return j + 1 - i, makeMarkupObject(kind, contents, opts)
+		return j + 1 - i, makeMarkupObject(kind, contents, base+i, base+i+1, base+j, base+j+1, opts)
 	}
 	return 0, nil
 }
 
-func makeMarkupObject(kind markupKind, contents string, opts objectParseOptions) InlineObject {
+func makeMarkupObject(kind markupKind, contents string, begin int, contentsBegin int, contentsEnd int, tightEnd int, opts objectParseOptions) InlineObject {
 	switch kind {
 	case markupBold:
-		return &Bold{Children: parseObjectsWithOptions(contents, opts)}
+		return &Bold{Span: spanWithContents(begin, contentsBegin, contentsEnd, tightEnd), Children: parseObjectsWithOptions(contents, contentsBegin, opts)}
 	case markupItalic:
-		return &Italic{Children: parseObjectsWithOptions(contents, opts)}
+		return &Italic{Span: spanWithContents(begin, contentsBegin, contentsEnd, tightEnd), Children: parseObjectsWithOptions(contents, contentsBegin, opts)}
 	case markupUnderline:
-		return &Underline{Children: parseObjectsWithOptions(contents, opts)}
+		return &Underline{Span: spanWithContents(begin, contentsBegin, contentsEnd, tightEnd), Children: parseObjectsWithOptions(contents, contentsBegin, opts)}
 	case markupStrikeThrough:
-		return &StrikeThrough{Children: parseObjectsWithOptions(contents, opts)}
+		return &StrikeThrough{Span: spanWithContents(begin, contentsBegin, contentsEnd, tightEnd), Children: parseObjectsWithOptions(contents, contentsBegin, opts)}
 	case markupVerbatim:
-		return &Verbatim{Text: contents}
+		return &Verbatim{Span: noContentSpan(begin, tightEnd), Text: contents}
 	case markupCode:
-		return &Code{Text: contents}
+		return &Code{Span: noContentSpan(begin, tightEnd), Text: contents}
 	default:
-		return &PlainText{Text: contents}
+		return makePlainText(contents, contentsBegin)
 	}
 }
 
@@ -1103,8 +1129,70 @@ func collapsePlainWhitespace(s string) string {
 	return b.String()
 }
 
-func makePlainText(raw string) *PlainText {
-	return &PlainText{Text: collapsePlainWhitespace(raw), Raw: raw}
+func makePlainText(raw string, begin int) *PlainText {
+	return &PlainText{
+		Span: noContentSpan(begin, begin+len(raw)),
+		Text: collapsePlainWhitespace(raw),
+		Raw:  raw,
+	}
+}
+
+func noContentSpan(begin int, end int) Span {
+	return Span{
+		Begin:          begin,
+		End:            end,
+		ContentsBegin:  -1,
+		ContentsEnd:    -1,
+		PostAffiliated: begin,
+	}
+}
+
+func spanWithContents(begin int, contentsBegin int, contentsEnd int, end int) Span {
+	return Span{
+		Begin:          begin,
+		End:            end,
+		ContentsBegin:  contentsBegin,
+		ContentsEnd:    contentsEnd,
+		PostAffiliated: begin,
+	}
+}
+
+func setObjectPostBlank(obj InlineObject, text string, i int, consumed int, base int) {
+	span := SpanOf(obj)
+	if span.ContentsBegin == 0 && span.ContentsEnd == 0 {
+		span.ContentsBegin = -1
+		span.ContentsEnd = -1
+	}
+	span.Begin = base + i
+	span.End = base + i + consumed
+	span.PostAffiliated = span.Begin
+	postBlank := objectPostBlankLen(text[i+consumed:])
+	span.End += postBlank
+	span.PostBlank = postBlank
+}
+
+func objectPostBlankLen(s string) int {
+	i := 0
+	for i < len(s) && (s[i] == ' ' || s[i] == '\t') {
+		i++
+	}
+	return i
+}
+
+func leadingOrgWhitespaceBytes(s string) int {
+	i := 0
+	for i < len(s) && isOrgWhitespace(s[i]) {
+		i++
+	}
+	return i
+}
+
+func trailingOrgWhitespaceBytes(s string) int {
+	i := len(s)
+	for i > 0 && isOrgWhitespace(s[i-1]) {
+		i--
+	}
+	return len(s) - i
 }
 
 func canonWhitespace(s string) string {
