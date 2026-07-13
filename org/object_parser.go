@@ -835,6 +835,7 @@ func tryRegularLink(text string, i int, base int) (int, InlineObject) {
 				continue
 			}
 			link := makeLink(LinkRegular, whole, text[i:q+2])
+			link.Span = spanWithContents(base+i, base+descStart, base+q, base+q+2)
 			link.HasDescription = true
 			link.Description = parseLinkDescriptionObjects(text[descStart:q], base+descStart)
 			return q + 2 - i, link

@@ -250,14 +250,18 @@ func activateRadioTargetsInPlainText(pt *PlainText, patterns []radioPattern) []I
 		}
 		appendPlainTextSegment(&out, raw[segStart:i], pt.Begin+segStart)
 		match := raw[i : i+consumed]
+		postBlank := objectPostBlankLen(raw[i+consumed:])
 		out = append(out, &Link{
-			Span:        noContentSpan(pt.Begin+i, pt.Begin+i+consumed),
+			Span:        spanWithContents(pt.Begin+i, pt.Begin+i, pt.Begin+i+consumed, pt.Begin+i+consumed+postBlank),
 			Subtype:     LinkPlain,
 			Path:        match,
 			Description: []InlineObject{makePlainText(match, pt.Begin+i)},
 			Raw:         match,
 		})
-		i += consumed
+		if postBlank > 0 {
+			SpanOf(out[len(out)-1]).PostBlank = postBlank
+		}
+		i += consumed + postBlank
 		segStart = i
 		matched = true
 	}
