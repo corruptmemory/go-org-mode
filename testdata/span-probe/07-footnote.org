@@ -1,0 +1,6 @@
+Text with a reference[fn:one] here.
+
+[fn:one] The definition body.
+Second line of definition.
+
+Paragraph after definition.

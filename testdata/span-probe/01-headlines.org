@@ -1,0 +1,12 @@
+* Top level
+Body of top.
+
+** Child one
+Child body.
+
+
+** Child two after two blanks
+* Second top, no body
+* Third top with trailing blanks
+
+

@@ -1,0 +1,8 @@
+- first item
+  continued indented paragraph line
+- second item
+  - nested child item
+    nested item body
+- third item after nest
+
+Trailing paragraph outside the list.
