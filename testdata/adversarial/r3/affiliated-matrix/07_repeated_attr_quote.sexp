@@ -1,1 +1,1 @@
-(document (section (quote-block (paragraph (plain-text "Quote body with") (bold (plain-text "markup")) (plain-text ".")))))
+(document :begin 0 :end 131 :contents-begin 0 :contents-end 131 (section :begin 0 :end 131 :contents-begin 0 :contents-end 131 (quote-block :begin 0 :end 131 :contents-begin 93 :contents-end 119 :post-affiliated 79 (paragraph :begin 93 :end 119 :contents-begin 93 :contents-end 119 (plain-text "Quote body with") (bold :begin 109 :end 117 :contents-begin 110 :contents-end 116 (plain-text "markup")) (plain-text ".")))))

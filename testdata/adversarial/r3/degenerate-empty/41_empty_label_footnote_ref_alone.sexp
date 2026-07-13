@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "[fn:]"))))
+(document :begin 0 :end 6 :contents-begin 0 :contents-end 6 (section :begin 0 :end 6 :contents-begin 0 :contents-end 6 (paragraph :begin 0 :end 6 :contents-begin 0 :contents-end 6 (plain-text "[fn:]"))))

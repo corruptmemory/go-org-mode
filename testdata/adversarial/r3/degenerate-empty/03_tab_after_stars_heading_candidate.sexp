@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "* Tabbed title maybe heading Body after tab heading candidate."))))
+(document :begin 0 :end 63 :contents-begin 0 :contents-end 63 (section :begin 0 :end 63 :contents-begin 0 :contents-end 63 (paragraph :begin 0 :end 63 :contents-begin 0 :contents-end 63 (plain-text "* Tabbed title maybe heading Body after tab heading candidate."))))

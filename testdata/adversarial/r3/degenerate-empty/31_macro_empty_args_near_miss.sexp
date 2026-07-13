@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Macros:") (macro :key "m" :args ("")) (macro :key "m" :args ("" "")) (plain-text "{{{}}} {{{m(}}"))))
+(document :begin 0 :end 44 :contents-begin 0 :contents-end 44 (section :begin 0 :end 44 :contents-begin 0 :contents-end 44 (paragraph :begin 0 :end 44 :contents-begin 0 :contents-end 44 (plain-text "Macros:") (macro :begin 8 :end 18 :post-blank 1 :key "m" :args ("")) (macro :begin 18 :end 29 :post-blank 1 :key "m" :args ("" "")) (plain-text "{{{}}} {{{m(}}"))))

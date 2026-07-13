@@ -1,1 +1,1 @@
-(document (section (keyword :key "TITLE" :value "Keyword wins") (keyword :key "AUTHOR" :value "Author Value") (paragraph (plain-text "Paragraph."))))
+(document :begin 0 :end 150 :contents-begin 0 :contents-end 150 (section :begin 0 :end 150 :contents-begin 0 :contents-end 150 (keyword :begin 51 :end 73 :key "TITLE" :value "Keyword wins") (keyword :begin 116 :end 139 :key "AUTHOR" :value "Author Value") (paragraph :begin 139 :end 150 :contents-begin 139 :contents-end 150 (plain-text "Paragraph."))))

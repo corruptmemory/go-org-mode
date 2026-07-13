@@ -1,1 +1,1 @@
-(document (section (paragraph :name "spaced-name" :caption ((plain-text "Caption with trailing spaces")) (plain-text "Paragraph after trailing whitespace."))))
+(document :begin 0 :end 104 :contents-begin 0 :contents-end 104 (section :begin 0 :end 104 :contents-begin 0 :contents-end 104 (paragraph :begin 0 :end 104 :contents-begin 67 :contents-end 104 :post-affiliated 67 :name "spaced-name" :caption ((plain-text "Caption with trailing spaces")) (plain-text "Paragraph after trailing whitespace."))))

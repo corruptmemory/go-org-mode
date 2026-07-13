@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Word-pre boundaries: alpha*no-bold* beta/no/ gamma") (subscript (plain-text "under")) (plain-text "_ delta+gone+ theta=verb= omega~code~."))))
+(document :begin 0 :end 95 :contents-begin 0 :contents-end 95 (section :begin 0 :end 95 :contents-begin 0 :contents-end 95 (paragraph :begin 0 :end 95 :contents-begin 0 :contents-end 95 (plain-text "Word-pre boundaries: alpha*no-bold* beta/no/ gamma") (subscript :begin 50 :end 56 :contents-begin 51 :contents-end 56 (plain-text "under")) (plain-text "_ delta+gone+ theta=verb= omega~code~."))))

@@ -1,1 +1,1 @@
-(document (section (plain-list :type unordered (item :bullet "-"))))
+(document :begin 0 :end 2 :contents-begin 0 :contents-end 2 (section :begin 0 :end 2 :contents-begin 0 :contents-end 2 (plain-list :begin 0 :end 2 :contents-begin 0 :contents-end 2 :type unordered (item :begin 0 :end 2 :post-blank 1 :bullet "-"))))

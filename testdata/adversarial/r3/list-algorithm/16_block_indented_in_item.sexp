@@ -1,2 +1,2 @@
-(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "before block")) (src-block :language "emacs-lisp" :value "  (+ 1 2)
-") (paragraph (plain-text "after block"))) (item :bullet "- " (paragraph (plain-text "after"))))))
+(document :begin 0 :end 84 :contents-begin 0 :contents-end 84 (section :begin 0 :end 84 :contents-begin 0 :contents-end 84 (plain-list :begin 0 :end 84 :contents-begin 0 :contents-end 84 :type unordered (item :begin 0 :end 76 :contents-begin 2 :contents-end 76 :bullet "- " (paragraph :begin 2 :end 15 :contents-begin 2 :contents-end 15 (plain-text "before block")) (src-block :begin 15 :end 62 :language "emacs-lisp" :value "  (+ 1 2)
+") (paragraph :begin 62 :end 76 :contents-begin 62 :contents-end 76 (plain-text "after block"))) (item :begin 76 :end 84 :contents-begin 78 :contents-end 84 :bullet "- " (paragraph :begin 78 :end 84 :contents-begin 78 :contents-end 84 (plain-text "after"))))))

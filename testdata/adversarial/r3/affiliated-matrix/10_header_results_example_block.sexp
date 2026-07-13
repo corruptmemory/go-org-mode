@@ -1,2 +1,2 @@
-(document (section (example-block :value "literal #+NAME: not keyword
+(document :begin 0 :end 90 :contents-begin 0 :contents-end 90 (section :begin 0 :end 90 :contents-begin 0 :contents-end 90 (example-block :begin 0 :end 90 :post-affiliated 32 :value "literal #+NAME: not keyword
 ")))

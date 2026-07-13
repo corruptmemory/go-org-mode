@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype regular :path "x" :desc ()))))
+(document :begin 0 :end 9 :contents-begin 0 :contents-end 9 (section :begin 0 :end 9 :contents-begin 0 :contents-end 9 (paragraph :begin 0 :end 9 :contents-begin 0 :contents-end 9 (link :begin 0 :end 8 :contents-begin 5 :contents-end 6 :subtype regular :path "x" :desc ()))))

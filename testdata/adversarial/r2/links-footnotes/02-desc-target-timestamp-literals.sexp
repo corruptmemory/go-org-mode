@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype regular :type https :path "//example.test" :desc ((plain-text "description keeps <<target-ish>> and <2026-07-11 Sat> literal"))))))
+(document :begin 0 :end 88 :contents-begin 0 :contents-end 88 (section :begin 0 :end 88 :contents-begin 0 :contents-end 88 (paragraph :begin 0 :end 88 :contents-begin 0 :contents-end 88 (link :begin 0 :end 87 :contents-begin 24 :contents-end 85 :subtype regular :type https :path "//example.test" :desc ((plain-text "description keeps <<target-ish>> and <2026-07-11 Sat> literal"))))))

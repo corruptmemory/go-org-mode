@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Before rule.")) (paragraph (plain-text "After rule."))))
+(document :begin 0 :end 31 :contents-begin 0 :contents-end 31 (section :begin 0 :end 31 :contents-begin 0 :contents-end 31 (paragraph :begin 0 :end 13 :contents-begin 0 :contents-end 13 (plain-text "Before rule.")) (paragraph :begin 19 :end 31 :contents-begin 19 :contents-end 31 (plain-text "After rule."))))

@@ -16,25 +16,30 @@ func writeNode(b *strings.Builder, node Node) {
 	switch v := node.(type) {
 	case *Document:
 		b.WriteString("(document")
+		writeSpanAttrs(b, &v.Span)
 		for _, child := range v.Children {
 			writeChild(b, child)
 		}
 		b.WriteByte(')')
 	case *Section:
 		b.WriteString("(section")
+		writeSpanAttrs(b, &v.Span)
 		for _, child := range v.Children {
 			writeChild(b, child)
 		}
 		b.WriteByte(')')
 	case *Paragraph:
 		b.WriteString("(paragraph")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		writeInlineChildren(b, v.Objects)
 		b.WriteByte(')')
 	case *FixedWidth, *HorizontalRule:
 		// Canonical dumps omit fixed-width lines and horizontal rules.
 	case *Heading:
-		b.WriteString("(heading :level ")
+		b.WriteString("(heading")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :level ")
 		b.WriteString(strconv.Itoa(v.Level))
 		if v.Todo != "" {
 			b.WriteString(" :todo ")
@@ -68,6 +73,7 @@ func writeNode(b *strings.Builder, node Node) {
 		writePlainText(b, v.Text)
 	case *Keyword:
 		b.WriteString("(keyword")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		b.WriteString(" :key ")
 		writeQuoted(b, v.Key)
@@ -78,6 +84,7 @@ func writeNode(b *strings.Builder, node Node) {
 		writeBlock(b, v)
 	case *PropertyDrawer:
 		b.WriteString("(property-drawer")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		for _, prop := range v.Properties {
 			b.WriteByte(' ')
@@ -85,13 +92,16 @@ func writeNode(b *strings.Builder, node Node) {
 		}
 		b.WriteByte(')')
 	case *NodeProperty:
-		b.WriteString("(node-property :key ")
+		b.WriteString("(node-property")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :key ")
 		writeQuoted(b, v.Key)
 		b.WriteString(" :value ")
 		writeQuoted(b, canonWhitespace(v.Value))
 		b.WriteByte(')')
 	case *Drawer:
 		b.WriteString("(drawer")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		b.WriteString(" :drawer-name ")
 		writeQuoted(b, v.Name)
@@ -101,6 +111,7 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteByte(')')
 	case *PlainList:
 		b.WriteString("(plain-list")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		b.WriteString(" :type ")
 		switch v.Type {
@@ -117,7 +128,9 @@ func writeNode(b *strings.Builder, node Node) {
 		}
 		b.WriteByte(')')
 	case *Item:
-		b.WriteString("(item :bullet ")
+		b.WriteString("(item")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :bullet ")
 		writeQuoted(b, v.Bullet)
 		if v.Checkbox != CheckboxNone {
 			b.WriteString(" :checkbox ")
@@ -145,6 +158,7 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteByte(')')
 	case *Table:
 		b.WriteString("(table")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		for _, row := range v.Rows {
 			b.WriteByte(' ')
@@ -152,10 +166,11 @@ func writeNode(b *strings.Builder, node Node) {
 		}
 		b.WriteByte(')')
 	case *TableRow:
+		b.WriteString("(table-row")
+		writeSpanAttrs(b, &v.Span)
 		if v.IsRule {
-			b.WriteString("(table-row :type rule)")
+			b.WriteString(" :type rule)")
 		} else {
-			b.WriteString("(table-row")
 			for _, cell := range v.Cells {
 				b.WriteByte(' ')
 				writeNode(b, cell)
@@ -164,10 +179,12 @@ func writeNode(b *strings.Builder, node Node) {
 		}
 	case *TableCell:
 		b.WriteString("(table-cell")
+		writeSpanAttrs(b, &v.Span)
 		writeInlineChildren(b, v.Objects)
 		b.WriteByte(')')
 	case *FootnoteDefinition:
 		b.WriteString("(footnote-definition")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		b.WriteString(" :label ")
 		writeQuoted(b, v.Label)
@@ -177,6 +194,7 @@ func writeNode(b *strings.Builder, node Node) {
 		b.WriteByte(')')
 	case *FootnoteReference:
 		b.WriteString("(footnote-reference")
+		writeSpanAttrs(b, &v.Span)
 		if v.Label != "" {
 			b.WriteString(" :label ")
 			writeQuoted(b, v.Label)
@@ -184,21 +202,29 @@ func writeNode(b *strings.Builder, node Node) {
 		writeInlineChildren(b, v.Children)
 		b.WriteByte(')')
 	case *Target:
-		b.WriteString("(target :value ")
+		b.WriteString("(target")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :value ")
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
 	case *RadioTarget:
 		// Canonical dumps omit radio target definitions.
 	case *ExportSnippet:
-		b.WriteString("(export-snippet :back-end ")
+		b.WriteString("(export-snippet")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :back-end ")
 		writeQuoted(b, v.Backend)
 		b.WriteString(" :value ")
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
 	case *LineBreak:
-		b.WriteString("(line-break)")
+		b.WriteString("(line-break")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteByte(')')
 	case *Timestamp:
-		b.WriteString("(timestamp :type ")
+		b.WriteString("(timestamp")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :type ")
 		switch v.Type {
 		case TimestampInactive:
 			b.WriteString("inactive")
@@ -217,21 +243,28 @@ func writeNode(b *strings.Builder, node Node) {
 	case *StatisticsCookie:
 		// Canonical dumps omit statistics cookies.
 	case *Entity:
-		b.WriteString("(entity :name ")
+		b.WriteString("(entity")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :name ")
 		writeQuoted(b, v.Name)
 		b.WriteByte(')')
 	case *LatexFragment:
-		b.WriteString("(latex-fragment :value ")
+		b.WriteString("(latex-fragment")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :value ")
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
 	case *LatexEnvironment:
 		b.WriteString("(latex-environment")
+		writeSpanAttrs(b, &v.Span)
 		writeAffiliated(b, v.Affiliated)
 		b.WriteString(" :value ")
 		writeQuoted(b, v.Value)
 		b.WriteByte(')')
 	case *Macro:
-		b.WriteString("(macro :key ")
+		b.WriteString("(macro")
+		writeSpanAttrs(b, &v.Span)
+		b.WriteString(" :key ")
 		writeQuoted(b, v.Key)
 		if len(v.Args) > 0 {
 			b.WriteString(" :args (")
@@ -247,23 +280,44 @@ func writeNode(b *strings.Builder, node Node) {
 	case *Link:
 		writeLink(b, v)
 	case *Bold:
-		writeContainerMarkup(b, "bold", v.Children)
+		writeContainerMarkup(b, "bold", &v.Span, v.Children)
 	case *Italic:
-		writeContainerMarkup(b, "italic", v.Children)
+		writeContainerMarkup(b, "italic", &v.Span, v.Children)
 	case *Underline:
-		writeContainerMarkup(b, "underline", v.Children)
+		writeContainerMarkup(b, "underline", &v.Span, v.Children)
 	case *StrikeThrough:
-		writeContainerMarkup(b, "strike-through", v.Children)
+		writeContainerMarkup(b, "strike-through", &v.Span, v.Children)
 	case *Subscript:
-		writeContainerMarkup(b, "subscript", v.Children)
+		writeContainerMarkup(b, "subscript", &v.Span, v.Children)
 	case *Superscript:
-		writeContainerMarkup(b, "superscript", v.Children)
+		writeContainerMarkup(b, "superscript", &v.Span, v.Children)
 	case *Verbatim:
-		writeLiteralMarkup(b, "verbatim", v.Text)
+		writeLiteralMarkup(b, "verbatim", &v.Span, v.Text)
 	case *Code:
-		writeLiteralMarkup(b, "code", v.Text)
+		writeLiteralMarkup(b, "code", &v.Span, v.Text)
 	case *Comment, *Planning, *Clock:
 		// Canonical dumps omit comments, planning, and clocks.
+	}
+}
+
+func writeSpanAttrs(b *strings.Builder, s *Span) {
+	b.WriteString(" :begin ")
+	b.WriteString(strconv.Itoa(s.Begin))
+	b.WriteString(" :end ")
+	b.WriteString(strconv.Itoa(s.End))
+	if s.ContentsBegin >= 0 {
+		b.WriteString(" :contents-begin ")
+		b.WriteString(strconv.Itoa(s.ContentsBegin))
+		b.WriteString(" :contents-end ")
+		b.WriteString(strconv.Itoa(s.ContentsEnd))
+	}
+	if s.PostBlank > 0 {
+		b.WriteString(" :post-blank ")
+		b.WriteString(strconv.Itoa(s.PostBlank))
+	}
+	if s.PostAffiliated != s.Begin {
+		b.WriteString(" :post-affiliated ")
+		b.WriteString(strconv.Itoa(s.PostAffiliated))
 	}
 }
 
@@ -321,6 +375,7 @@ func writeBlock(b *strings.Builder, block *Block) {
 	switch block.Type {
 	case "src":
 		b.WriteString("(src-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		if block.Parameter != "" {
 			b.WriteString(" :language ")
@@ -331,12 +386,14 @@ func writeBlock(b *strings.Builder, block *Block) {
 		b.WriteByte(')')
 	case "example":
 		b.WriteString("(example-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		b.WriteString(" :value ")
 		writeQuoted(b, block.Value)
 		b.WriteByte(')')
 	case "export":
 		b.WriteString("(export-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		if block.Parameter != "" {
 			b.WriteString(" :type ")
@@ -347,6 +404,7 @@ func writeBlock(b *strings.Builder, block *Block) {
 		b.WriteByte(')')
 	case "quote":
 		b.WriteString("(quote-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		for _, child := range block.Children {
 			writeChild(b, child)
@@ -354,6 +412,7 @@ func writeBlock(b *strings.Builder, block *Block) {
 		b.WriteByte(')')
 	case "center":
 		b.WriteString("(center-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		for _, child := range block.Children {
 			writeChild(b, child)
@@ -361,6 +420,7 @@ func writeBlock(b *strings.Builder, block *Block) {
 		b.WriteByte(')')
 	case "verse":
 		b.WriteString("(verse-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		for _, child := range block.Children {
 			writeChild(b, child)
@@ -368,6 +428,7 @@ func writeBlock(b *strings.Builder, block *Block) {
 		b.WriteByte(')')
 	default:
 		b.WriteString("(special-block")
+		writeSpanAttrs(b, &block.Span)
 		writeAffiliated(b, block.Affiliated)
 		b.WriteString(" :type ")
 		writeQuoted(b, block.Type)
@@ -379,7 +440,9 @@ func writeBlock(b *strings.Builder, block *Block) {
 }
 
 func writeLink(b *strings.Builder, link *Link) {
-	b.WriteString("(link :subtype ")
+	b.WriteString("(link")
+	writeSpanAttrs(b, &link.Span)
+	b.WriteString(" :subtype ")
 	switch link.Subtype {
 	case LinkPlain:
 		b.WriteString("plain")
@@ -412,9 +475,10 @@ func writePlainText(b *strings.Builder, text string) {
 	b.WriteByte(')')
 }
 
-func writeContainerMarkup(b *strings.Builder, name string, children []InlineObject) {
+func writeContainerMarkup(b *strings.Builder, name string, span *Span, children []InlineObject) {
 	b.WriteByte('(')
 	b.WriteString(name)
+	writeSpanAttrs(b, span)
 	for _, child := range children {
 		if isCanonicalEmpty(child) {
 			continue
@@ -425,9 +489,10 @@ func writeContainerMarkup(b *strings.Builder, name string, children []InlineObje
 	b.WriteByte(')')
 }
 
-func writeLiteralMarkup(b *strings.Builder, name string, text string) {
+func writeLiteralMarkup(b *strings.Builder, name string, span *Span, text string) {
 	b.WriteByte('(')
 	b.WriteString(name)
+	writeSpanAttrs(b, span)
 	b.WriteByte(' ')
 	writeQuoted(b, text)
 	b.WriteByte(')')

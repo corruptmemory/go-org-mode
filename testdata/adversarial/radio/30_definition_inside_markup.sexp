@@ -1,1 +1,1 @@
-(document (section (paragraph (bold) (plain-text "then") (link :subtype plain :path "boldtarget" :desc ((plain-text "boldtarget"))) (plain-text "."))))
+(document :begin 0 :end 36 :contents-begin 0 :contents-end 36 (section :begin 0 :end 36 :contents-begin 0 :contents-end 36 (paragraph :begin 0 :end 36 :contents-begin 0 :contents-end 36 (bold :begin 0 :end 19 :contents-begin 1 :contents-end 17 :post-blank 1) (plain-text "then") (link :begin 24 :end 34 :contents-begin 24 :contents-end 34 :subtype plain :path "boldtarget" :desc ((plain-text "boldtarget"))) (plain-text "."))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "#+TITLE : space before colon #+AUTHOR : space before colon #+OPTIONS : toc:nil Paragraph after malformed keywords."))))
+(document :begin 0 :end 115 :contents-begin 0 :contents-end 115 (section :begin 0 :end 115 :contents-begin 0 :contents-end 115 (paragraph :begin 0 :end 115 :contents-begin 0 :contents-end 115 (plain-text "#+TITLE : space before colon #+AUTHOR : space before colon #+OPTIONS : toc:nil Paragraph after malformed keywords."))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Paragraph A.")) (paragraph (plain-text "Paragraph B."))))
+(document :begin 0 :end 53 :contents-begin 0 :contents-end 53 (section :begin 0 :end 53 :contents-begin 0 :contents-end 53 (paragraph :begin 0 :end 13 :contents-begin 0 :contents-end 13 (plain-text "Paragraph A.")) (paragraph :begin 40 :end 53 :contents-begin 40 :contents-end 53 (plain-text "Paragraph B."))))

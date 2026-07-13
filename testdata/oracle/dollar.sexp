@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "a") (latex-fragment :value "$x$") (plain-text "b"))))
+(document :begin 0 :end 8 :contents-begin 0 :contents-end 8 (section :begin 0 :end 8 :contents-begin 0 :contents-end 8 (paragraph :begin 0 :end 8 :contents-begin 0 :contents-end 8 (plain-text "a") (latex-fragment :begin 2 :end 6 :post-blank 1 :value "$x$") (plain-text "b"))))

@@ -1,4 +1,4 @@
-(document (section (latex-environment :value "\\begin{equation}
+(document :begin 0 :end 71 :contents-begin 0 :contents-end 71 (section :begin 0 :end 71 :contents-begin 0 :contents-end 71 (latex-environment :begin 0 :end 41 :value "\\begin{equation}
 E = mc^2
 \\end{equation}
-") (table (table-row (table-cell (plain-text "after")) (table-cell (plain-text "latex"))) (table-row (table-cell (plain-text "row")) (table-cell (plain-text "1"))))))
+") (table :begin 41 :end 71 :contents-begin 41 :contents-end 71 (table-row :begin 41 :end 59 :contents-begin 42 :contents-end 58 (table-cell :begin 42 :end 50 :contents-begin 43 :contents-end 48 (plain-text "after")) (table-cell :begin 50 :end 58 :contents-begin 51 :contents-end 56 (plain-text "latex"))) (table-row :begin 59 :end 71 :contents-begin 60 :contents-end 70 (table-cell :begin 60 :end 66 :contents-begin 61 :contents-end 64 (plain-text "row")) (table-cell :begin 66 :end 70 :contents-begin 67 :contents-end 68 (plain-text "1"))))))

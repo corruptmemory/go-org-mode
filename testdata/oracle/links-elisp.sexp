@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype regular :type elisp :path "(message \"hi\")"))))
+(document :begin 0 :end 25 :contents-begin 0 :contents-end 25 (section :begin 0 :end 25 :contents-begin 0 :contents-end 25 (paragraph :begin 0 :end 25 :contents-begin 0 :contents-end 25 (link :begin 0 :end 24 :subtype regular :type elisp :path "(message \"hi\")"))))

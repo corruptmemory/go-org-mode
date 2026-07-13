@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Café heading")) :tags (café naïve) (section (paragraph (plain-text "Body with accents.")))))
+(document :begin 0 :end 50 :contents-begin 0 :contents-end 50 (heading :begin 0 :end 50 :contents-begin 31 :contents-end 50 :level 1 :title ((plain-text "Café heading")) :tags (café naïve) (section :begin 31 :end 50 :contents-begin 31 :contents-end 50 (paragraph :begin 31 :end 50 :contents-begin 31 :contents-end 50 (plain-text "Body with accents.")))))

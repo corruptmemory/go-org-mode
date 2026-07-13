@@ -1,1 +1,1 @@
-(document (section (quote-block (drawer :drawer-name "DRAWER"))))
+(document :begin 0 :end 41 :contents-begin 0 :contents-end 41 (section :begin 0 :end 41 :contents-begin 0 :contents-end 41 (quote-block :begin 0 :end 41 :contents-begin 14 :contents-end 29 (drawer :begin 14 :end 29 :drawer-name "DRAWER"))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype plain :type http :path "//example.com/café/漢字?x=é") (plain-text "."))))
+(document :begin 0 :end 38 :contents-begin 0 :contents-end 38 (section :begin 0 :end 38 :contents-begin 0 :contents-end 38 (paragraph :begin 0 :end 38 :contents-begin 0 :contents-end 38 (link :begin 0 :end 36 :subtype plain :type http :path "//example.com/café/漢字?x=é") (plain-text "."))))

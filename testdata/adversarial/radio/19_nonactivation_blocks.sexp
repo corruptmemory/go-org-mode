@@ -1,3 +1,3 @@
-(document (section (paragraph) (src-block :language "text" :value "block inside src
-") (example-block :value "block inside example
-") (paragraph (link :subtype plain :path "block" :desc ((plain-text "block"))) (plain-text "outside."))))
+(document :begin 0 :end 124 :contents-begin 0 :contents-end 124 (section :begin 0 :end 124 :contents-begin 0 :contents-end 124 (paragraph :begin 0 :end 12 :contents-begin 0 :contents-end 12) (src-block :begin 12 :end 57 :post-blank 1 :language "text" :value "block inside src
+") (example-block :begin 57 :end 109 :post-blank 1 :value "block inside example
+") (paragraph :begin 109 :end 124 :contents-begin 109 :contents-end 124 (link :begin 109 :end 115 :contents-begin 109 :contents-end 114 :post-blank 1 :subtype plain :path "block" :desc ((plain-text "block"))) (plain-text "outside."))))

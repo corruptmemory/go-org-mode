@@ -1,4 +1,4 @@
-(document (section (export-block :type "LATEX" :value "\\begin{tabular}{ll}
+(document :begin 0 :end 241 :contents-begin 0 :contents-end 241 (section :begin 0 :end 116 :contents-begin 0 :contents-end 116 (export-block :begin 0 :end 75 :post-blank 1 :type "LATEX" :value "\\begin{tabular}{ll}
 a & b
 \\end{tabular}
-")) (heading :level 1 :commented :title ((plain-text "Hidden heading")) :tags (skip) (section (drawer :drawer-name "DRAWER" (paragraph (plain-text "Still parsed under commented heading."))) (paragraph (plain-text "Visible text in commented heading body.")))))
+")) (heading :begin 116 :end 241 :contents-begin 148 :contents-end 241 :level 1 :commented :title ((plain-text "Hidden heading")) :tags (skip) (section :begin 148 :end 241 :contents-begin 148 :contents-end 241 (drawer :begin 148 :end 201 :contents-begin 157 :contents-end 195 :drawer-name "DRAWER" (paragraph :begin 157 :end 195 :contents-begin 157 :contents-end 195 (plain-text "Still parsed under commented heading."))) (paragraph :begin 201 :end 241 :contents-begin 201 :contents-end 241 (plain-text "Visible text in commented heading body.")))))

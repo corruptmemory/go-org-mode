@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "text after"))))
+(document :begin 0 :end 37 :contents-begin 0 :contents-end 37 (section :begin 0 :end 37 :contents-begin 0 :contents-end 37 (paragraph :begin 26 :end 37 :contents-begin 26 :contents-end 37 (plain-text "text after"))))

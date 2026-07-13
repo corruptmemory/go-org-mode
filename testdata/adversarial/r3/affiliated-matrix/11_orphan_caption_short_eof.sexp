@@ -1,1 +1,1 @@
-(document (section (keyword :key "CAPTION[LONELY]" :value "No element after this")))
+(document :begin 0 :end 41 :contents-begin 0 :contents-end 41 (section :begin 0 :end 41 :contents-begin 0 :contents-end 41 (keyword :begin 0 :end 41 :key "CAPTION[LONELY]" :value "No element after this")))

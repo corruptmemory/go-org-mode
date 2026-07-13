@@ -1,1 +1,1 @@
-(document (section (table (table-row))))
+(document :begin 0 :end 2 :contents-begin 0 :contents-end 2 (section :begin 0 :end 2 :contents-begin 0 :contents-end 2 (table :begin 0 :end 2 :contents-begin 0 :contents-end 2 (table-row :begin 0 :end 2 :contents-begin 1 :contents-end 1))))

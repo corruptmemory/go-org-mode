@@ -1,1 +1,1 @@
-(document (section (paragraph (latex-fragment :value "\\alpha") (plain-text "é") (latex-fragment :value "\\beta") (plain-text "漢") (entity :name "gamma") (plain-text "👩."))))
+(document :begin 0 :end 30 :contents-begin 0 :contents-end 30 (section :begin 0 :end 30 :contents-begin 0 :contents-end 30 (paragraph :begin 0 :end 30 :contents-begin 0 :contents-end 30 (latex-fragment :begin 0 :end 6 :value "\\alpha") (plain-text "é") (latex-fragment :begin 9 :end 14 :value "\\beta") (plain-text "漢") (entity :begin 18 :end 24 :name "gamma") (plain-text "👩."))))

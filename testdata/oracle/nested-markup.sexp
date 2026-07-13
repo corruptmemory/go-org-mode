@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "nested") (bold (italic (plain-text "both"))) (plain-text "here"))))
+(document :begin 0 :end 21 :contents-begin 0 :contents-end 21 (section :begin 0 :end 21 :contents-begin 0 :contents-end 21 (paragraph :begin 0 :end 21 :contents-begin 0 :contents-end 21 (plain-text "nested") (bold :begin 7 :end 16 :contents-begin 8 :contents-end 14 :post-blank 1 (italic :begin 8 :end 14 :contents-begin 9 :contents-end 13 (plain-text "both"))) (plain-text "here"))))

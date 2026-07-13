@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "#+begin #+end"))))
+(document :begin 0 :end 14 :contents-begin 0 :contents-end 14 (section :begin 0 :end 14 :contents-begin 0 :contents-end 14 (paragraph :begin 0 :end 14 :contents-begin 0 :contents-end 14 (plain-text "#+begin #+end"))))

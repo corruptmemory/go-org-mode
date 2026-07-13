@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Drawer-looking fixed width")) (section (paragraph (plain-text "Paragraph after.")))))
+(document :begin 0 :end 95 :contents-begin 0 :contents-end 95 (heading :begin 0 :end 95 :contents-begin 29 :contents-end 95 :level 1 :title ((plain-text "Drawer-looking fixed width")) (section :begin 29 :end 95 :contents-begin 29 :contents-end 95 (paragraph :begin 78 :end 95 :contents-begin 78 :contents-end 95 (plain-text "Paragraph after.")))))

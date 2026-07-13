@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "é*bold*e 漢/italic/字 Å") (subscript (plain-text "under")) (subscript (plain-text "Ö")) (plain-text "é+strike+ç"))))
+(document :begin 0 :end 50 :contents-begin 0 :contents-end 50 (section :begin 0 :end 50 :contents-begin 0 :contents-end 50 (paragraph :begin 0 :end 50 :contents-begin 0 :contents-end 50 (plain-text "é*bold*e 漢/italic/字 Å") (subscript :begin 27 :end 33 :contents-begin 28 :contents-end 33 (plain-text "under")) (subscript :begin 33 :end 36 :contents-begin 34 :contents-end 36 (plain-text "Ö")) (plain-text "é+strike+ç"))))

@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Task")) (section (paragraph (plain-text "Body text.")))))
+(document :begin 0 :end 45 :contents-begin 0 :contents-end 45 (heading :begin 0 :end 45 :contents-begin 7 :contents-end 45 :level 1 :title ((plain-text "Task")) (section :begin 7 :end 45 :contents-begin 7 :contents-end 45 (paragraph :begin 34 :end 45 :contents-begin 34 :contents-end 45 (plain-text "Body text.")))))

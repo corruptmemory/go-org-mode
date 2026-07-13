@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text ":LOGBOOK:")) (table (table-row (table-cell (plain-text "a"))))))
+(document :begin 0 :end 16 :contents-begin 0 :contents-end 16 (section :begin 0 :end 16 :contents-begin 0 :contents-end 16 (paragraph :begin 0 :end 10 :contents-begin 0 :contents-end 10 (plain-text ":LOGBOOK:")) (table :begin 10 :end 16 :contents-begin 10 :contents-end 16 (table-row :begin 10 :end 16 :contents-begin 11 :contents-end 15 (table-cell :begin 11 :end 15 :contents-begin 12 :contents-end 13 (plain-text "a"))))))

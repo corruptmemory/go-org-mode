@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "word‍*bold* and") (bold (plain-text "👩‍💻")) (plain-text "plus x_👩‍💻."))))
+(document :begin 0 :end 52 :contents-begin 0 :contents-end 52 (section :begin 0 :end 52 :contents-begin 0 :contents-end 52 (paragraph :begin 0 :end 52 :contents-begin 0 :contents-end 52 (plain-text "word‍*bold* and") (bold :begin 18 :end 32 :contents-begin 19 :contents-end 30 :post-blank 1 (plain-text "👩‍💻")) (plain-text "plus x_👩‍💻."))))

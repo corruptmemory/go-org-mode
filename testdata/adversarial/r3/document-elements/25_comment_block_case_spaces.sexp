@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Visible."))))
+(document :begin 0 :end 133 :contents-begin 0 :contents-end 133 (section :begin 0 :end 133 :contents-begin 0 :contents-end 133 (paragraph :begin 124 :end 133 :contents-begin 124 :contents-end 133 (plain-text "Visible."))))

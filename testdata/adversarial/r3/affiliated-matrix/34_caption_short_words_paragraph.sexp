@@ -1,1 +1,1 @@
-(document (section (paragraph :caption ((plain-text "Paragraph caption with a spaced short form")) (plain-text "Paragraph body after lowercase caption."))))
+(document :begin 0 :end 107 :contents-begin 0 :contents-end 107 (section :begin 0 :end 107 :contents-begin 0 :contents-end 107 (paragraph :begin 0 :end 107 :contents-begin 67 :contents-end 107 :post-affiliated 67 :caption ((plain-text "Paragraph caption with a spaced short form")) (plain-text "Paragraph body after lowercase caption."))))

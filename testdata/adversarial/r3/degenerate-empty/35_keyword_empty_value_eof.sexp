@@ -1,1 +1,1 @@
-(document (section (keyword :key "NAME" :value "") (keyword :key "CAPTION" :value "")))
+(document :begin 0 :end 19 :contents-begin 0 :contents-end 19 (section :begin 0 :end 19 :contents-begin 0 :contents-end 19 (keyword :begin 0 :end 8 :key "NAME" :value "") (keyword :begin 8 :end 19 :key "CAPTION" :value "")))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Result paragraph from babel."))))
+(document :begin 0 :end 40 :contents-begin 0 :contents-end 40 (section :begin 0 :end 40 :contents-begin 0 :contents-end 40 (paragraph :begin 0 :end 40 :contents-begin 11 :contents-end 40 :post-affiliated 11 (plain-text "Result paragraph from babel."))))

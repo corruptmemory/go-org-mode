@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "漢字 topic")) :tags (東京 研究) (section (paragraph (plain-text "Body after CJK tags.")))))
+(document :begin 0 :end 52 :contents-begin 0 :contents-end 52 (heading :begin 0 :end 52 :contents-begin 31 :contents-end 52 :level 1 :title ((plain-text "漢字 topic")) :tags (東京 研究) (section :begin 31 :end 52 :contents-begin 31 :contents-end 52 (paragraph :begin 31 :end 52 :contents-begin 31 :contents-end 52 (plain-text "Body after CJK tags.")))))

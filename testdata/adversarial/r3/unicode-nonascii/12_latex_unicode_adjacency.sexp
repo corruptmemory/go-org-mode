@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "$x=é$é and é") (latex-fragment :value "$x=1$") (plain-text "and") (latex-fragment :value "\\(\\lambda_é\\)") (plain-text "字."))))
+(document :begin 0 :end 44 :contents-begin 0 :contents-end 44 (section :begin 0 :end 44 :contents-begin 0 :contents-end 44 (paragraph :begin 0 :end 44 :contents-begin 0 :contents-end 44 (plain-text "$x=é$é and é") (latex-fragment :begin 15 :end 21 :post-blank 1 :value "$x=1$") (plain-text "and") (latex-fragment :begin 25 :end 39 :value "\\(\\lambda_é\\)") (plain-text "字."))))

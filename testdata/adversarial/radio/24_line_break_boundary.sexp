@@ -1,2 +1,2 @@
-(document (section (paragraph (link :subtype plain :path "line break" :desc ((plain-text "line break"))) (link :subtype plain :path "line
-break" :desc ((plain-text "line break"))) (link :subtype plain :path "line  break" :desc ((plain-text "line break"))))))
+(document :begin 0 :end 51 :contents-begin 0 :contents-end 51 (section :begin 0 :end 51 :contents-begin 0 :contents-end 51 (paragraph :begin 0 :end 51 :contents-begin 0 :contents-end 51 (link :begin 17 :end 27 :contents-begin 17 :contents-end 27 :subtype plain :path "line break" :desc ((plain-text "line break"))) (link :begin 28 :end 38 :contents-begin 28 :contents-end 38 :subtype plain :path "line
+break" :desc ((plain-text "line break"))) (link :begin 39 :end 50 :contents-begin 39 :contents-end 50 :subtype plain :path "line  break" :desc ((plain-text "line break"))))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "----")) (paragraph (plain-text "---- not a rule because text"))))
+(document :begin 0 :end 47 :contents-begin 0 :contents-end 47 (section :begin 0 :end 47 :contents-begin 0 :contents-end 47 (paragraph :begin 0 :end 5 :contents-begin 0 :contents-end 5 (plain-text "----")) (paragraph :begin 18 :end 47 :contents-begin 18 :contents-end 47 (plain-text "---- not a rule because text"))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "[[]]"))))
+(document :begin 0 :end 5 :contents-begin 0 :contents-end 5 (section :begin 0 :end 5 :contents-begin 0 :contents-end 5 (paragraph :begin 0 :end 5 :contents-begin 0 :contents-end 5 (plain-text "[[]]"))))

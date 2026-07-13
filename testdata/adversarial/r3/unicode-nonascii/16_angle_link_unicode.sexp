@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype angle :type https :path "//例え.テスト/パス?é=1") (plain-text "after angle link."))))
+(document :begin 0 :end 57 :contents-begin 0 :contents-end 57 (section :begin 0 :end 57 :contents-begin 0 :contents-end 57 (paragraph :begin 0 :end 57 :contents-begin 0 :contents-end 57 (link :begin 0 :end 39 :post-blank 1 :subtype angle :type https :path "//例え.テスト/パス?é=1") (plain-text "after angle link."))))

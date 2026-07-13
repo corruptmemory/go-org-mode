@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Empty planning")) (section (paragraph (plain-text "Body after empty planning.")))))
+(document :begin 0 :end 55 :contents-begin 0 :contents-end 55 (heading :begin 0 :end 55 :contents-begin 17 :contents-end 55 :level 1 :title ((plain-text "Empty planning")) (section :begin 17 :end 55 :contents-begin 17 :contents-end 55 (paragraph :begin 28 :end 55 :contents-begin 28 :contents-end 55 (plain-text "Body after empty planning.")))))

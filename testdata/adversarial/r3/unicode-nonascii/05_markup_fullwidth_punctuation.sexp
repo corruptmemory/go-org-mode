@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "（*太字*） and 「/斜体/」 and «=code=»."))))
+(document :begin 0 :end 50 :contents-begin 0 :contents-end 50 (section :begin 0 :end 50 :contents-begin 0 :contents-end 50 (paragraph :begin 0 :end 50 :contents-begin 0 :contents-end 50 (plain-text "（*太字*） and 「/斜体/」 and «=code=»."))))

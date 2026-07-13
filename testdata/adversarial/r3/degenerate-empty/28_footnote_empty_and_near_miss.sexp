@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Refs: [fn:]") (footnote-reference) (plain-text "[fn:: [fn:a")) (footnote-definition :label "a")))
+(document :begin 0 :end 38 :contents-begin 0 :contents-end 38 (section :begin 0 :end 38 :contents-begin 0 :contents-end 38 (paragraph :begin 0 :end 31 :contents-begin 0 :contents-end 31 (plain-text "Refs: [fn:]") (footnote-reference :begin 12 :end 19 :contents-begin 17 :contents-end 17 :post-blank 1) (plain-text "[fn:: [fn:a")) (footnote-definition :begin 31 :end 38 :label "a")))
