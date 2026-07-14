@@ -15,25 +15,47 @@ func Parse(source string) *Document {
 
 // ParseDocument parses Org source into a document tree.
 func ParseDocument(source string) *Document {
-	doc := &Document{}
+	doc := &Document{Span: spanWithContents(0, 0, len(source), len(source))}
+	doc.ContentsBegin = firstNonBlankLineStart(source)
 	todoKeywords := collectTodoKeywords(source)
 	var stack []*Heading
 	sectionStart := -1
 	sectionEnd := 0
 
+	closeHeadings := func(end int, level int) {
+		for len(stack) > 0 && stack[len(stack)-1].Level >= level {
+			h := stack[len(stack)-1]
+			h.End = end
+			if len(h.Children) > 0 {
+				h.ContentsEnd = end
+			} else {
+				if h.ContentsBegin >= 0 {
+					h.PostBlank = blankLineCount(source[h.ContentsBegin:end])
+				}
+				h.ContentsBegin = -1
+				h.ContentsEnd = -1
+			}
+			stack = stack[:len(stack)-1]
+		}
+	}
 	flushSection := func() {
 		if sectionStart < 0 || !hasNonBlank(source[sectionStart:sectionEnd]) {
 			sectionStart = -1
 			return
 		}
-		section := &Section{}
-		body := source[sectionStart:sectionEnd]
+		sectionBegin := sectionStart + firstNonBlankLineStart(source[sectionStart:sectionEnd])
+		section := &Section{Span: spanWithContents(sectionBegin, sectionBegin, sectionEnd, sectionEnd)}
+		body := source[sectionBegin:sectionEnd]
 		trailingNewline := sectionEnd < len(source) && source[sectionEnd] == '\n'
-		parseSectionBody(&section.Children, body, source, len(stack) > 0, trailingNewline)
+		parseSectionBody(&section.Children, body, sectionBegin, source, len(stack) > 0 && sectionBegin == sectionStart, trailingNewline)
 		if len(stack) == 0 {
 			doc.Children = append(doc.Children, section)
 		} else {
-			stack[len(stack)-1].Children = append(stack[len(stack)-1].Children, section)
+			h := stack[len(stack)-1]
+			if len(h.Children) == 0 {
+				h.ContentsBegin = section.Begin
+			}
+			h.Children = append(h.Children, section)
 		}
 		sectionStart = -1
 	}
@@ -43,10 +65,8 @@ func ParseDocument(source string) *Document {
 		level, after, ok := parseHeadingStart(line)
 		if ok {
 			flushSection()
-			for len(stack) > 0 && stack[len(stack)-1].Level >= level {
-				stack = stack[:len(stack)-1]
-			}
-			heading := parseHeadline(line, level, after, todoKeywords)
+			closeHeadings(pos, level)
+			heading := parseHeadline(line, pos, next, level, after, todoKeywords)
 			if len(stack) == 0 {
 				doc.Children = append(doc.Children, heading)
 			} else {
@@ -58,11 +78,12 @@ func ParseDocument(source string) *Document {
 			if sectionStart < 0 {
 				sectionStart = pos
 			}
-			sectionEnd = pos + len(line)
+			sectionEnd = next
 		}
 		pos = next
 	}
 	flushSection()
+	closeHeadings(len(source), 0)
 	activateRadioTargets(doc)
 	return doc
 }
@@ -121,28 +142,44 @@ func addTodoWords(out *[]string, value string) {
 	}
 }
 
-func parseHeadline(line string, level int, after int, todoKeywords []string) *Heading {
+func parseHeadline(line string, lineStart int, nextLineStart int, level int, after int, todoKeywords []string) *Heading {
+	lineEnd := lineStart + len(line)
 	h := &Heading{Level: level}
+	h.Span = noContentSpan(lineStart, lineEnd)
+	h.ContentsBegin = -1
+	h.ContentsEnd = -1
+	restStart := lineStart + after
 	rest := trimOrgRight(line[after:])
 	rest = takeTrailingTags(rest, &h.Tags)
 	word, wordEnd := firstWord(rest)
 	for _, todo := range todoKeywords {
 		if word == todo {
 			h.Todo = todo
-			rest = trimOrgLeft(rest[wordEnd:])
+			left := leadingOrgWhitespaceBytes(rest[wordEnd:])
+			restStart += wordEnd + left
+			rest = rest[wordEnd+left:]
 			break
 		}
 	}
 	if pr, prEnd, ok := parsePriority(rest); ok {
 		h.Priority = pr
-		rest = trimOrgLeft(rest[prEnd:])
+		left := leadingOrgWhitespaceBytes(rest[prEnd:])
+		restStart += prEnd + left
+		rest = rest[prEnd+left:]
 	}
 	commentWord, commentEnd := firstWord(rest)
 	if commentWord == "COMMENT" {
 		h.Commented = true
-		rest = trimOrgLeft(rest[commentEnd:])
+		left := leadingOrgWhitespaceBytes(rest[commentEnd:])
+		restStart += commentEnd + left
+		rest = rest[commentEnd+left:]
 	}
-	h.Title = parseHeadingTitleObjects(trimOrgRight(rest))
+	title := trimOrgRight(rest)
+	if title != "" {
+		h.Title = parseHeadingTitleObjects(title, restStart)
+	}
+	h.ContentsBegin = nextLineStart
+	h.ContentsEnd = h.ContentsBegin
 	return h
 }
 
@@ -175,7 +212,7 @@ func parsePriority(s string) (string, int, bool) {
 	return "", 0, false
 }
 
-func parseHeadingTitleObjects(s string) []InlineObject {
+func parseHeadingTitleObjects(s string, base int) []InlineObject {
 	var out []InlineObject
 	seg := 0
 	found := false
@@ -187,15 +224,15 @@ func parseHeadingTitleObjects(s string) []InlineObject {
 		if !ok || (end < len(s) && !isOrgWhitespace(s[end])) {
 			continue
 		}
-		out = append(out, parseObjects(s[seg:i])...)
+		out = append(out, parseObjects(s[seg:i], base+seg)...)
 		seg = end
 		found = true
 		i = end - 1
 	}
 	if !found {
-		return parseObjects(s)
+		return parseObjects(s, base)
 	}
-	out = append(out, parseObjects(s[seg:])...)
+	out = append(out, parseObjects(s[seg:], base+seg)...)
 	return out
 }
 
@@ -268,7 +305,7 @@ func takeTrailingTags(s string, tags *[]string) string {
 	return trimOrgRight(s[:j])
 }
 
-func parseSectionBody(children *[]Node, body string, source string, planningAllowed bool, bodyTrailingNewline bool) {
+func parseSectionBody(children *[]Node, body string, base int, source string, planningAllowed bool, bodyTrailingNewline bool) {
 	pos := 0
 	paraStart := -1
 	paraEnd := 0
@@ -282,7 +319,16 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if paraStart < 0 {
 			return
 		}
-		paragraph := &Paragraph{Objects: parseObjects(trimOrgSpace(body[paraStart:paraEnd]))}
+		raw := body[paraStart:paraEnd]
+		spanLeft := leadingBlankLineBytes(raw)
+		objectLeft := leadingOrgWhitespaceBytes(raw)
+		objectRight := trailingLineBreakBytes(raw)
+		begin := base + paraStart + spanLeft
+		end := base + paraEnd
+		paragraph := &Paragraph{
+			Span:    spanWithContents(begin, begin, end, end),
+			Objects: parseObjects(raw[objectLeft:len(raw)-objectRight], base+paraStart+objectLeft),
+		}
 		attachAffiliated(paragraph, pendingAffiliated)
 		*children = append(*children, paragraph)
 		paraStart = -1
@@ -292,7 +338,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 	if planningAllowed && len(body) > 0 {
 		line0, next0 := nextLine(body, 0)
 		if isPlanningLine(line0) {
-			*children = append(*children, parsePlanningLine(line0))
+			*children = append(*children, parsePlanningLine(line0, base))
 			pos = next0
 		}
 	}
@@ -302,7 +348,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if parseItemHeader(line).ok {
 			propertyDrawerAllowed = false
 			flushPara()
-			pos = parsePlainList(children, body, source, pos)
+			pos = parsePlainList(children, body, base, source, pos)
 			attachAffiliatedToLast(children, pendingAffiliated)
 			clearPending()
 			continue
@@ -310,7 +356,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if isTableLine(line) {
 			propertyDrawerAllowed = false
 			flushPara()
-			pos = parseTable(children, body, source, pos)
+			pos = parseTable(children, body, base, source, pos)
 			attachAffiliatedToLast(children, pendingAffiliated)
 			clearPending()
 			continue
@@ -318,7 +364,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if ok, label, contentOff := parseFootnoteDefStart(line); ok {
 			propertyDrawerAllowed = false
 			flushPara()
-			pos = buildFootnoteDef(children, body, source, label, pos, pos+contentOff)
+			pos = buildFootnoteDef(children, body, base, source, label, pos, pos+contentOff)
 			attachAffiliatedToLast(children, pendingAffiliated)
 			clearPending()
 			continue
@@ -326,7 +372,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if isClockLine(line) {
 			propertyDrawerAllowed = false
 			flushPara()
-			*children = append(*children, &Clock{})
+			*children = append(*children, &Clock{Span: noContentSpan(base+pos, base+pos+len(line))})
 			pos = next
 			clearPending()
 			continue
@@ -343,7 +389,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				}
 				p = n2
 			}
-			fixed := &FixedWidth{Value: body[start:p]}
+			fixed := &FixedWidth{Span: noContentSpan(base+start, base+p), Value: body[start:p]}
 			attachAffiliated(fixed, pendingAffiliated)
 			*children = append(*children, fixed)
 			pos = p
@@ -353,7 +399,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if isHorizontalRuleLine(line) {
 			propertyDrawerAllowed = false
 			flushPara()
-			rule := &HorizontalRule{}
+			rule := &HorizontalRule{Span: noContentSpan(base+pos, base+pos+len(line))}
 			attachAffiliated(rule, pendingAffiliated)
 			*children = append(*children, rule)
 			pos = next
@@ -376,7 +422,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			}
 			if afterEnd >= 0 {
 				flushPara()
-				block := buildBlock(body, source, btype, bparams, contentStart, contentEnd)
+				block := buildBlock(body, base, source, btype, bparams, pos, contentStart, contentEnd, afterEnd)
 				attachAffiliated(block, pendingAffiliated)
 				*children = append(*children, block)
 				pos = afterEnd
@@ -401,7 +447,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				isPropertyDrawer := propertyDrawerAllowed && equalCI(dname, "PROPERTIES")
 				propertyDrawerAllowed = false
 				flushPara()
-				drawer := buildDrawer(body, source, dname, contentStart, contentEnd, isPropertyDrawer)
+				drawer := buildDrawer(body, base, source, dname, pos, contentStart, contentEnd, afterEnd, isPropertyDrawer)
 				attachAffiliated(drawer, pendingAffiliated)
 				*children = append(*children, drawer)
 				pos = afterEnd
@@ -426,7 +472,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				if afterEnd == len(body) && bodyTrailingNewline {
 					value += "\n"
 				}
-				latex := &LatexEnvironment{Value: value}
+				latex := &LatexEnvironment{Span: noContentSpan(base+pos, base+afterEnd), Value: value}
 				attachAffiliated(latex, pendingAffiliated)
 				*children = append(*children, latex)
 				pos = afterEnd
@@ -438,6 +484,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 			propertyDrawerAllowed = false
 			flushPara()
 			var parts []string
+			start := pos
 			for p := pos; p < len(body); {
 				l2, n2 := nextLine(body, p)
 				ok2, off := isCommentLine(l2)
@@ -448,12 +495,13 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				p = n2
 				pos = p
 			}
-			*children = append(*children, &Comment{Value: strings.Join(parts, "\n")})
+			*children = append(*children, &Comment{Span: noContentSpan(base+start, base+pos), Value: strings.Join(parts, "\n")})
 			continue
 		}
 		if isBlankLine(line) {
 			propertyDrawerAllowed = false
 			flushPara()
+			extendPostBlankOnLast(children, base+next, 1)
 			pos = next
 			continue
 		}
@@ -476,15 +524,24 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 					absorbed = affiliatedStackCanAttachToLine(la)
 				}
 				if absorbed {
-					pendingAffiliated = collectPendingAffiliated(body, pos, p)
+					pendingAffiliated = collectPendingAffiliated(body, pos, p, base)
 				} else {
 					if affiliatedStackShouldBeParagraph(body, pos, p) {
-						*children = append(*children, &Paragraph{Objects: parseObjects(trimOrgSpace(body[pos:p]))})
+						raw := body[pos:p]
+						spanLeft := leadingBlankLineBytes(raw)
+						objectLeft := leadingOrgWhitespaceBytes(raw)
+						objectRight := trailingLineBreakBytes(raw)
+						begin := base + pos + spanLeft
+						end := base + p
+						*children = append(*children, &Paragraph{
+							Span:    spanWithContents(begin, begin, end, end),
+							Objects: parseObjects(raw[objectLeft:len(raw)-objectRight], base+pos+objectLeft),
+						})
 					} else {
 						for q := pos; q < p; {
 							l2, n2 := nextLine(body, q)
 							_, k2, v2 := parseKeywordLine(l2)
-							*children = append(*children, &Keyword{Key: strings.ToUpper(k2), Value: v2})
+							*children = append(*children, &Keyword{Span: noContentSpan(base+q, base+n2), Key: strings.ToUpper(k2), Value: v2})
 							q = n2
 						}
 					}
@@ -494,7 +551,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 				continue
 			}
 			flushPara()
-			keyword := &Keyword{Key: strings.ToUpper(key), Value: value}
+			keyword := &Keyword{Span: noContentSpan(base+pos, base+next), Key: strings.ToUpper(key), Value: value}
 			attachAffiliated(keyword, pendingAffiliated)
 			*children = append(*children, keyword)
 			clearPending()
@@ -508,7 +565,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 		if paraStart < 0 {
 			paraStart = pos
 		}
-		paraEnd = pos + len(line)
+		paraEnd = next
 		pos = next
 	}
 	flushPara()
@@ -516,6 +573,7 @@ func parseSectionBody(children *[]Node, body string, source string, planningAllo
 
 type pendingAffiliatedStack struct {
 	active bool
+	begin  int
 	Affiliated
 }
 
@@ -523,23 +581,23 @@ type affiliatedNode interface {
 	affiliation() *Affiliated
 }
 
-func collectPendingAffiliated(body string, start int, end int) pendingAffiliatedStack {
-	pending := pendingAffiliatedStack{active: true}
+func collectPendingAffiliated(body string, start int, end int, base int) pendingAffiliatedStack {
+	pending := pendingAffiliatedStack{active: true, begin: base + start}
 	for q := start; q < end; {
 		line, next := nextLine(body, q)
-		ok, key, value := parseKeywordLine(line)
+		ok, key, value, valueOff := parseKeywordLineWithValueOffset(line)
 		if !ok {
 			q = next
 			continue
 		}
-		switch base := affiliatedKeywordBase(key); {
-		case isAffiliatedNameKeyword(base):
+		switch keyBase := affiliatedKeywordBase(key); {
+		case isAffiliatedNameKeyword(keyBase):
 			pending.HasName = true
 			pending.Name = value
-		case equalCI(base, "CAPTION"):
+		case equalCI(keyBase, "CAPTION"):
 			if !pending.HasCaption {
 				pending.HasCaption = true
-				pending.Caption = parseObjects(value)
+				pending.Caption = parseObjects(value, base+q+valueOff)
 			}
 		}
 		q = next
@@ -560,6 +618,11 @@ func attachAffiliated(node Node, pending pendingAffiliatedStack) {
 	if !pending.active {
 		return
 	}
+	span := SpanOf(node)
+	if pending.begin < span.Begin {
+		span.PostAffiliated = span.Begin
+		span.Begin = pending.begin
+	}
 	affiliated, ok := node.(affiliatedNode)
 	if !ok {
 		return
@@ -574,6 +637,17 @@ func attachAffiliatedToLast(children *[]Node, pending pendingAffiliatedStack) {
 	attachAffiliated((*children)[len(*children)-1], pending)
 }
 
+func extendPostBlankOnLast(children *[]Node, end int, blankLines int) {
+	if len(*children) == 0 {
+		return
+	}
+	span := SpanOf((*children)[len(*children)-1])
+	if end > span.End {
+		span.End = end
+	}
+	span.PostBlank += blankLines
+}
+
 func affiliatedStackCanAttachToLine(line string) bool {
 	if isBlankLine(line) {
 		return false
@@ -584,46 +658,61 @@ func affiliatedStackCanAttachToLine(line string) bool {
 	return !isClockLine(line)
 }
 
-func buildBlock(body string, source string, btype string, params string, contentStart int, contentEnd int) *Block {
-	block := &Block{Type: strings.ToLower(btype)}
+func buildBlock(body string, base int, source string, btype string, params string, blockStart int, contentStart int, contentEnd int, afterEnd int) *Block {
+	block := &Block{
+		Span: spanWithContents(base+blockStart, base+contentStart, base+contentEnd, base+afterEnd),
+		Type: strings.ToLower(btype),
+	}
 	content := body[contentStart:contentEnd]
 	switch block.Type {
 	case "src":
+		block.Span = noContentSpan(base+blockStart, base+afterEnd)
 		block.Parameter = firstToken(params)
 		block.Value = unescapeLiteralBlockContent(content)
 	case "example":
+		block.Span = noContentSpan(base+blockStart, base+afterEnd)
 		block.Value = unescapeLiteralBlockContent(content)
 	case "export":
+		block.Span = noContentSpan(base+blockStart, base+afterEnd)
 		block.Parameter = strings.ToUpper(firstToken(params))
 		block.Value = content
 	case "comment":
+		block.Span = noContentSpan(base+blockStart, base+afterEnd)
 		block.Value = content
 	case "verse":
-		for _, obj := range parseObjects(content) {
+		for _, obj := range parseObjects(content, base+contentStart) {
 			block.Children = append(block.Children, obj)
 		}
 	case "quote", "center":
-		parseSectionBody(&block.Children, content, source, false, false)
+		parseSectionBody(&block.Children, content, base+contentStart, source, false, false)
 	default:
-		parseSectionBody(&block.Children, content, source, false, false)
+		parseSectionBody(&block.Children, content, base+contentStart, source, false, false)
 	}
 	return block
 }
 
-func buildDrawer(body string, source string, name string, contentStart int, contentEnd int, propertyDrawer bool) Node {
+func buildDrawer(body string, base int, source string, name string, drawerStart int, contentStart int, contentEnd int, afterEnd int, propertyDrawer bool) Node {
 	if propertyDrawer {
-		pd := &PropertyDrawer{}
+		pd := &PropertyDrawer{Span: spanWithContents(base+drawerStart, base+contentStart, base+contentEnd, base+afterEnd)}
 		for p := contentStart; p < contentEnd; {
 			line, next := nextLine(body, p)
 			if ok, key, value := parseNodeProperty(line); ok {
-				pd.Properties = append(pd.Properties, &NodeProperty{Key: key, Value: value})
+				pd.Properties = append(pd.Properties, &NodeProperty{Span: noContentSpan(base+p, base+next), Key: key, Value: value})
 			}
 			p = next
 		}
+		if len(pd.Properties) == 0 {
+			pd.ContentsBegin = -1
+			pd.ContentsEnd = -1
+		}
 		return pd
 	}
-	dr := &Drawer{Name: name}
-	parseSectionBody(&dr.Children, body[contentStart:contentEnd], source, false, false)
+	dr := &Drawer{Name: name, Span: spanWithContents(base+drawerStart, base+contentStart, base+contentEnd, base+afterEnd)}
+	parseSectionBody(&dr.Children, body[contentStart:contentEnd], base+contentStart, source, false, false)
+	if len(dr.Children) == 0 {
+		dr.ContentsBegin = -1
+		dr.ContentsEnd = -1
+	}
 	return dr
 }
 
@@ -664,6 +753,7 @@ type itemHeader struct {
 	checkbox   CheckboxKind
 	hasTag     bool
 	tagText    string
+	tagOff     int
 	contentOff int
 }
 
@@ -751,6 +841,7 @@ func parseItemHeader(line string) itemHeader {
 	if !h.ordered {
 		if found, tagEnd, contentOff := findTagSep(line[i:]); found {
 			h.hasTag = true
+			h.tagOff = i
 			h.tagText = line[i : i+tagEnd]
 			i += contentOff
 		}
@@ -859,11 +950,11 @@ func trimTrailingBlankLines(body string, start int, end int) int {
 	return last
 }
 
-func parsePlainList(children *[]Node, body string, source string, start int) int {
+func parsePlainList(children *[]Node, body string, base int, source string, start int) int {
 	firstLine, _ := nextLine(body, start)
 	baseIndent := parseItemHeader(firstLine).indent
 	regionEnd := findListRegionEnd(body, start, baseIndent)
-	pl := &PlainList{}
+	pl := &PlainList{Span: spanWithContents(base+start, base+start, base+regionEnd, base+regionEnd)}
 	pos := start
 	for pos < regionEnd {
 		line, next := nextLine(body, pos)
@@ -879,13 +970,33 @@ func parsePlainList(children *[]Node, body string, source string, start int) int
 			p = n2
 		}
 		contentEnd := trimTrailingBlankLines(body, pos, itemEnd)
-		item := &Item{Bullet: h.bullet, Counter: h.counter, Checkbox: h.checkbox}
-		if h.hasTag {
-			item.Tag = parseObjects(trimOrgSpace(h.tagText))
-		}
 		contentStart := pos + h.contentOff
+		headerHasContent := hasNonBlank(line[h.contentOff:])
+		if !headerHasContent {
+			contentStart = next
+		}
+		item := &Item{
+			Span:     spanWithContents(base+pos, base+contentStart, base+contentEnd, base+itemEnd),
+			Bullet:   h.bullet,
+			Counter:  h.counter,
+			Checkbox: h.checkbox,
+		}
+		item.PostBlank = blankLineCount(body[contentEnd:itemEnd])
+		if h.hasTag {
+			left := leadingOrgWhitespaceBytes(h.tagText)
+			right := trailingOrgWhitespaceBytes(h.tagText)
+			tagBegin := base + pos + h.tagOff + left
+			item.Tag = parseObjects(h.tagText[left:len(h.tagText)-right], tagBegin)
+		}
 		if contentStart < contentEnd {
-			parseSectionBody(&item.Children, body[contentStart:contentEnd], source, false, false)
+			parseSectionBody(&item.Children, body[contentStart:contentEnd], base+contentStart, source, false, false)
+		}
+		if len(item.Children) == 0 && !headerHasContent {
+			item.ContentsBegin = -1
+			item.ContentsEnd = -1
+			if next > pos+len(line) {
+				item.PostBlank = 1
+			}
 		}
 		pl.Items = append(pl.Items, item)
 		pos = itemEnd
@@ -914,7 +1025,7 @@ func isTableRuleLine(line string) bool {
 	return i+1 < len(line) && line[i] == '|' && line[i+1] == '-'
 }
 
-func parseTable(children *[]Node, body string, source string, start int) int {
+func parseTable(children *[]Node, body string, base int, source string, start int) int {
 	regionEnd := start
 	for p := start; p < len(body); {
 		line, next := nextLine(body, p)
@@ -924,17 +1035,26 @@ func parseTable(children *[]Node, body string, source string, start int) int {
 		regionEnd = next
 		p = next
 	}
-	table := &Table{}
+	table := &Table{Span: spanWithContents(base+start, base+start, base+regionEnd, base+regionEnd)}
 	for pos := start; pos < regionEnd; {
 		line, next := nextLine(body, pos)
-		row := &TableRow{IsRule: isTableRuleLine(line)}
+		rowEnd := next
+		row := &TableRow{Span: noContentSpan(base+pos, base+rowEnd), IsRule: isTableRuleLine(line)}
 		if !row.IsRule {
-			parseTableCells(row, line)
+			parseTableCells(row, line, base+pos)
+			if len(row.Cells) > 0 {
+				row.ContentsBegin = row.Cells[0].Begin
+				row.ContentsEnd = row.Cells[len(row.Cells)-1].End
+			} else if singleBarOffset(line) >= 0 {
+				off := singleBarOffset(line)
+				row.ContentsBegin = base + pos + off
+				row.ContentsEnd = row.ContentsBegin
+			}
 		}
 		table.Rows = append(table.Rows, row)
 		pos = next
 	}
-	*children = append(*children, table)
+	contentsEnd := regionEnd
 	for p := regionEnd; p < len(body); {
 		line, next := nextLine(body, p)
 		if !isTblfmLine(line) {
@@ -943,10 +1063,13 @@ func parseTable(children *[]Node, body string, source string, start int) int {
 		regionEnd = next
 		p = next
 	}
+	table.ContentsEnd = base + contentsEnd
+	table.End = base + regionEnd
+	*children = append(*children, table)
 	return regionEnd
 }
 
-func parseTableCells(row *TableRow, line string) {
+func parseTableCells(row *TableRow, line string, lineBase int) {
 	i := leadingSpaces(line)
 	if i >= len(line) || line[i] != '|' {
 		return
@@ -966,11 +1089,46 @@ func parseTableCells(row *TableRow, line string) {
 	cs := segStart
 	for k := segStart; k <= end; k++ {
 		if k == end || line[k] == '|' {
-			cell := &TableCell{Objects: parseTableCellObjects(trimOrgSpace(line[cs:k]))}
+			raw := line[cs:k]
+			cellBegin := lineBase + cs
+			cellEnd := lineBase + k
+			if k < len(line) && line[k] == '|' {
+				cellEnd++
+			}
+			if cellEnd <= cellBegin {
+				if k < len(line) {
+					cellEnd = lineBase + k + 1
+				} else if cs > 0 {
+					cellBegin = lineBase + cs - 1
+				}
+			}
+			left := leadingOrgWhitespaceBytes(raw)
+			cell := &TableCell{Span: noContentSpan(cellBegin, cellEnd)}
+			if left < len(raw) {
+				right := trailingOrgWhitespaceBytes(raw)
+				contentBegin := lineBase + cs + left
+				contentEnd := lineBase + k - right
+				cell.Span = spanWithContents(cellBegin, contentBegin, contentEnd, cellEnd)
+				cell.Objects = parseTableCellObjects(raw[left:len(raw)-right], contentBegin)
+			} else {
+				content := cellEnd - 1
+				if content < cellBegin {
+					content = cellBegin
+				}
+				cell.Span = spanWithContents(cellBegin, content, content, cellEnd)
+			}
 			row.Cells = append(row.Cells, cell)
 			cs = k + 1
 		}
 	}
+}
+
+func singleBarOffset(line string) int {
+	i := leadingSpaces(line)
+	if trimOrgSpace(line[i:]) != "|" {
+		return -1
+	}
+	return i + 1
 }
 
 func isTblfmLine(line string) bool {
@@ -988,12 +1146,20 @@ func parseFootnoteDefStart(line string) (bool, string, int) {
 	if p == labelStart || p >= len(line) || line[p] != ']' {
 		return false, "", 0
 	}
-	return true, line[labelStart:p], p + 1
+	label := line[labelStart:p]
+	p++
+	for p < len(line) && isOrgHorizontalWhitespace(line[p]) {
+		p++
+	}
+	return true, label, p
 }
 
-func buildFootnoteDef(children *[]Node, body string, source string, label string, beginPos int, contentStart int) int {
+func buildFootnoteDef(children *[]Node, body string, base int, source string, label string, beginPos int, contentStart int) int {
 	regionEnd := findFootnoteDefRegionEnd(body, beginPos)
-	fd := &FootnoteDefinition{Label: label}
+	fd := &FootnoteDefinition{
+		Span:  spanWithContents(base+beginPos, base+contentStart, base+regionEnd, base+regionEnd),
+		Label: label,
+	}
 	if contentStart < regionEnd {
 		firstLine, afterFirst := nextLine(body, beginPos)
 		firstLineEnd := beginPos + len(firstLine)
@@ -1001,16 +1167,27 @@ func buildFootnoteDef(children *[]Node, body string, source string, label string
 			firstContent := body[contentStart:firstLineEnd]
 			if parseItemHeader(firstContent).ok {
 				if hasNonBlank(firstContent) {
-					fd.Children = append(fd.Children, &Paragraph{Objects: parseObjects(trimOrgSpace(firstContent))})
+					left := leadingOrgWhitespaceBytes(firstContent)
+					right := trailingLineBreakBytes(firstContent)
+					begin := base + contentStart + left
+					end := base + afterFirst
+					fd.Children = append(fd.Children, &Paragraph{
+						Span:    spanWithContents(begin, begin, end, end),
+						Objects: parseObjects(firstContent[left:len(firstContent)-right], begin),
+					})
 				}
 				if afterFirst < regionEnd {
-					parseSectionBody(&fd.Children, body[afterFirst:regionEnd], source, false, false)
+					parseSectionBody(&fd.Children, body[afterFirst:regionEnd], base+afterFirst, source, false, false)
 				}
 				*children = append(*children, fd)
 				return regionEnd
 			}
 		}
-		parseSectionBody(&fd.Children, body[contentStart:regionEnd], source, false, false)
+		parseSectionBody(&fd.Children, body[contentStart:regionEnd], base+contentStart, source, false, false)
+	}
+	if len(fd.Children) == 0 {
+		fd.ContentsBegin = -1
+		fd.ContentsEnd = -1
 	}
 	*children = append(*children, fd)
 	return regionEnd
@@ -1120,9 +1297,15 @@ func firstToken(s string) string {
 }
 
 func parseKeywordLine(line string) (bool, string, string) {
+	ok, key, value, _ := parseKeywordLineWithValueOffset(line)
+	return ok, key, value
+}
+
+func parseKeywordLineWithValueOffset(line string) (bool, string, string, int) {
+	lineOff := leadingOrgWhitespaceBytes(line)
 	s := trimOrgLeft(line)
 	if len(s) < 3 || s[0] != '#' || s[1] != '+' {
-		return false, "", ""
+		return false, "", "", 0
 	}
 	i := 2
 	for i < len(s) && s[i] != ':' && s[i] != '[' && !isOrgWhitespace(s[i]) {
@@ -1134,14 +1317,21 @@ func parseKeywordLine(line string) (bool, string, string) {
 			i++
 		}
 		if i >= len(s) || s[i] != ']' {
-			return false, "", ""
+			return false, "", "", 0
 		}
 		i++
 	}
 	if i >= len(s) || s[i] != ':' || i == 2 {
-		return false, "", ""
+		return false, "", "", 0
 	}
-	return true, s[2:i], trimOrgSpace(s[i+1:])
+	valueRawStart := i + 1
+	valueRaw := s[valueRawStart:]
+	left := leadingOrgWhitespaceBytes(valueRaw)
+	if left == len(valueRaw) {
+		return true, s[2:i], "", lineOff + valueRawStart + left
+	}
+	right := trailingOrgWhitespaceBytes(valueRaw)
+	return true, s[2:i], valueRaw[left : len(valueRaw)-right], lineOff + valueRawStart + left
 }
 
 func affiliatedStackShouldBeParagraph(body string, start int, end int) bool {
@@ -1266,8 +1456,8 @@ func isClockLine(line string) bool {
 	return strings.HasPrefix(trimOrgLeft(line), "CLOCK:")
 }
 
-func parsePlanningLine(line string) *Planning {
-	pl := &Planning{}
+func parsePlanningLine(line string, base int) *Planning {
+	pl := &Planning{Span: noContentSpan(base, base+len(line))}
 	for i := 0; i < len(line); {
 		for i < len(line) && (line[i] == ' ' || line[i] == '\t') {
 			i++
@@ -1292,6 +1482,7 @@ func parsePlanningLine(line string) *Planning {
 		}
 		if i < len(line) {
 			if consumed, ts := tryTimestamp(line, i); consumed > 0 {
+				ts.Span = noContentSpan(base+i, base+i+consumed)
 				switch which {
 				case "deadline":
 					pl.Deadline = ts
@@ -1334,6 +1525,51 @@ func hasNonBlank(s string) bool {
 		}
 	}
 	return false
+}
+
+func firstNonBlankLineStart(source string) int {
+	for pos := 0; pos < len(source); {
+		line, next := nextLine(source, pos)
+		if !isBlankLine(line) {
+			return pos
+		}
+		pos = next
+	}
+	return len(source)
+}
+
+func leadingBlankLineBytes(s string) int {
+	for pos := 0; pos < len(s); {
+		line, next := nextLine(s, pos)
+		if !isBlankLine(line) {
+			return pos
+		}
+		pos = next
+	}
+	return len(s)
+}
+
+func trailingLineBreakBytes(s string) int {
+	if len(s) == 0 || s[len(s)-1] != '\n' {
+		return 0
+	}
+	if len(s) >= 2 && s[len(s)-2] == '\r' {
+		return 2
+	}
+	return 1
+}
+
+func blankLineCount(s string) int {
+	count := 0
+	for pos := 0; pos < len(s); {
+		line, next := nextLine(s, pos)
+		if !isBlankLine(line) {
+			return count
+		}
+		count++
+		pos = next
+	}
+	return count
 }
 
 func startsWithCI(s string, prefix string) bool {

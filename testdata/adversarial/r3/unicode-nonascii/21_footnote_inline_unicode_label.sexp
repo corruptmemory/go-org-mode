@@ -1,1 +1,1 @@
-(document (section (paragraph (footnote-reference :label "mañana" (plain-text "Inline naïve body")) (plain-text "after."))))
+(document :begin 0 :end 39 :contents-begin 0 :contents-end 39 (section :begin 0 :end 39 :contents-begin 0 :contents-end 39 (paragraph :begin 0 :end 39 :contents-begin 0 :contents-end 39 (footnote-reference :begin 0 :end 32 :contents-begin 12 :contents-end 30 :post-blank 1 :label "mañana" (plain-text "Inline naïve body")) (plain-text "after."))))

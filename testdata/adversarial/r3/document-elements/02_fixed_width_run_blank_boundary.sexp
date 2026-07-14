@@ -1,1 +1,1 @@
-(document (section (keyword :key "AUTHOR" :value "Boundary Tester") (paragraph (plain-text "Paragraph after fixed run."))))
+(document :begin 0 :end 134 :contents-begin 0 :contents-end 134 (section :begin 0 :end 134 :contents-begin 0 :contents-end 134 (keyword :begin 0 :end 26 :key "AUTHOR" :value "Boundary Tester") (paragraph :begin 88 :end 115 :contents-begin 88 :contents-end 115 (plain-text "Paragraph after fixed run."))))

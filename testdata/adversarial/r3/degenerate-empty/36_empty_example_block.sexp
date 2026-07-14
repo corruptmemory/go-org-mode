@@ -1,1 +1,1 @@
-(document (section (example-block :value "")))
+(document :begin 0 :end 30 :contents-begin 0 :contents-end 30 (section :begin 0 :end 30 :contents-begin 0 :contents-end 30 (example-block :begin 0 :end 30 :value "")))

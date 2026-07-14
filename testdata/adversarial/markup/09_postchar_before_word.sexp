@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Word-post boundaries: *bold*x /italic/y _under") (subscript (plain-text "z")) (plain-text "+strike+q =verb=v ~code~z."))))
+(document :begin 0 :end 76 :contents-begin 0 :contents-end 76 (section :begin 0 :end 76 :contents-begin 0 :contents-end 76 (paragraph :begin 0 :end 76 :contents-begin 0 :contents-end 76 (plain-text "Word-post boundaries: *bold*x /italic/y _under") (subscript :begin 46 :end 49 :contents-begin 47 :contents-end 48 :post-blank 1 (plain-text "z")) (plain-text "+strike+q =verb=v ~code~z."))))

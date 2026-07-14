@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Para A line one Para A line two")) (paragraph (plain-text "Para B stands alone"))))
+(document :begin 0 :end 53 :contents-begin 0 :contents-end 53 (section :begin 0 :end 53 :contents-begin 0 :contents-end 53 (paragraph :begin 0 :end 33 :contents-begin 0 :contents-end 32 :post-blank 1 (plain-text "Para A line one Para A line two")) (paragraph :begin 33 :end 53 :contents-begin 33 :contents-end 53 (plain-text "Para B stands alone"))))

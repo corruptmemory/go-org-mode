@@ -1,1 +1,1 @@
-(document (section (paragraph (target :value "café-漢") (target :value "emoji-👩‍💻") (plain-text "seen."))))
+(document :begin 0 :end 42 :contents-begin 0 :contents-end 42 (section :begin 0 :end 42 :contents-begin 0 :contents-end 42 (paragraph :begin 0 :end 42 :contents-begin 0 :contents-end 42 (target :begin 0 :end 14 :post-blank 1 :value "café-漢") (target :begin 14 :end 36 :post-blank 1 :value "emoji-👩‍💻") (plain-text "seen."))))

@@ -1,1 +1,1 @@
-(document (section (drawer :drawer-name "D")))
+(document :begin 0 :end 10 :contents-begin 0 :contents-end 10 (section :begin 0 :end 10 :contents-begin 0 :contents-end 10 (drawer :begin 0 :end 10 :drawer-name "D")))

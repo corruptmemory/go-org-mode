@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Zero spans: ** // __ ++ == ~~ at EOF"))))
+(document :begin 0 :end 37 :contents-begin 0 :contents-end 37 (section :begin 0 :end 37 :contents-begin 0 :contents-end 37 (paragraph :begin 0 :end 37 :contents-begin 0 :contents-end 37 (plain-text "Zero spans: ** // __ ++ == ~~ at EOF"))))

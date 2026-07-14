@@ -1,1 +1,1 @@
-(document (section (keyword :key "TITLE" :value "Before Comment Block") (paragraph (plain-text "Visible paragraph."))))
+(document :begin 0 :end 159 :contents-begin 0 :contents-end 159 (section :begin 0 :end 159 :contents-begin 0 :contents-end 159 (keyword :begin 0 :end 30 :key "TITLE" :value "Before Comment Block") (paragraph :begin 140 :end 159 :contents-begin 140 :contents-end 159 (plain-text "Visible paragraph."))))

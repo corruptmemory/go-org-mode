@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype plain :path "term" :desc ((plain-text "term"))) (plain-text "appears before the later definition") (plain-text "."))))
+(document :begin 0 :end 53 :contents-begin 0 :contents-end 53 (section :begin 0 :end 53 :contents-begin 0 :contents-end 53 (paragraph :begin 0 :end 53 :contents-begin 0 :contents-end 53 (link :begin 0 :end 5 :contents-begin 0 :contents-end 4 :post-blank 1 :subtype plain :path "term" :desc ((plain-text "term"))) (plain-text "appears before the later definition") (plain-text "."))))

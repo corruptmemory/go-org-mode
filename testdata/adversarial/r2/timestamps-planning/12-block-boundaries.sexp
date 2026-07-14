@@ -1,3 +1,3 @@
-(document (section (example-block :value "Inside example <2026-07-11 Sat> should be literal.
-") (paragraph (timestamp :type active :raw-value "<2026-07-12 Sun>") (plain-text "follows the block.")) (src-block :language "org" :value "Inside src [2026-07-13 Mon] should be literal.
-") (paragraph (timestamp :type inactive :raw-value "[2026-07-14 Tue]") (plain-text "follows src."))))
+(document :begin 0 :end 220 :contents-begin 0 :contents-end 220 (section :begin 0 :end 220 :contents-begin 0 :contents-end 220 (example-block :begin 0 :end 81 :value "Inside example <2026-07-11 Sat> should be literal.
+") (paragraph :begin 81 :end 117 :contents-begin 81 :contents-end 117 (timestamp :begin 81 :end 98 :post-blank 1 :type active :raw-value "<2026-07-12 Sun>") (plain-text "follows the block.")) (src-block :begin 117 :end 190 :language "org" :value "Inside src [2026-07-13 Mon] should be literal.
+") (paragraph :begin 190 :end 220 :contents-begin 190 :contents-end 220 (timestamp :begin 190 :end 207 :post-blank 1 :type inactive :raw-value "[2026-07-14 Tue]") (plain-text "follows src."))))

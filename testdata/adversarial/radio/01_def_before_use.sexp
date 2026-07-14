@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Radio") (plain-text "appears before") (link :subtype plain :path "term" :desc ((plain-text "term"))) (plain-text "."))))
+(document :begin 0 :end 38 :contents-begin 0 :contents-end 38 (section :begin 0 :end 38 :contents-begin 0 :contents-end 38 (paragraph :begin 0 :end 38 :contents-begin 0 :contents-end 38 (plain-text "Radio") (plain-text "appears before") (link :begin 32 :end 36 :contents-begin 32 :contents-end 36 :subtype plain :path "term" :desc ((plain-text "term"))) (plain-text "."))))

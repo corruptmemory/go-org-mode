@@ -1,1 +1,1 @@
-(document (section (paragraph :name "para-lower" (plain-text "Paragraph named by a lowercase affiliated keyword."))))
+(document :begin 0 :end 70 :contents-begin 0 :contents-end 70 (section :begin 0 :end 70 :contents-begin 0 :contents-end 70 (paragraph :begin 0 :end 70 :contents-begin 19 :contents-end 70 :post-affiliated 19 :name "para-lower" (plain-text "Paragraph named by a lowercase affiliated keyword."))))

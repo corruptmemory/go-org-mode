@@ -1,2 +1,2 @@
-(document (section (example-block :value "<<<ghost>>>
-") (paragraph (plain-text "outside ghost."))))
+(document :begin 0 :end 58 :contents-begin 0 :contents-end 58 (section :begin 0 :end 58 :contents-begin 0 :contents-end 58 (example-block :begin 0 :end 43 :post-blank 1 :value "<<<ghost>>>
+") (paragraph :begin 43 :end 58 :contents-begin 43 :contents-end 58 (plain-text "outside ghost."))))

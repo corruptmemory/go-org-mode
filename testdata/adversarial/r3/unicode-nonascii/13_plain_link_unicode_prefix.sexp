@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "éhttp://example.com/alpha and 漢") (link :subtype plain :type https :path "//example.com/東京") (plain-text "."))))
+(document :begin 0 :end 62 :contents-begin 0 :contents-end 62 (section :begin 0 :end 62 :contents-begin 0 :contents-end 62 (paragraph :begin 0 :end 62 :contents-begin 0 :contents-end 62 (plain-text "éhttp://example.com/alpha and 漢") (link :begin 34 :end 60 :subtype plain :type https :path "//example.com/東京") (plain-text "."))))

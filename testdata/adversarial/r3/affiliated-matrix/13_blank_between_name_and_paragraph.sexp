@@ -1,1 +1,1 @@
-(document (section (keyword :key "NAME" :value "separated-name") (paragraph (plain-text "Paragraph after blank keeps keyword visible."))))
+(document :begin 0 :end 69 :contents-begin 0 :contents-end 69 (section :begin 0 :end 69 :contents-begin 0 :contents-end 69 (keyword :begin 0 :end 24 :post-blank 1 :key "NAME" :value "separated-name") (paragraph :begin 24 :end 69 :contents-begin 24 :contents-end 69 (plain-text "Paragraph after blank keeps keyword visible."))))

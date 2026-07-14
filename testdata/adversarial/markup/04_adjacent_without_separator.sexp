@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Adjacent raw: *b*/i/") (subscript (plain-text "u")) (subscript (plain-text "+s")) (plain-text "+=v=~c~ end."))))
+(document :begin 0 :end 38 :contents-begin 0 :contents-end 38 (section :begin 0 :end 38 :contents-begin 0 :contents-end 38 (paragraph :begin 0 :end 38 :contents-begin 0 :contents-end 38 (plain-text "Adjacent raw: *b*/i/") (subscript :begin 20 :end 22 :contents-begin 21 :contents-end 22 (plain-text "u")) (subscript :begin 22 :end 25 :contents-begin 23 :contents-end 25 (plain-text "+s")) (plain-text "+=v=~c~ end."))))

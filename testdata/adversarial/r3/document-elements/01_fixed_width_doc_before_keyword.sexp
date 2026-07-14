@@ -1,1 +1,1 @@
-(document (section (keyword :key "TITLE" :value "After Fixed Width") (paragraph (plain-text "Paragraph after title."))))
+(document :begin 0 :end 124 :contents-begin 0 :contents-end 124 (section :begin 0 :end 124 :contents-begin 0 :contents-end 124 (keyword :begin 74 :end 101 :key "TITLE" :value "After Fixed Width") (paragraph :begin 101 :end 124 :contents-begin 101 :contents-end 124 (plain-text "Paragraph after title."))))

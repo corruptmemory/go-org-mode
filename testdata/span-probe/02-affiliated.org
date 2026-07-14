@@ -1,0 +1,7 @@
+#+NAME: para-one
+#+CAPTION: A caption with *bold* inside
+A named, captioned paragraph.
+
+#+NAME: tbl
+| a | b |
+| 1 | 2 |

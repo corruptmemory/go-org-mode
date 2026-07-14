@@ -1,1 +1,1 @@
-(document (section (center-block (paragraph (plain-text "Centered text")))))
+(document :begin 0 :end 87 :contents-begin 0 :contents-end 87 (section :begin 0 :end 87 :contents-begin 0 :contents-end 87 (center-block :begin 0 :end 87 :contents-begin 60 :contents-end 74 :post-affiliated 45 (paragraph :begin 60 :end 74 :contents-begin 60 :contents-end 74 (plain-text "Centered text")))))

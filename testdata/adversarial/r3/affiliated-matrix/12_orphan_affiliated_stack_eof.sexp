@@ -1,1 +1,1 @@
-(document (section (keyword :key "NAME" :value "orphan-name") (keyword :key "ATTR_HTML" :value ":class orphan") (keyword :key "HEADER" :value ":var x=1")))
+(document :begin 0 :end 66 :contents-begin 0 :contents-end 66 (section :begin 0 :end 66 :contents-begin 0 :contents-end 66 (keyword :begin 0 :end 20 :key "NAME" :value "orphan-name") (keyword :begin 20 :end 47 :key "ATTR_HTML" :value ":class orphan") (keyword :begin 47 :end 66 :key "HEADER" :value ":var x=1")))

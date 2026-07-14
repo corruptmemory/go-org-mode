@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "Bad planning")) (section (paragraph (plain-text "After malformed planning.")))))
+(document :begin 0 :end 63 :contents-begin 0 :contents-end 63 (heading :begin 0 :end 63 :contents-begin 15 :contents-end 63 :level 1 :title ((plain-text "Bad planning")) (section :begin 15 :end 63 :contents-begin 15 :contents-end 63 (paragraph :begin 37 :end 63 :contents-begin 37 :contents-end 63 (plain-text "After malformed planning.")))))

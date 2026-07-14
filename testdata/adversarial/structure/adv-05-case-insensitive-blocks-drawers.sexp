@@ -1,3 +1,3 @@
-(document (heading :level 1 :todo "TODO" :title ((plain-text "Case forms")) (section (src-block :language "go" :value "fmt.Println(\"begin marker text\")
-") (export-block :type "HTML" :value "<p>exported</p>
-") (drawer :drawer-name "Properties" (paragraph (plain-text ":Mixed: yes"))) (drawer :drawer-name "Mixed_Drawer" (center-block (paragraph (plain-text "Centered in mixed drawer.")))))))
+(document :begin 0 :end 251 :contents-begin 0 :contents-end 251 (heading :begin 0 :end 251 :contents-begin 18 :contents-end 251 :level 1 :todo "TODO" :title ((plain-text "Case forms")) (section :begin 18 :end 251 :contents-begin 18 :contents-end 251 (src-block :begin 18 :end 93 :post-blank 1 :language "go" :value "fmt.Println(\"begin marker text\")
+") (export-block :begin 93 :end 143 :post-blank 1 :type "HTML" :value "<p>exported</p>
+") (drawer :begin 143 :end 175 :contents-begin 156 :contents-end 168 :post-blank 1 :drawer-name "Properties" (paragraph :begin 156 :end 168 :contents-begin 156 :contents-end 168 (plain-text ":Mixed: yes"))) (drawer :begin 175 :end 251 :contents-begin 190 :contents-end 244 :post-blank 1 :drawer-name "Mixed_Drawer" (center-block :begin 190 :end 244 :contents-begin 205 :contents-end 231 (paragraph :begin 205 :end 231 :contents-begin 205 :contents-end 231 (plain-text "Centered in mixed drawer.")))))))

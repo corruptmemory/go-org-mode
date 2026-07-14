@@ -1,1 +1,1 @@
-(document (section (drawer :drawer-name "LOGBOOK" (paragraph (plain-text "Café") (bold (plain-text "bold")) (plain-text "漢字")))))
+(document :begin 0 :end 36 :contents-begin 0 :contents-end 36 (section :begin 0 :end 36 :contents-begin 0 :contents-end 36 (drawer :begin 0 :end 36 :contents-begin 10 :contents-end 30 :drawer-name "LOGBOOK" (paragraph :begin 10 :end 30 :contents-begin 10 :contents-end 30 (plain-text "Café") (bold :begin 16 :end 23 :contents-begin 17 :contents-end 21 :post-blank 1 (plain-text "bold")) (plain-text "漢字")))))

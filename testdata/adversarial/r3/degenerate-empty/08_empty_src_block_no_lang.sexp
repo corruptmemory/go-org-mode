@@ -1,1 +1,1 @@
-(document (section (src-block :value "")))
+(document :begin 0 :end 22 :contents-begin 0 :contents-end 22 (section :begin 0 :end 22 :contents-begin 0 :contents-end 22 (src-block :begin 0 :end 22 :value "")))

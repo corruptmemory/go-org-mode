@@ -1,1 +1,1 @@
-(document (section (drawer :drawer-name "Café" (paragraph (plain-text "inside unicode drawer name.")))))
+(document :begin 0 :end 42 :contents-begin 0 :contents-end 42 (section :begin 0 :end 42 :contents-begin 0 :contents-end 42 (drawer :begin 0 :end 42 :contents-begin 8 :contents-end 36 :drawer-name "Café" (paragraph :begin 8 :end 36 :contents-begin 8 :contents-end 36 (plain-text "inside unicode drawer name.")))))

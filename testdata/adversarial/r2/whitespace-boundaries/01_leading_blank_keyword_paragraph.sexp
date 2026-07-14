@@ -1,1 +1,1 @@
-(document (section (keyword :key "TITLE" :value "Leading blanks keep section") (paragraph (plain-text "First paragraph starts after blank lines. Second line has a tab before end."))))
+(document :begin 0 :end 129 :contents-begin 7 :contents-end 129 (section :begin 7 :end 129 :contents-begin 7 :contents-end 129 (keyword :begin 7 :end 47 :key "TITLE" :value "Leading blanks keep section") (paragraph :begin 47 :end 129 :contents-begin 47 :contents-end 129 (plain-text "First paragraph starts after blank lines. Second line has a tab before end."))))

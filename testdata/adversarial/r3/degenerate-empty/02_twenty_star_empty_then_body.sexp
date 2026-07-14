@@ -1,1 +1,1 @@
-(document (heading :level 20 :title () (section (paragraph (plain-text "Body under a level twenty empty title.")))))
+(document :begin 0 :end 61 :contents-begin 0 :contents-end 61 (heading :begin 0 :end 61 :contents-begin 22 :contents-end 61 :level 20 :title () (section :begin 22 :end 61 :contents-begin 22 :contents-end 61 (paragraph :begin 22 :end 61 :contents-begin 22 :contents-end 61 (plain-text "Body under a level twenty empty title.")))))

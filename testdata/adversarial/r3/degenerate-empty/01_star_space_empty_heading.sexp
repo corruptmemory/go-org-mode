@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ()))
+(document :begin 0 :end 3 :contents-begin 0 :contents-end 3 (heading :begin 0 :end 3 :level 1 :title ()))

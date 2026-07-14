@@ -1,0 +1,2 @@
+Lead *bold*   gap then ~code~  two spaces and /italic/ end.
+Also =verbatim= then _under_ then +strike+ tail.

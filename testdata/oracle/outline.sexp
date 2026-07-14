@@ -1,1 +1,1 @@
-(document (heading :level 1 :title ((plain-text "A")) (heading :level 2 :title ((plain-text "B")))) (heading :level 1 :title ((plain-text "C"))))
+(document :begin 0 :end 13 :contents-begin 0 :contents-end 13 (heading :begin 0 :end 9 :contents-begin 4 :contents-end 9 :level 1 :title ((plain-text "A")) (heading :begin 4 :end 9 :level 2 :title ((plain-text "B")))) (heading :begin 9 :end 13 :level 1 :title ((plain-text "C"))))

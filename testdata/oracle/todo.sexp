@@ -1,1 +1,1 @@
-(document (section (keyword :key "TODO" :value "TODO COMPLETED | DONE")) (heading :level 1 :todo "COMPLETED" :title ((plain-text "finished"))))
+(document :begin 0 :end 51 :contents-begin 0 :contents-end 51 (section :begin 0 :end 30 :contents-begin 0 :contents-end 30 (keyword :begin 0 :end 30 :key "TODO" :value "TODO COMPLETED | DONE")) (heading :begin 30 :end 51 :level 1 :todo "COMPLETED" :title ((plain-text "finished"))))

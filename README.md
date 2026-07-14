@@ -39,6 +39,20 @@ In several places it now goes **past** the
 ported from — e.g. document-wide radio-target activation and rune-aware
 boundaries — because Emacs, not the Jai source, is the ground truth.
 
+Since 2026-07 the parity axis includes **source positions**: every AST node
+carries a `Span` (0-based byte offsets with org-element's exact
+`:begin`/`:end`/`:contents-begin`/`:contents-end`/`:post-blank`/`:post-affiliated`
+semantics), verified byte-for-byte against Emacs on every golden — the oracle
+emits byte offsets via `position-bytes`, so the numbers in the goldens are
+directly usable by Go consumers. Plain-text spans (canonicalized in dumps) are
+guarded corpus-wide by `org/span_test.go` invariants instead, including
+`source[Begin:End] == Raw`. The empirical position rules live in
+[`docs/span-conventions.md`](docs/span-conventions.md) with proof excerpts from
+live dumps (probe corpus under `testdata/span-probe/`), plus
+[`FIXLOG-spans.md`](FIXLOG-spans.md) for the rules pinned during the parity fix
+loop. `org.LineIndex` converts byte offsets to 1-based line / rune-counted
+column for diagnostics.
+
 A `.org` → HTML site generator is a planned later cycle.
 
 ## The conformance corpus

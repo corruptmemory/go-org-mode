@@ -1,2 +1,2 @@
-(document (heading :level 1 :title ((plain-text "Affiliated split by comment")) (section (keyword :key "CAPTION" :value "Lost caption?") (example-block :value "literal
-") (paragraph (plain-text "After example.")))))
+(document :begin 0 :end 137 :contents-begin 0 :contents-end 137 (heading :begin 0 :end 137 :contents-begin 30 :contents-end 137 :level 1 :title ((plain-text "Affiliated split by comment")) (section :begin 30 :end 137 :contents-begin 30 :contents-end 137 (keyword :begin 30 :end 55 :key "CAPTION" :value "Lost caption?") (example-block :begin 84 :end 122 :value "literal
+") (paragraph :begin 122 :end 137 :contents-begin 122 :contents-end 137 (plain-text "After example.")))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "#+CAPTION[short words]: Orphan spaced short caption"))))
+(document :begin 0 :end 52 :contents-begin 0 :contents-end 52 (section :begin 0 :end 52 :contents-begin 0 :contents-end 52 (paragraph :begin 0 :end 52 :contents-begin 0 :contents-end 52 (plain-text "#+CAPTION[short words]: Orphan spaced short caption"))))

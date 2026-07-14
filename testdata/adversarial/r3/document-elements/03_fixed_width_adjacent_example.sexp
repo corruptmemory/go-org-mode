@@ -1,3 +1,3 @@
-(document (section (paragraph (plain-text "Paragraph before.")) (example-block :value ": literal colon in example
+(document :begin 0 :end 169 :contents-begin 0 :contents-end 169 (section :begin 0 :end 169 :contents-begin 0 :contents-end 169 (paragraph :begin 0 :end 18 :contents-begin 0 :contents-end 18 (plain-text "Paragraph before.")) (example-block :begin 41 :end 130 :value ": literal colon in example
 #+TITLE: not keyword in example
-") (paragraph (plain-text "Paragraph after."))))
+") (paragraph :begin 152 :end 169 :contents-begin 152 :contents-end 169 (plain-text "Paragraph after."))))

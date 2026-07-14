@@ -1,1 +1,1 @@
-(document (section (paragraph (footnote-reference))))
+(document :begin 0 :end 7 :contents-begin 0 :contents-end 7 (section :begin 0 :end 7 :contents-begin 0 :contents-end 7 (paragraph :begin 0 :end 7 :contents-begin 0 :contents-end 7 (footnote-reference :begin 0 :end 6 :contents-begin 5 :contents-end 5))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "*") (bold (plain-text "* **")) (bold (plain-text "**")))))
+(document :begin 0 :end 14 :contents-begin 0 :contents-end 14 (section :begin 0 :end 14 :contents-begin 0 :contents-end 14 (paragraph :begin 0 :end 14 :contents-begin 0 :contents-end 14 (plain-text "*") (bold :begin 2 :end 8 :contents-begin 3 :contents-end 7 (plain-text "* **")) (bold :begin 9 :end 13 :contents-begin 10 :contents-end 12 (plain-text "**")))))

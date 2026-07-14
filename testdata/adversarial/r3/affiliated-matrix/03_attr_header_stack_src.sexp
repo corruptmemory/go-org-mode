@@ -1,2 +1,2 @@
-(document (section (src-block :name "source-one" :language "emacs-lisp" :value "(message \"hi\")
-") (paragraph (plain-text "After source."))))
+(document :begin 0 :end 193 :contents-begin 0 :contents-end 193 (section :begin 0 :end 193 :contents-begin 0 :contents-end 193 (src-block :begin 0 :end 179 :post-affiliated 131 :name "source-one" :language "emacs-lisp" :value "(message \"hi\")
+") (paragraph :begin 179 :end 193 :contents-begin 179 :contents-end 193 (plain-text "After source."))))

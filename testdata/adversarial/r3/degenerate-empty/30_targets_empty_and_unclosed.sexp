@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "Targets: << <<>> << >> <<<>>>") (target :value "ok") (plain-text "after."))))
+(document :begin 0 :end 44 :contents-begin 0 :contents-end 44 (section :begin 0 :end 44 :contents-begin 0 :contents-end 44 (paragraph :begin 0 :end 44 :contents-begin 0 :contents-end 44 (plain-text "Targets: << <<>> << >> <<<>>>") (target :begin 30 :end 37 :post-blank 1 :value "ok") (plain-text "after."))))

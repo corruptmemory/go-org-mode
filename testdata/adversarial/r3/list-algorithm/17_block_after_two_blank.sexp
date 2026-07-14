@@ -1,2 +1,2 @@
-(document (section (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "before block")))) (example-block :value "  not item content after two blanks
-") (plain-list :type unordered (item :bullet "- " (paragraph (plain-text "after"))))))
+(document :begin 0 :end 95 :contents-begin 0 :contents-end 95 (section :begin 0 :end 95 :contents-begin 0 :contents-end 95 (plain-list :begin 0 :end 17 :contents-begin 0 :contents-end 15 :post-blank 2 :type unordered (item :begin 0 :end 15 :contents-begin 2 :contents-end 15 :bullet "- " (paragraph :begin 2 :end 15 :contents-begin 2 :contents-end 15 (plain-text "before block")))) (example-block :begin 17 :end 87 :value "  not item content after two blanks
+") (plain-list :begin 87 :end 95 :contents-begin 87 :contents-end 95 :type unordered (item :begin 87 :end 95 :contents-begin 89 :contents-end 95 :bullet "- " (paragraph :begin 89 :end 95 :contents-begin 89 :contents-end 95 (plain-text "after"))))))

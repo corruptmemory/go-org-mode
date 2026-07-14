@@ -1,1 +1,1 @@
-(document (section (paragraph (plain-text "#+begin") (subscript (plain-text "src")) (plain-text "org body line at eof"))))
+(document :begin 0 :end 33 :contents-begin 0 :contents-end 33 (section :begin 0 :end 33 :contents-begin 0 :contents-end 33 (paragraph :begin 0 :end 33 :contents-begin 0 :contents-end 33 (plain-text "#+begin") (subscript :begin 7 :end 12 :contents-begin 8 :contents-end 11 :post-blank 1 (plain-text "src")) (plain-text "org body line at eof"))))

@@ -1,1 +1,1 @@
-(document (section (paragraph (link :subtype plain :path "inner" :desc ((plain-text "inner"))) (plain-text "outside."))))
+(document :begin 0 :end 48 :contents-begin 0 :contents-end 48 (section :begin 0 :end 48 :contents-begin 0 :contents-end 48 (paragraph :begin 0 :end 48 :contents-begin 0 :contents-end 48 (link :begin 33 :end 39 :contents-begin 33 :contents-end 38 :post-blank 1 :subtype plain :path "inner" :desc ((plain-text "inner"))) (plain-text "outside."))))

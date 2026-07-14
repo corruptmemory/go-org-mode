@@ -1,1 +1,1 @@
-(document (heading :level 1 :title () (section (property-drawer))))
+(document :begin 0 :end 22 :contents-begin 0 :contents-end 22 (heading :begin 0 :end 22 :contents-begin 3 :contents-end 22 :level 1 :title () (section :begin 3 :end 22 :contents-begin 3 :contents-end 22 (property-drawer :begin 3 :end 22))))

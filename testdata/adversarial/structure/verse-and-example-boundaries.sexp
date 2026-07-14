@@ -1,4 +1,4 @@
-(document (heading :level 1 :title ((plain-text "Verse and literal boundaries")) (section (verse-block (plain-text "First") (italic (plain-text "verse")) (plain-text "line indented") (bold (plain-text "verse")) (plain-text "line Final verse line")) (example-block :value "#+begin_src sh
+(document :begin 0 :end 187 :contents-begin 0 :contents-end 187 (heading :begin 0 :end 187 :contents-begin 31 :contents-end 187 :level 1 :title ((plain-text "Verse and literal boundaries")) (section :begin 31 :end 187 :contents-begin 31 :contents-end 187 (verse-block :begin 31 :end 119 :contents-begin 45 :contents-end 106 :post-blank 1 (plain-text "First") (italic :begin 51 :end 59 :contents-begin 52 :contents-end 57 :post-blank 1 (plain-text "verse")) (plain-text "line indented") (bold :begin 75 :end 83 :contents-begin 76 :contents-end 81 :post-blank 1 (plain-text "verse")) (plain-text "line Final verse line")) (example-block :begin 119 :end 187 :value "#+begin_src sh
 echo example
 #+end_src
 "))))
