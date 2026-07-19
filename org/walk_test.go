@@ -112,6 +112,37 @@ func TestWalkExhaustive(t *testing.T) {
 	}
 }
 
+// mapHolder is a test-only node holding children in a map — the one
+// node-bearing field shape ast.go does not currently use. Declared in a test
+// file, so declaredNodeTypes never sees it.
+type mapHolder struct {
+	Span
+	Children map[string]*Link
+}
+
+func (*mapHolder) orgNode() {}
+
+// TestWalkDescendsNodeBearingKinds pins the descent's structural completeness,
+// which TestWalkExhaustive cannot: that test proves every node TYPE is
+// reachable, so a type stored ONLY in an uncovered kind would be caught — but
+// an already-reachable type additionally stored there vanishes silently.
+// Kills a descent switch missing reflect.Map.
+func TestWalkDescendsNodeBearingKinds(t *testing.T) {
+	link := &Link{Path: "in-a-map"}
+	holder := &mapHolder{Children: map[string]*Link{"k": link}}
+
+	var found bool
+	Walk(holder, func(n Node) bool {
+		if l, ok := n.(*Link); ok && l == link {
+			found = true
+		}
+		return true
+	})
+	if !found {
+		t.Fatal("Walk did not reach a node stored in a map field — a node-bearing kind is missing from the descent")
+	}
+}
+
 // declaredNodeTypes parses this package's source and returns every receiver
 // type that declares orgNode() — the definitive node set, however it grows.
 func declaredNodeTypes(t *testing.T) map[string]bool {
@@ -137,7 +168,11 @@ func declaredNodeTypes(t *testing.T) map[string]bool {
 			}
 			star, ok := fd.Recv.List[0].Type.(*goast.StarExpr)
 			if !ok {
-				continue
+				// Walk visits each node once at its concrete *T, which holds
+				// only while every node declares orgNode() on the pointer
+				// receiver. A value receiver would be visited twice and would
+				// slip past this scan — fail rather than skip it silently.
+				t.Fatalf("%s: orgNode() declared on a value receiver; Walk assumes pointer receivers", f)
 			}
 			if ident, ok := star.X.(*goast.Ident); ok {
 				declared[ident.Name] = true
