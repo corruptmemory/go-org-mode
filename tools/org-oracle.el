@@ -80,6 +80,33 @@ Mirrors the title/desc joining in dump.jai (space between, none before first)."
       (setq out (concat out " :name " (org-oracle--quote (org-oracle--canon name)))))
     (when caption
       (setq out (concat out " :caption (" (org-oracle--inline (caar caption)) ")")))
+    (concat out (org-oracle--attr-keywords n))))
+
+(defun org-oracle--attr-keywords (n)
+  "Emit \" :attr_<backend> (\\\"v1\\\" ...)\" pairs for element N.
+Backends alphabetical, values in source order, canonicalized+quoted like
+:name — the byte-equality rule fixed in the attr-affiliated spec (mirrored
+by writeAttrKeywords in dump.go; change both or neither). Scans the node's
+raw property plist for :attr_* keys; skips values that are not lists of
+strings (e.g. org 9.7's :standard-properties vector cannot match, but be
+conservative)."
+  (let ((ps (and (consp n) (nth 1 n)))
+        (pairs nil)
+        (out ""))
+    (while ps
+      (let ((k (car ps)) (v (cadr ps)))
+        (when (and (symbolp k)
+                   (string-prefix-p ":attr_" (symbol-name k))
+                   (listp v) v
+                   (seq-every-p #'stringp v))
+          (push (cons (symbol-name k) v) pairs)))
+      (setq ps (cddr ps)))
+    (dolist (pair (sort pairs (lambda (a b) (string< (car a) (car b)))))
+      (setq out (concat out " " (car pair) " ("
+                        (mapconcat (lambda (s)
+                                     (org-oracle--quote (org-oracle--canon s)))
+                                   (cdr pair) " ")
+                        ")")))
     out))
 
 (defun org-oracle--headline (n)

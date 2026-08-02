@@ -1,0 +1,18 @@
+#+ATTR_HTML: :width 600 :height 400
+#+CAPTION: A sized image
+[[file:pic.png]]
+
+#+ATTR_HTML: :width 600
+#+ATTR_HTML: :height 400 :alt "a b c"
+#+NAME: two-lines
+| a | b |
+
+#+attr_html: :class low
+#+ATTR_LATEX: :placement [H]
+#+begin_quote
+Mixed backends on one element.
+#+end_quote
+
+#+ATTR_HTML: :width 1
+
+The keyword above is followed by a blank line, so it stays standalone.
