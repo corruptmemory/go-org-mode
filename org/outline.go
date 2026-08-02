@@ -599,6 +599,11 @@ func collectPendingAffiliated(body string, start int, end int, base int) pending
 				pending.HasCaption = true
 				pending.Caption = parseObjects(value, base+q+valueOff)
 			}
+		case startsWithCI(keyBase, "ATTR_") && len(keyBase) > len("ATTR_"):
+			pending.Attrs = append(pending.Attrs, AttrLine{
+				Backend: strings.ToLower(keyBase[len("ATTR_"):]),
+				Value:   value,
+			})
 		}
 		q = next
 	}

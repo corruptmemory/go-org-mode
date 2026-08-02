@@ -34,11 +34,21 @@ type InlineObject interface {
 	inlineObject()
 }
 
+// AttrLine is one absorbed #+ATTR_<BACKEND>: line, in source order.
+// org-element stores affiliated ATTR keywords as per-backend ordered lists
+// of raw value strings; plist parsing is an export-time reading (see
+// AttrPlist), so the parser keeps lines, not maps.
+type AttrLine struct {
+	Backend string // normalized lowercase: "html", "latex", …
+	Value   string // the raw line value, exactly as written
+}
+
 type Affiliated struct {
 	HasName    bool
 	Name       string
 	HasCaption bool
 	Caption    []InlineObject
+	Attrs      []AttrLine // every absorbed #+ATTR_* line, in source order
 }
 
 func (a *Affiliated) affiliation() *Affiliated {
