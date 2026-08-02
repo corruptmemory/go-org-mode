@@ -124,6 +124,26 @@ func TestAttrValuesFiltersAndOrders(t *testing.T) {
 	}
 }
 
+func TestIsAttrKeywordKey(t *testing.T) {
+	for _, tc := range []struct {
+		key  string
+		want bool
+	}{
+		{"ATTR_HTML", true},
+		{"attr_html", true},
+		{"ATTR_HTML-5", true},
+		{"ATTR_a_b", true},
+		{"ATTR_", false},
+		{"ATTR_HTML[x]", false},
+		{"ATTR_FOO.BAR", false},
+		{"CAPTION", false},
+	} {
+		if got := isAttrKeywordKey(tc.key); got != tc.want {
+			t.Errorf("isAttrKeywordKey(%q) = %v, want %v", tc.key, got, tc.want)
+		}
+	}
+}
+
 func TestAttrPlistReadingSemantics(t *testing.T) {
 	for _, tc := range []struct {
 		name  string
@@ -154,6 +174,12 @@ func TestAttrPlistReadingSemantics(t *testing.T) {
 		{"leading junk before first key is ignored", []AttrLine{
 			{Backend: "html", Value: "stray :width 9"}},
 			map[string]string{"width": "9"}},
+		{"unterminated quote falls back to plain fields", []AttrLine{
+			{Backend: "html", Value: `:alt "a b :width 1`}},
+			map[string]string{"alt": `"a b`, "width": "1"}},
+		{"non-key-charset colon token is not a key boundary", []AttrLine{
+			{Backend: "html", Value: ":a.b 1 :width 2"}},
+			map[string]string{"width": "2"}},
 		{"missing backend is empty map", nil, map[string]string{}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

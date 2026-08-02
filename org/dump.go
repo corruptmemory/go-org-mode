@@ -391,7 +391,9 @@ func writeAttrKeywords(b *strings.Builder, attrs []AttrLine) {
 	}
 	sort.Strings(backends)
 	for _, backend := range backends {
-		b.WriteString(" :attr_" + backend + " (")
+		b.WriteString(" :attr_")
+		b.WriteString(backend)
+		b.WriteString(" (")
 		for i, v := range byBackend[backend] {
 			if i > 0 {
 				b.WriteByte(' ')

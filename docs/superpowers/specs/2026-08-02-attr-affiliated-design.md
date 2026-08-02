@@ -62,12 +62,14 @@ Consumers want the ox-html reading without re-implementing it:
 // AttrValues returns the raw value lines for backend, in source order.
 func (a *Affiliated) AttrValues(backend string) []string
 
-// AttrPlist merges backend's lines with org-export-read-attribute's
-// semantics: lines joined by a single space, tokenized into :key value…
-// pairs; a token starting with ':' begins a new key; the value is the
-// space-joined tokens until the next key; double-quoted values are
-// unquoted (quotes may contain spaces); a key with no value maps to "";
-// a later occurrence of a key wins.
+// AttrPlist merges backend's lines with a deliberately consumer-friendly
+// reading of org-export-read-attribute (deviations enumerated in the
+// AttrPlist doc comment — quotes unquoted, quote-aware tokenization,
+// later-wins matching the ox-html pipeline): lines joined by a single
+// space, tokenized into :key value… pairs; a token starting with ':'
+// begins a new key; the value is the space-joined tokens until the next
+// key; double-quoted values are unquoted (quotes may contain spaces); a
+// key with no value maps to ""; a later occurrence of a key wins.
 func (a *Affiliated) AttrPlist(backend string) map[string]string
 ```
 

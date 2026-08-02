@@ -16,3 +16,9 @@ Mixed backends on one element.
 #+ATTR_HTML: :width 1
 
 The keyword above is followed by a blank line, so it stays standalone.
+
+#+ATTR_HTML:
+| empty-value |
+
+#+ATTR_HTML: :on keyword
+#+RANDOM: the stack attaches to this keyword element
