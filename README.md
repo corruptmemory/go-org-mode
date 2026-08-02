@@ -39,6 +39,13 @@ In several places it now goes **past** the
 ported from — e.g. document-wide radio-target activation and rune-aware
 boundaries — because Emacs, not the Jai source, is the ground truth.
 
+Since 2026-08 `#+ATTR_*` affiliated keywords are **recorded, not dropped**:
+`Affiliated.Attrs` carries per-backend ordered raw lines (org-element's exact
+representation, dual-suffix/charset rules Emacs-verified), and
+`AttrValues`/`AttrPlist` give consumers the export-side reading — a
+deliberately consumer-friendly variant of `org-export-read-attribute` whose
+deviations are enumerated in the `AttrPlist` doc comment.
+
 Since 2026-07 the parity axis includes **source positions**: every AST node
 carries a `Span` (0-based byte offsets with org-element's exact
 `:begin`/`:end`/`:contents-begin`/`:contents-end`/`:post-blank`/`:post-affiliated`

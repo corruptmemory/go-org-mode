@@ -1,0 +1,9 @@
+#+ATTR_HTML[x]: :width 1
+| a |
+
+#+ATTR_FOO.BAR: :width 2
+| b |
+
+#+CAPTION: cap survives to the keyword
+#+ATTR_HTML[y]: :width 3
+| c |

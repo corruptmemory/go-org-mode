@@ -1,1 +1,1 @@
-(document :begin 0 :end 92 :contents-begin 0 :contents-end 92 (section :begin 0 :end 92 :contents-begin 0 :contents-end 92 (paragraph :begin 0 :end 92 :contents-begin 44 :contents-end 92 :post-affiliated 44 (plain-text "Normal paragraph that starts after header attr."))))
+(document :begin 0 :end 92 :contents-begin 0 :contents-end 92 (section :begin 0 :end 92 :contents-begin 0 :contents-end 92 (paragraph :begin 0 :end 92 :contents-begin 44 :contents-end 92 :post-affiliated 44 :attr_html (":class para") (plain-text "Normal paragraph that starts after header attr."))))

@@ -599,6 +599,11 @@ func collectPendingAffiliated(body string, start int, end int, base int) pending
 				pending.HasCaption = true
 				pending.Caption = parseObjects(value, base+q+valueOff)
 			}
+		case isAttrKeywordKey(key):
+			pending.Attrs = append(pending.Attrs, AttrLine{
+				Backend: strings.ToLower(key[len("ATTR_"):]),
+				Value:   value,
+			})
 		}
 		q = next
 	}
@@ -1381,16 +1386,34 @@ func isHorizontalRuleLine(line string) bool {
 }
 
 func isAffiliatedKeyword(key string) bool {
-	k := affiliatedKeywordBase(key)
-	if startsWithCI(k, "ATTR_") {
+	if isAttrKeywordKey(key) {
 		return true
 	}
+	k := affiliatedKeywordBase(key)
 	for _, aff := range []string{"CAPTION", "DATA", "HEADER", "HEADERS", "LABEL", "NAME", "PLOT", "RESNAME", "RESULT", "RESULTS", "SOURCE", "SRCNAME", "TBLNAME"} {
 		if equalCI(k, aff) {
 			return true
 		}
 	}
 	return false
+}
+
+// isAttrKeywordKey reports whether key is an org affiliated ATTR keyword:
+// ATTR_ followed by one or more of [-_A-Za-z0-9] — org-element's exact
+// charset; a dual-value suffix ("ATTR_X[…]") or any other character makes
+// the line an ordinary keyword, NOT affiliated (Emacs-verified, final
+// review 2026-08-02).
+func isAttrKeywordKey(key string) bool {
+	if !startsWithCI(key, "ATTR_") || len(key) == len("ATTR_") {
+		return false
+	}
+	for i := len("ATTR_"); i < len(key); i++ {
+		c := key[i]
+		if !(c == '-' || c == '_' || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) {
+			return false
+		}
+	}
+	return true
 }
 
 func affiliatedKeywordBase(key string) string {

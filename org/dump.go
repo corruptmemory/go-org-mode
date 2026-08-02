@@ -1,6 +1,7 @@
 package org
 
 import (
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -367,6 +368,38 @@ func writeAffiliated(b *strings.Builder, affiliated Affiliated) {
 	if affiliated.HasCaption {
 		b.WriteString(" :caption (")
 		writeInlineObjects(b, affiliated.Caption)
+		b.WriteByte(')')
+	}
+	writeAttrKeywords(b, affiliated.Attrs)
+}
+
+// writeAttrKeywords emits " :attr_<backend> (\"v1\" \"v2\")" — backends
+// alphabetical, values in source order within a backend, canonicalized
+// like :name. The byte-equality rule is fixed by the attr-affiliated spec
+// and mirrored in tools/org-oracle.el; change both or neither.
+func writeAttrKeywords(b *strings.Builder, attrs []AttrLine) {
+	if len(attrs) == 0 {
+		return
+	}
+	byBackend := map[string][]string{}
+	var backends []string
+	for _, line := range attrs {
+		if _, seen := byBackend[line.Backend]; !seen {
+			backends = append(backends, line.Backend)
+		}
+		byBackend[line.Backend] = append(byBackend[line.Backend], line.Value)
+	}
+	sort.Strings(backends)
+	for _, backend := range backends {
+		b.WriteString(" :attr_")
+		b.WriteString(backend)
+		b.WriteString(" (")
+		for i, v := range byBackend[backend] {
+			if i > 0 {
+				b.WriteByte(' ')
+			}
+			writeQuoted(b, canonWhitespace(v))
+		}
 		b.WriteByte(')')
 	}
 }
