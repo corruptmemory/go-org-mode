@@ -106,3 +106,61 @@ func TestStandaloneAttrRunStaysKeywordNodes(t *testing.T) {
 		t.Error("standalone ATTR_HTML keyword node missing")
 	}
 }
+
+func TestAttrValuesFiltersAndOrders(t *testing.T) {
+	a := &Affiliated{Attrs: []AttrLine{
+		{Backend: "html", Value: ":width 600"},
+		{Backend: "latex", Value: ":placement [H]"},
+		{Backend: "html", Value: ":height 400"},
+	}}
+	if got := a.AttrValues("html"); !reflect.DeepEqual(got, []string{":width 600", ":height 400"}) {
+		t.Errorf("html = %v", got)
+	}
+	if got := a.AttrValues("HTML"); !reflect.DeepEqual(got, []string{":width 600", ":height 400"}) {
+		t.Errorf("backend match must be case-insensitive, got %v", got)
+	}
+	if got := a.AttrValues("org"); got != nil {
+		t.Errorf("missing backend = %v, want nil", got)
+	}
+}
+
+func TestAttrPlistReadingSemantics(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		attrs []AttrLine
+		want  map[string]string
+	}{
+		{"basic pairs", []AttrLine{{Backend: "html", Value: ":width 600 :height 400"}},
+			map[string]string{"width": "600", "height": "400"}},
+		{"lines join with a space", []AttrLine{
+			{Backend: "html", Value: ":width 600"},
+			{Backend: "html", Value: ":height 400"}},
+			map[string]string{"width": "600", "height": "400"}},
+		{"quoted value keeps spaces, quotes stripped", []AttrLine{
+			{Backend: "html", Value: `:alt "a b c" :width 1`}},
+			map[string]string{"alt": "a b c", "width": "1"}},
+		{"multi-token unquoted value space-joins", []AttrLine{
+			{Backend: "html", Value: ":style border: none; margin: 0"}},
+			map[string]string{"style": "border: none; margin: 0"}},
+		{"later same key wins", []AttrLine{
+			{Backend: "html", Value: ":width 600"},
+			{Backend: "html", Value: ":width 800"}},
+			map[string]string{"width": "800"}},
+		{"valueless key maps to empty", []AttrLine{
+			{Backend: "html", Value: ":controls :width 9"}},
+			map[string]string{"controls": "", "width": "9"}},
+		{"trailing valueless key", []AttrLine{{Backend: "html", Value: ":width 9 :controls"}},
+			map[string]string{"width": "9", "controls": ""}},
+		{"leading junk before first key is ignored", []AttrLine{
+			{Backend: "html", Value: "stray :width 9"}},
+			map[string]string{"width": "9"}},
+		{"missing backend is empty map", nil, map[string]string{}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			a := &Affiliated{Attrs: tc.attrs}
+			if got := a.AttrPlist("html"); !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("AttrPlist = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
