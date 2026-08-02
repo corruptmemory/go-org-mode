@@ -48,11 +48,13 @@ type Affiliated struct {
   beyond the existing keyword-value trim).
 - Every element that carries `Affiliated` gets this for free; no new node
   kinds, so `Walk`'s exhaustiveness guard is untouched.
-- `collectPendingAffiliated` gains one arm: keys whose
-  `affiliatedKeywordBase` starts with `ATTR_` (case-insensitive) append an
-  `AttrLine`. Dual-value suffixes (`#+ATTR_X[…]:`) are already stripped by
-  `affiliatedKeywordBase`; org treats ATTR as single-value, so the stripped
-  form is correct.
+- `collectPendingAffiliated` gains one arm: keys matching org-element's
+  exact affiliated-ATTR shape — `ATTR_` followed by one or more of
+  `[-_A-Za-z0-9]` (`isAttrKeywordKey`, checked on the ORIGINAL key). A
+  dual-value suffix (`#+ATTR_X[…]:`) or any other character makes the line
+  an ordinary keyword, NOT affiliated — Emacs-verified at final review
+  (adv-attr-nonaffiliated-shapes fixture); `isAffiliatedKeyword` uses the
+  same predicate, so absorption and recording agree.
 
 ## Export-side helpers
 
@@ -114,6 +116,9 @@ asserted:
 - Absorbed ATTR lines: spans do not move (already absorbed today); the
   dump/oracle output for any fixture containing attrs changes — a golden
   wave in this repo.
+- Final-review correction (ruled): `#+ATTR_HTML[x]:`-style non-affiliated
+  shapes previously absorbed are now standalone keywords, matching Emacs —
+  run-forming changed for exactly those malformed shapes.
 - Standalone (non-absorbed) keyword handling is untouched: an ATTR run not
   followed by an attachable line still becomes `Keyword` nodes exactly as
   today.
